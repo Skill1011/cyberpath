@@ -561,6 +561,26 @@ table.data td.mono, table.data th.mono { font-family: var(--font-mono); }
 .gloss-term dd { margin: var(--sp-2) 0 0; color: var(--paper-dim); max-width: var(--measure); }
 .gloss-empty { color: var(--muted); padding: var(--sp-5) 0; }
 
+/* ---- Quiz ------------------------------------------------- */
+.quiz-q { border: var(--hair) solid var(--rule); border-left-width: 3px; border-left-color: var(--rule); border-radius: var(--radius); padding: var(--sp-4) var(--sp-5); margin-block: var(--sp-4); background: var(--slate); }
+.quiz-q legend { font-weight: var(--fw-semi); padding: 0; max-width: var(--measure); }
+.quiz-qnum { font-family: var(--font-mono); font-size: var(--fs-2xs); text-transform: uppercase; letter-spacing: var(--track-label); color: var(--signal); margin-right: var(--sp-2); }
+.quiz-opt { display: flex; align-items: flex-start; gap: var(--sp-3); padding: var(--sp-2) var(--sp-3); margin-top: var(--sp-2); border: var(--hair) solid transparent; border-radius: var(--radius); cursor: pointer; }
+.quiz-opt:hover { border-color: var(--rule); }
+.quiz-opt input { margin-top: 0.28em; accent-color: var(--signal); flex: none; }
+.quiz-q.is-correct { border-left-color: var(--verify); }
+.quiz-q.is-wrong { border-left-color: var(--copper); }
+.quiz-opt.is-answer { border-color: var(--verify-line); background: var(--verify-wash); }
+.quiz-opt.is-chosen-wrong { border-color: var(--copper-line); background: var(--copper-wash); }
+.quiz-actions { display: flex; gap: var(--sp-3); margin-top: var(--sp-5); flex-wrap: wrap; }
+.quiz-result { margin-top: var(--sp-5); border: var(--hair) solid var(--rule); border-top: 2px solid var(--signal); border-radius: var(--radius); padding: var(--sp-5); background: var(--slate-2); }
+.quiz-score { display: flex; align-items: baseline; gap: var(--sp-3); }
+.quiz-score b { font-family: var(--font-mono); font-size: var(--fs-2xl); color: var(--signal); }
+.quiz-score span { color: var(--muted); font-family: var(--font-mono); font-size: var(--fs-sm); }
+.quiz-weak { list-style: none; margin-top: var(--sp-3); }
+.quiz-weak li { margin-block: var(--sp-2); }
+.quiz-weak a { font-family: var(--font-mono); font-size: var(--fs-sm); }
+
 /* ---- Roadmap page ----------------------------------------- */
 .roadmap-wrap { overflow-x: auto; border: var(--hair) solid var(--rule); border-radius: var(--radius); background: var(--slate); padding: var(--sp-4); margin-block: var(--sp-5); }
 .roadmap-full { min-width: 780px; font-family: var(--font-mono); }

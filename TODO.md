@@ -85,8 +85,8 @@ kein CDN, per Doppelklick auf `index.html` lauffähig.
 - [x] Ressourcen-Seite `ressourcen.html`
 - [x] Werkzeuge `tools/`: Subnetzrechner, Hash-Generator, Base64/Hex, Caesar/XOR, Entropie-Checker (+ Übersicht)
 - [x] Glossar in globale Navigation aufgenommen
-- [ ] Cheatsheets: Netzwerk, Linux, Windows, Krypto, Ports, HTTP-Status, nmap
-- [ ] Quiz am Ende jedes Pfads mit Auswertung
+- [x] Cheatsheets: Netzwerk, Linux, Windows, Krypto, Ports, HTTP-Status, nmap (+ Übersicht)
+- [x] Quiz je Pfad mit Auswertung und Verweis auf schwache Themen (7 Quizze)
 
 ### Abschluss
 - [ ] Alle internen Links prüfen, `rooms.json` aktuell halten
