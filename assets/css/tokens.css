@@ -1,0 +1,115 @@
+/* ============================================================
+   CyberPath — tokens.css
+   Design system "Signal & Schematik". This file holds ONLY
+   custom properties. Every literal color (hex or rgba) lives
+   here; base.css and components.css reference tokens only.
+   ============================================================ */
+
+:root {
+  /* ---- Core palette ---------------------------------------- */
+  --ink:    #0A1018;   /* background, cold blue-black          */
+  --slate:  #141E2C;   /* cards, raised surfaces               */
+  --rule:   #24303F;   /* lines, grid, borders                 */
+  --paper:  #E6E4DE;   /* body text, warm broken white         */
+  --muted:  #8A97A6;   /* secondary text, metadata             */
+  --signal: #F0A227;   /* primary accent, amber                */
+  --copper: #C2531F;   /* warning, attack side, "so bricht es" */
+  --verify: #5BC98C;   /* success, hardening, "so härtest du"  */
+
+  /* ---- Derived surfaces & tints ---------------------------- */
+  --ink-well:   #06090F;   /* deeper wells: terminal, code     */
+  --slate-2:    #18242F;   /* nested raised surface            */
+  --slate-hi:   #1C2A38;   /* hover surface                    */
+
+  --signal-wash: rgba(240, 162, 39, 0.12);
+  --signal-line: rgba(240, 162, 39, 0.42);
+  --copper-wash: rgba(194, 83, 31, 0.12);
+  --copper-line: rgba(194, 83, 31, 0.5);
+  --verify-wash: rgba(91, 201, 140, 0.12);
+  --verify-line: rgba(91, 201, 140, 0.5);
+
+  --rule-soft:  rgba(36, 48, 63, 0.55);
+  --rule-faint: rgba(36, 48, 63, 0.32);
+  --paper-dim:  rgba(230, 228, 222, 0.70);
+  --dot:        rgba(138, 151, 166, 0.10); /* drafting dot grid */
+
+  --shadow-ink:   rgba(0, 0, 0, 0.55);
+  --shadow-well:  rgba(0, 0, 0, 0.40);
+  --overlay:      rgba(6, 9, 15, 0.78);
+
+  /* ---- Focus ---- */
+  --focus: var(--signal);
+
+  /* ---- Typography: three roles ----------------------------- */
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body:    "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --font-mono:    "IBM Plex Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  /* Type scale — ratio 1.2 (minor third), base 16px */
+  --fs-2xs:  0.694rem;  /* 11px — micro labels, offsets       */
+  --fs-xs:   0.833rem;  /* 13px — captions, meta              */
+  --fs-sm:   0.925rem;  /* 15px — small body, table cells     */
+  --fs-body: 1.0625rem; /* 17px — reading size                */
+  --fs-md:   1.2rem;    /* 19px                               */
+  --fs-lg:   1.44rem;   /* 23px — h3                          */
+  --fs-xl:   1.728rem;  /* 28px — h2                          */
+  --fs-2xl:  2.074rem;  /* 33px                               */
+  --fs-3xl:  2.986rem;  /* 48px — hero / h1                   */
+  --fs-4xl:  3.583rem;  /* 57px — display                     */
+
+  --lh-tight: 1.08;
+  --lh-snug:  1.28;
+  --lh-body:  1.65;
+  --measure:  68ch;
+
+  --track-eyebrow: 0.26em;   /* wide-set stamped legend       */
+  --track-label:   0.08em;
+  --track-tight:  -0.02em;   /* large headlines               */
+  --track-tighter:-0.035em;
+
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-semi:    600;
+  --fw-bold:    700;
+
+  /* ---- Space scale (8px grid) ------------------------------ */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --sp-9: 6rem;
+  --sp-10: 8rem;
+
+  /* ---- Geometry -------------------------------------------- */
+  --radius: 2px;        /* near-square corners                 */
+  --radius-pill: 999px;
+  --hair: 1px;
+  --border-w: 1px;
+
+  /* ---- Layout widths --------------------------------------- */
+  --wrap:      74rem;   /* max shell width                     */
+  --wrap-text: 44rem;   /* reading column                      */
+  --col-margin: 12.5rem;/* left marginalia column              */
+  --col-gap:   2.5rem;
+
+  /* ---- Elevation (light + line, not heavy shadow) ---------- */
+  --shadow-panel: 0 1px 0 var(--shadow-well);
+  --shadow-pop:   0 16px 44px -16px var(--shadow-ink);
+
+  /* ---- Motion ---------------------------------------------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 140ms;
+  --dur:      240ms;
+  --dur-slow: 420ms;
+
+  /* ---- Z-index --------------------------------------------- */
+  --z-nav:   100;
+  --z-pop:   400;
+  --z-modal: 900;
+  --z-toast: 950;
+}

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="de" data-base="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room 0x08 · Das OSI- und TCP/IP-Modell · CyberPath</title>
+  <meta name="description" content="Die sieben Schichten des OSI-Modells, ihre Dateneinheiten und Kapselung an einem echten HTTP-Paket. Mit Diagramm, Fragen und simuliertem Terminal.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="../index.html" aria-label="CyberPath Startseite">
+        <svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><rect x="7" y="7" width="10" height="10" rx="1" opacity="0.55"/><rect x="10.4" y="10.4" width="3.2" height="3.2" rx="0.5" fill="currentColor" stroke="none"/></svg>
+        CyberPath
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü öffnen">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14"/></svg>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Hauptnavigation">
+        <a href="../index.html#pfade">Pfade</a>
+        <a href="../index.html#roadmap">Roadmap</a>
+        <a href="../index.html#ressourcen">Ressourcen</a>
+        <button class="nav__search" data-open-search aria-label="Suche öffnen">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+          Suchen <kbd>/</kbd>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" data-room="8">
+    <div class="sheet">
+      <aside class="sheet__margin" aria-label="Schnellreferenz">
+        <div class="margin-note">
+          <span class="m-key">Room</span>
+          0x08 · Pfad 1<br>Netzwerke von Grund auf
+        </div>
+        <div class="margin-note">
+          <span class="m-key">OSI-Schichten</span>
+          7 · Anwendung<br>
+          6 · Darstellung<br>
+          5 · Sitzung<br>
+          4 · Transport<br>
+          3 · Vermittlung<br>
+          2 · Sicherung<br>
+          1 · Bitübertragung
+        </div>
+        <div class="margin-note">
+          <span class="m-key">Merksatz</span>
+          <b>A</b>lle <b>d</b>eutschen <b>S</b>tudenten <b>t</b>rinken <b>v</b>erschiedene <b>S</b>orten <b>B</b>ier. (7 → 1)
+        </div>
+      </aside>
+
+      <div class="sheet__main">
+        <header class="room-head">
+          <div class="room-head__offset">Room 0x08</div>
+          <h1>Das OSI- und TCP/IP-Modell</h1>
+          <p class="room-head__lede">Sieben Schichten, ein Weg. Du verfolgst, wie aus „öffne eine Webseite“ ein Strom aus Bits wird und beim Empfänger wieder Klartext.</p>
+          <div class="meta-row">
+            <span class="chip chip--einsteiger"><b>Einsteiger</b></span>
+            <span class="chip">Dauer <b>45 Min</b></span>
+            <span class="chip">Voraussetzung <a href="../soon.html">Room 0x07</a></span>
+            <span class="chip">Pfad <b>1 · Netzwerke</b></span>
+          </div>
+          <ul class="objectives">
+            <li>Du erklärst, warum Netzwerke in Schichten aufgebaut sind und was das für die Verteidigung bedeutet.</li>
+            <li>Du benennst die sieben OSI-Schichten und ordnest jeder ihre Dateneinheit zu.</li>
+            <li>Du beschreibst <abbr data-term="kapselung">Kapselung</abbr> an einem echten Paket, Byte für Byte.</li>
+            <li>Du liest aus einem Hex-Dump ab, welche Schicht welche Bytes beiträgt.</li>
+          </ul>
+        </header>
+
+        <div class="legal-banner" role="note">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2l7 4v5c0 3.5-3 6-7 7-4-1.5-7-3.5-7-7V6z"/></svg>
+          <p><b>Legal üben.</b> Analysiere Netzwerkverkehr nur in eigenen Netzen oder in <a href="../index.html#ressourcen">freigegebenen Laboren</a>. Fremden Verkehr mitzuschneiden ist ohne Erlaubnis strafbar (§ 202b StGB).</p>
+        </div>
+
+        <div class="progress" aria-label="Fortschritt in diesem Room">
+          <span class="progress__track"><span class="progress__fill"></span></span>
+          <span class="progress__count">0 / 6</span>
+        </div>
+
+        <!-- ===================== TASK 01 ===================== -->
+        <article class="task section" id="task-1">
+          <div class="task__head"><span class="task__num">Aufgabe 01</span></div>
+          <h2>Warum überhaupt Schichten?</h2>
+          <p>Ein Netzwerk muss viele Probleme gleichzeitig lösen: Wie kommen Spannungen über ein Kabel? Wie findet ein Paket den Weg um die halbe Welt? Wie merkt der Browser, dass eine Seite vollständig geladen ist? Diese Fragen haben nichts miteinander zu tun. Also trennt man sie.</p>
+          <p>Ein <abbr data-term="protokoll">Schichtenmodell</abbr> teilt die Arbeit in Ebenen auf. Jede Schicht erledigt eine Aufgabe und nutzt dafür den Dienst der Schicht direkt darunter. Sie redet außerdem mit ihrer <em>Gegenschicht</em> auf dem anderen Gerät, als gäbe es die Ebenen darunter nicht. Die Anwendungsschicht deines Browsers spricht mit der Anwendungsschicht des Servers, obwohl dazwischen Kabel, Router und Funkstrecken liegen.</p>
+
+          <div class="note">
+            <span class="note__label">Merksatz</span>
+            <p>Jede Schicht spricht logisch mit derselben Schicht auf der Gegenseite und praktisch nur mit ihren direkten Nachbarn darüber und darunter. Deshalb kannst du WLAN gegen Kabel tauschen, ohne dass HTTP etwas davon merkt.</p>
+          </div>
+
+          <p>Das bringt einen Vorteil, der weit über Ordnung hinausgeht: Du kannst eine Schicht austauschen, ohne die anderen anzufassen. Kabel wird zu Funk, IPv4 wird zu IPv6, HTTP wird zu HTTPS. Für die Verteidigung heißt das auch: Jede Schicht ist eine eigene Angriffsfläche und braucht eigene Schutzmaßnahmen.</p>
+
+          <figure class="osi-figure">
+            <svg class="osi-svg" viewBox="0 0 520 358" role="img" aria-label="Die sieben OSI-Schichten von 7 (Anwendung) bis 1 (Bitübertragung) mit ihren Dateneinheiten, daneben die vier Schichten des TCP/IP-Modells.">
+              <text class="osi-col" x="44" y="18">OSI-MODELL</text>
+              <text class="osi-pdu osi-col" x="372" y="18" text-anchor="end">PDU</text>
+              <text class="osi-col" x="402" y="18">TCP/IP</text>
+              <!-- rows -->
+              <g><text class="osi-num" x="26" y="53" text-anchor="middle">7</text><rect class="osi-bar osi-bar--pay" x="44" y="28" width="340" height="40" rx="2"/><text class="osi-name" x="60" y="53">Anwendung</text><text class="osi-pdu" x="372" y="53" text-anchor="end">Daten</text></g>
+              <g><text class="osi-num" x="26" y="99" text-anchor="middle">6</text><rect class="osi-bar osi-bar--pay" x="44" y="74" width="340" height="40" rx="2"/><text class="osi-name" x="60" y="99">Darstellung</text><text class="osi-pdu" x="372" y="99" text-anchor="end">Daten</text></g>
+              <g><text class="osi-num" x="26" y="145" text-anchor="middle">5</text><rect class="osi-bar osi-bar--pay" x="44" y="120" width="340" height="40" rx="2"/><text class="osi-name" x="60" y="145">Sitzung</text><text class="osi-pdu" x="372" y="145" text-anchor="end">Daten</text></g>
+              <g><text class="osi-num" x="26" y="191" text-anchor="middle">4</text><rect class="osi-bar" x="44" y="166" width="340" height="40" rx="2"/><text class="osi-name" x="60" y="191">Transport</text><text class="osi-pdu" x="372" y="191" text-anchor="end">Segment</text></g>
+              <g><text class="osi-num" x="26" y="237" text-anchor="middle">3</text><rect class="osi-bar" x="44" y="212" width="340" height="40" rx="2"/><text class="osi-name" x="60" y="237">Vermittlung</text><text class="osi-pdu" x="372" y="237" text-anchor="end">Paket</text></g>
+              <g><text class="osi-num" x="26" y="283" text-anchor="middle">2</text><rect class="osi-bar" x="44" y="258" width="340" height="40" rx="2"/><text class="osi-name" x="60" y="283">Sicherung</text><text class="osi-pdu" x="372" y="283" text-anchor="end">Frame</text></g>
+              <g><text class="osi-num" x="26" y="329" text-anchor="middle">1</text><rect class="osi-bar" x="44" y="304" width="340" height="40" rx="2"/><text class="osi-name" x="60" y="329">Bitübertragung</text><text class="osi-pdu" x="372" y="329" text-anchor="end">Bit</text></g>
+              <!-- TCP/IP brackets -->
+              <path class="osi-bracket" d="M402 28 H410 V160 H402"/><text class="osi-side" x="418" y="98">Anwendung</text>
+              <path class="osi-bracket" d="M402 166 H410 V206 H402"/><text class="osi-side" x="418" y="190">Transport</text>
+              <path class="osi-bracket" d="M402 212 H410 V252 H402"/><text class="osi-side" x="418" y="236">Internet</text>
+              <path class="osi-bracket" d="M402 258 H410 V344 H402"/><text class="osi-side" x="418" y="305">Netzzugang</text>
+            </svg>
+            <figcaption class="hero__caption">OSI hat sieben Schichten zum Lernen und Einordnen. Das Internet läuft praktisch auf TCP/IP mit vier Schichten. Die Nummern (Schicht 3, Schicht 7) benutzen alle im Alltag.</figcaption>
+          </figure>
+
+          <div class="question" data-answer="7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451" data-qid="q1" data-praise="Genau sieben.">
+            <p class="question__prompt">Wie viele Schichten hat das OSI-Modell?</p>
+            <form class="question__form">
+              <input class="question__input" type="text" inputmode="numeric" placeholder="Antwort eingeben…" aria-label="Antwort auf Frage 1">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="question" data-answer="4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce" data-qid="q2" data-praise="Richtig, ein Router lebt auf Schicht 3.">
+            <p class="question__prompt">Auf welcher Schichtnummer arbeitet ein Router, der Pakete anhand der Ziel-IP zwischen Netzen weiterleitet?</p>
+            <form class="question__form">
+              <input class="question__input" type="text" inputmode="numeric" placeholder="Nur die Ziffer…" aria-label="Antwort auf Frage 2">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="hints">
+            <details><summary>Hinweis 1</summary><div class="hint-body"><p>Zähl die Schichten im Diagramm oben, von Bitübertragung bis Anwendung.</p></div></details>
+            <details><summary>Hinweis 2</summary><div class="hint-body"><p>Ein Router trifft seine Entscheidung anhand der IP-Adresse. Auf welcher Schicht wohnt die IP-Adresse?</p></div></details>
+            <details><summary>Lösung</summary><div class="hint-body"><p>Das OSI-Modell hat <b>7</b> Schichten. Die IP-Adresse liegt auf Schicht 3 (Vermittlung), also arbeitet ein Router auf <b>Schicht 3</b>. Ein Switch dagegen entscheidet anhand der MAC-Adresse auf Schicht 2.</p></div></details>
+          </div>
+        </article>
+
+        <!-- ===================== TASK 02 ===================== -->
+        <article class="task section" id="task-2">
+          <div class="task__head"><span class="task__num">Aufgabe 02</span></div>
+          <h2>Die sieben Schichten, jede mit ihrer Aufgabe</h2>
+          <p>Von oben nach unten: Die oberen drei Schichten kümmern sich um die Anwendung, die unteren vier um den Transport der Daten. Merk dir vor allem die <abbr data-term="pdu">Dateneinheit</abbr> je Schicht, denn ihr Name verrät dir sofort, auf welcher Ebene du gerade denkst.</p>
+
+          <div class="table-wrap">
+            <table class="data">
+              <caption>OSI-Schichten mit Dateneinheit und typischen Vertretern</caption>
+              <thead>
+                <tr><th class="mono">Nr</th><th>Schicht</th><th>Dateneinheit</th><th>Beispiele</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono">7</td><td>Anwendung</td><td>Daten</td><td>HTTP, DNS, SMTP</td></tr>
+                <tr><td class="mono">6</td><td>Darstellung</td><td>Daten</td><td>TLS, Zeichensätze, Komprimierung</td></tr>
+                <tr><td class="mono">5</td><td>Sitzung</td><td>Daten</td><td>Sitzungsauf- und -abbau</td></tr>
+                <tr><td class="mono">4</td><td>Transport</td><td><abbr data-term="segment">Segment</abbr></td><td>TCP, UDP, Ports</td></tr>
+                <tr><td class="mono">3</td><td>Vermittlung</td><td><abbr data-term="paket">Paket</abbr></td><td>IP, ICMP, Router</td></tr>
+                <tr><td class="mono">2</td><td>Sicherung</td><td><abbr data-term="frame">Frame</abbr></td><td>Ethernet, <abbr data-term="mac">MAC</abbr>, Switch</td></tr>
+                <tr><td class="mono">1</td><td>Bitübertragung</td><td><abbr data-term="bit">Bit</abbr></td><td>Kupfer, Glasfaser, Funk</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Ein Werkzeug wie <code>curl</code> arbeitet ganz oben auf Schicht 7. Mit <code>-v</code> zeigt es dir die Anwendungsdaten im Klartext, während die Schichten darunter still ihre Arbeit machen:</p>
+
+          <div class="code">
+            <div class="code__bar"><span class="code__lang">HTTP · curl -v</span></div>
+            <pre><code data-lang="http">GET / HTTP/1.1
+Host: cyberpath
+User-Agent: curl/8.5.0
+Accept: */*
+
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 33</code></pre>
+          </div>
+
+          <div class="question" data-answer="03e71c6d7dc6bd4e89ceaf32f6488ca0aa69b0de784b706cac5818d680e9d97f" data-qid="q3" data-praise="Segment, sitzt.">
+            <p class="question__prompt">Wie heißt die Dateneinheit (PDU) auf Schicht 4, dem Transport per TCP?</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Ein Wort…" aria-label="Antwort auf Frage 3">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="question" data-answer="d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35" data-qid="q4" data-praise="Schicht 2, korrekt.">
+            <p class="question__prompt">Auf welcher Schichtnummer wird die MAC-Adresse verwendet?</p>
+            <form class="question__form">
+              <input class="question__input" type="text" inputmode="numeric" placeholder="Nur die Ziffer…" aria-label="Antwort auf Frage 4">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="hints">
+            <details><summary>Hinweis</summary><div class="hint-body"><p>Schau in die Tabelle: Die Dateneinheit auf Schicht 4 steht direkt neben „Transport“. Die MAC-Adresse findest du in der Zeile mit Ethernet und Switch.</p></div></details>
+            <details><summary>Lösung</summary><div class="hint-body"><p>Schicht 4 verpackt Daten in ein <b>Segment</b> (bei UDP nennt man es Datagramm). Die <b>MAC-Adresse</b> gehört zur Sicherungsschicht, also <b>Schicht 2</b>.</p></div></details>
+          </div>
+        </article>
+
+        <!-- ===================== TASK 03 ===================== -->
+        <article class="task section" id="task-3">
+          <div class="task__head"><span class="task__num">Aufgabe 03</span></div>
+          <h2>Kapselung: das Paket von der Startseite, Byte für Byte</h2>
+          <p>Beim Senden wandert deine Anfrage von oben nach unten durch den Stack. Jede Schicht nimmt die Daten der Schicht darüber und stellt ihren eigenen <abbr data-term="header">Header</abbr> davor. Das ist <abbr data-term="kapselung">Kapselung</abbr>. Beim Empfänger läuft es rückwärts: Schicht für Schicht packt aus, liest ihren Header, gibt den Rest nach oben.</p>
+          <p>Der Hex-Dump auf der Startseite zeigt genau dieses Paket. Von links nach rechts liest du: die Byte-Offsets, dann die Bytes in Hexadezimal, dann dieselben Bytes als Text. Vier Header stapeln sich vor der eigentlichen Anfrage:</p>
+
+          <div class="code">
+            <div class="code__bar"><span class="code__lang">Kapselung · von außen nach innen</span></div>
+            <pre><code data-lang="bash"># Ethernet-Frame (L2) trägt:
+#   IP-Paket (L3) trägt:
+#     TCP-Segment (L4) trägt:
+#       HTTP-Anfrage (L7): GET / HTTP/1.1
+
+# 14 Byte Ethernet  + 20 Byte IP  + 20 Byte TCP  + 35 Byte HTTP  = 89 Byte
+# Offset 0x00        0x0e          0x22           0x36</code></pre>
+          </div>
+
+          <div class="harden">
+            <span class="harden__label">So denkst du defensiv</span>
+            <p>Verschlüsselung setzt auf Schicht 6 an: HTTPS legt TLS zwischen HTTP und TCP. Ein Angreifer, der auf Schicht 2 mitliest, sieht dann Ethernet-, IP- und TCP-Header noch im Klartext, aber die HTTP-Nutzlast nur als Zeichensalat. Metadaten wie Ziel-IP und Port bleiben trotzdem sichtbar. Deshalb schützt TLS den Inhalt, nicht die Tatsache, dass du mit einem Server sprichst.</p>
+          </div>
+
+          <div class="warn">
+            <span class="warn__label">So bricht es</span>
+            <p>Die unteren Schichten vertrauen oft blind. Auf Schicht 2 lässt sich die Zuordnung von IP zu MAC fälschen, sodass fremder Verkehr über den Rechner des Angreifers läuft. Wie das im Detail funktioniert und wie du es erkennst, nimmst du in Room 0x09 auseinander.</p>
+          </div>
+
+          <div class="question" data-answer="dfc03542c35a6aa03909973d0a47b1fc212a1ede234075dcebc54544a926b7f4" data-qid="q5" data-praise="Kapselung, ganz genau.">
+            <p class="question__prompt">Wie heißt der Vorgang, bei dem beim Senden jede Schicht ihren eigenen Header vor die Daten der Schicht darüber setzt? (Antwort auf Deutsch)</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Ein Wort…" aria-label="Antwort auf Frage 5">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="hints">
+            <details><summary>Hinweis</summary><div class="hint-body"><p>Das englische Wort ist „encapsulation“. Gesucht ist der deutsche Begriff, er steht mehrfach in dieser Aufgabe.</p></div></details>
+            <details><summary>Lösung</summary><div class="hint-body"><p><b>Kapselung</b>. Beim Empfänger heißt der umgekehrte Vorgang Entkapselung.</p></div></details>
+          </div>
+        </article>
+
+        <!-- ===================== TASK 04: Terminal ===================== -->
+        <article class="task section" id="task-4">
+          <div class="task__head"><span class="task__num">Aufgabe 04</span></div>
+          <h2>Praxis: das Paket im Terminal lesen</h2>
+          <p>Auf einem Übungsrechner liegt derselbe Mitschnitt als Datei. Öffne ihn und finde in der Text-Spalte rechts, welche HTTP-Methode ganz oben in der Anfrage steht. Das Terminal ist simuliert und voll über die Tastatur bedienbar: Pfeiltasten holen frühere Befehle zurück, <kbd>Tab</kbd> vervollständigt.</p>
+
+          <ol class="instructions">
+            <li>Verschaff dir mit <code>ls</code> einen Überblick.</li>
+            <li>Lies den Mitschnitt: <code>cat capture.hex</code>. Rechts steht die ASCII-Spalte.</li>
+            <li>Zum Vergleich die Anfrage auf Schicht 7: <code>curl -v http://cyberpath/</code>.</li>
+          </ol>
+
+          <div id="osi-terminal" aria-label="Übungs-Terminal"></div>
+
+          <div class="question" data-answer="2998b3232d29e8dc5a78d97a32ce83f556f3ed31b057077503df05641dd79158" data-qid="q6" data-praise="GET, sauber abgelesen.">
+            <p class="question__prompt">Welche HTTP-Methode steht in der ersten Zeile der Anfrage in <code>capture.hex</code>?</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Die Methode…" aria-label="Antwort auf Frage 6">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="hints">
+            <details><summary>Hinweis</summary><div class="hint-body"><p>Sieh dir in der Ausgabe von <code>cat capture.hex</code> die letzten Zeilen an. In der rechten Spalte erkennst du lesbaren Text. Die erste HTTP-Zeile beginnt mit einem Wort in Großbuchstaben.</p></div></details>
+            <details><summary>Lösung</summary><div class="hint-body"><p>Die Anfrage lautet <code>GET / HTTP/1.1</code>. Die Methode ist <b>GET</b>. Sie fordert eine Ressource an, ohne Daten im Body zu senden.</p></div></details>
+          </div>
+        </article>
+
+        <div class="badge-earned" role="status">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 3l3.6 2.6 4.4.1 1.3 4.2 3.6 2.6-1.4 4.2 1.4 4.2-3.6 2.6-1.3 4.2-4.4.1L16 33l-3.6-2.6-4.4-.1-1.3-4.2L3.1 23l1.4-4.2L3.1 14.6 6.7 12l1.3-4.2 4.4-.1z"/><path d="M11 16.5l3.2 3.2L21 12.5"/></svg>
+          <div><b>Room 0x08 abgeschlossen.</b><br>Du liest jetzt einen Paketkopf und ordnest jede Schicht ein. Weiter geht es mit Ethernet und ARP.</div>
+        </div>
+
+        <!-- ===================== Zusammenfassung ===================== -->
+        <section class="section" aria-labelledby="zus-h">
+          <div class="eyebrow-row"><span class="eyebrow">In fünf Sätzen</span></div>
+          <h2 id="zus-h">Was hängen bleibt</h2>
+          <ol class="summary-list">
+            <li>Netzwerke sind in Schichten aufgebaut, damit jede Ebene eine Aufgabe löst und unabhängig austauschbar bleibt.</li>
+            <li>OSI hat sieben Schichten zum Einordnen, TCP/IP vier zum Betrieb. Die Schichtnummern nutzt du täglich.</li>
+            <li>Jede Schicht hat ihre Dateneinheit: Segment auf 4, Paket auf 3, Frame auf 2, Bit auf 1.</li>
+            <li>Kapselung stellt beim Senden pro Schicht einen Header voran, Entkapselung packt ihn beim Empfänger wieder aus.</li>
+            <li>Jede Schicht ist eine eigene Angriffsfläche. TLS schützt die Nutzlast, nicht die Metadaten darunter.</li>
+          </ol>
+        </section>
+
+        <section class="section" aria-labelledby="weiter-h">
+          <div class="eyebrow-row"><span class="eyebrow">Weiter</span></div>
+          <h2 id="weiter-h">Vertiefen</h2>
+          <div class="next-list">
+            <a href="../soon.html"><span class="nl-tag">Room 0x09</span><span>Ethernet, MAC und ARP: warum das lokale Netz so leicht zu täuschen ist.</span></a>
+            <a href="https://www.rfc-editor.org/rfc/rfc1122" rel="noopener noreferrer" target="_blank"><span class="nl-tag">RFC 1122</span><span>Die Referenz, die das Schichtenmodell für das Internet festschreibt.</span></a>
+          </div>
+        </section>
+
+        <nav class="pager" aria-label="Room-Navigation">
+          <a href="../soon.html" rel="prev"><span class="pager__dir">← Zurück</span><span class="pager__title">Room 0x07 · Warum Netzwerke</span></a>
+          <a href="../soon.html" rel="next"><span class="pager__dir">Weiter →</span><span class="pager__title">Room 0x09 · Ethernet &amp; ARP</span></a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/data/rooms.js"></script>
+  <script src="../assets/data/glossar.js"></script>
+  <script src="../assets/js/highlight.js"></script>
+  <script src="../assets/js/terminal.js"></script>
+  <script src="../assets/js/room.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    (function () {
+      var capture =
+"00000000: e86a 641c 2b90 001b 4411 3ab7 0800 4500  .jd.+...D.:...E.\n" +
+"00000010: 004b 1a2b 4000 4006 b1e6 c0a8 0165 5db8  .K.+@.@......e].\n" +
+"00000020: d822 cf4e 0050 8f2a 1c07 0000 0000 5018  .\".N.P.*......P.\n" +
+"00000030: 7210 e1c4 0000 4745 5420 2f20 4854 5450  r.....GET / HTTP\n" +
+"00000040: 2f31 2e31 0d0a 486f 7374 3a20 6379 6265  /1.1..Host: cybe\n" +
+"00000050: 7270 6174 680d 0a0d 0a                   rpath....";
+      CyberTerminal.mount("#osi-terminal", {
+        user: "analyst", host: "osi-lab", start: "/home/analyst",
+        motd: "Übungs-Shell (simuliert). `ls` zeigt die Dateien, `help` die Befehle.",
+        fs: {
+          home: { analyst: {
+            "capture.hex": capture,
+            "notes.txt": "Mitschnitt am Lab-Switch, Port 3.\nEine einzelne HTTP-Anfrage an cyberpath:80.\nGesucht: Methode und Host in der ASCII-Spalte."
+          } },
+          etc: { hostname: "osi-lab" }
+        },
+        commands: {
+          curl: function (args) {
+            var hasUrl = args.some(function (a) { return a.indexOf("cyberpath") > -1 || a.indexOf("http") === 0; });
+            if (!hasUrl) return "curl: Ziel fehlt. Versuch: curl -v http://cyberpath/";
+            return [
+              "*   Trying 93.184.216.34:80...",
+              "* Connected to cyberpath (93.184.216.34) port 80",
+              "> GET / HTTP/1.1",
+              "> Host: cyberpath",
+              "> User-Agent: curl/8.5.0",
+              "> Accept: */*",
+              ">",
+              "< HTTP/1.1 200 OK",
+              "< Content-Type: text/html; charset=utf-8",
+              "< Content-Length: 33",
+              "<",
+              "<html><body>OSI Lab</body></html>",
+              "* Connection closed"
+            ];
+          },
+          dig: function (args) {
+            var name = args.filter(function (a) { return a[0] !== "+" && a[0] !== "-"; })[0] || "cyberpath";
+            return [
+              "; <<>> DiG 9.18 <<>> " + name,
+              ";; ANSWER SECTION:",
+              name + ".   300  IN  A  93.184.216.34",
+              "",
+              ";; Query time: 12 msec"
+            ];
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

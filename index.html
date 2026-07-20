@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="de" data-base="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberPath · Cybersecurity von Grund auf lernen</title>
+  <meta name="description" content="Interaktive Lernplattform für Cybersecurity: vom ersten Bit bis zu Angriff und Abwehr. 45 Rooms zum Mitmachen, simuliertes Terminal, geprüfte Antworten. Statisch, offline-fähig, ohne Tracking.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="index.html" aria-label="CyberPath Startseite">
+        <svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="1.5"/>
+          <rect x="7" y="7" width="10" height="10" rx="1" opacity="0.55"/>
+          <rect x="10.4" y="10.4" width="3.2" height="3.2" rx="0.5" fill="currentColor" stroke="none"/>
+        </svg>
+        CyberPath
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü öffnen">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14"/></svg>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Hauptnavigation">
+        <a href="#pfade">Pfade</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#ressourcen">Ressourcen</a>
+        <a href="#recht">Recht</a>
+        <button class="nav__search" data-open-search aria-label="Suche öffnen">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+          Suchen <kbd>/</kbd>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO: Packet Inspector ============ -->
+    <section class="hero">
+      <div class="shell">
+        <div class="hero__grid">
+          <div class="hero__lead">
+            <span class="eyebrow">Cybersecurity lernen · vom Bit zum Blue Team</span>
+            <h1>Jede Verbindung ist nur ein Strom aus Bytes. Hier lernst du, sie zu lesen.</h1>
+            <p>CyberPath beginnt bei der Frage, wie ein Computer überhaupt funktioniert, und führt dich bis zu Angriff und Abwehr. 45 Rooms zum Mitmachen, ein simuliertes Terminal, Antworten, die du selbst prüfst, und ein Weg, der Schritt für Schritt aufeinander aufbaut.</p>
+            <div class="hero__cta">
+              <a class="btn btn--signal" href="rooms/8-osi-modell.html">Demo-Room öffnen: OSI-Modell</a>
+              <a class="btn btn--ghost" href="#pfade">Alle Lernpfade</a>
+            </div>
+            <div class="hero__stats">
+              <div class="hero__stat"><b class="tnum">45</b><span>Rooms</span></div>
+              <div class="hero__stat"><b class="tnum">7</b><span>Lernpfade</span></div>
+              <div class="hero__stat"><b class="tnum">6</b><span>Werkzeuge</span></div>
+            </div>
+          </div>
+
+          <figure class="inspector" data-auto data-regions="eth,ip,tcp,http" aria-label="Annotierter Hex-Dump eines HTTP-Requests, aufgeteilt in seine Netzwerkschichten">
+            <figcaption class="inspector__bar">
+              <span>Packet Inspector</span>
+              <span aria-hidden="true">·</span>
+              <span>HTTP GET → cyberpath:80</span>
+            </figcaption>
+            <div class="inspector__body">
+              <div class="inspector__dump" role="img" aria-label="89 Byte: Ethernet-, IP-, TCP-Header und HTTP-Nutzlast in Hexadezimal und ASCII">
+        <div class="dump-row"><span class="dump-off">0000</span><span class="dump-hex"><span class="byte" data-r="eth">e8</span> <span class="byte" data-r="eth">6a</span> <span class="byte" data-r="eth">64</span> <span class="byte" data-r="eth">1c</span> <span class="byte" data-r="eth">2b</span> <span class="byte" data-r="eth">90</span> <span class="byte" data-r="eth">00</span> <span class="byte" data-r="eth">1b</span>  <span class="byte" data-r="eth">44</span> <span class="byte" data-r="eth">11</span> <span class="byte" data-r="eth">3a</span> <span class="byte" data-r="eth">b7</span> <span class="byte" data-r="eth">08</span> <span class="byte" data-r="eth">00</span> <span class="byte" data-r="ip">45</span> <span class="byte" data-r="ip">00</span></span><span class="dump-asc"><span class="byte" data-r="eth">.</span><span class="byte" data-r="eth">j</span><span class="byte" data-r="eth">d</span><span class="byte" data-r="eth">.</span><span class="byte" data-r="eth">+</span><span class="byte" data-r="eth">.</span><span class="byte" data-r="eth">.</span><span class="byte" data-r="eth">.</span><span class="byte" data-r="eth">D</span><span class="byte" data-r="eth">.</span><span class="byte" data-r="eth">:</span><span class="byte" data-r="eth">.</span><span class="byte" data-r="eth">.</span><span class="byte" data-r="eth">.</span><span class="byte" data-r="ip">E</span><span class="byte" data-r="ip">.</span></span></div>
+        <div class="dump-row"><span class="dump-off">0010</span><span class="dump-hex"><span class="byte" data-r="ip">00</span> <span class="byte" data-r="ip">4b</span> <span class="byte" data-r="ip">1a</span> <span class="byte" data-r="ip">2b</span> <span class="byte" data-r="ip">40</span> <span class="byte" data-r="ip">00</span> <span class="byte" data-r="ip">40</span> <span class="byte" data-r="ip">06</span>  <span class="byte" data-r="ip">b1</span> <span class="byte" data-r="ip">e6</span> <span class="byte" data-r="ip">c0</span> <span class="byte" data-r="ip">a8</span> <span class="byte" data-r="ip">01</span> <span class="byte" data-r="ip">65</span> <span class="byte" data-r="ip">5d</span> <span class="byte" data-r="ip">b8</span></span><span class="dump-asc"><span class="byte" data-r="ip">.</span><span class="byte" data-r="ip">K</span><span class="byte" data-r="ip">.</span><span class="byte" data-r="ip">+</span><span class="byte" data-r="ip">@</span><span class="byte" data-r="ip">.</span><span class="byte" data-r="ip">@</span><span class="byte" data-r="ip">.</span><span class="byte" data-r="ip">.</span><span class="byte" data-r="ip">.</span><span class="byte" data-r="ip">.</span><span class="byte" data-r="ip">.</span><span class="byte" data-r="ip">.</span><span class="byte" data-r="ip">e</span><span class="byte" data-r="ip">]</span><span class="byte" data-r="ip">.</span></span></div>
+        <div class="dump-row"><span class="dump-off">0020</span><span class="dump-hex"><span class="byte" data-r="ip">d8</span> <span class="byte" data-r="ip">22</span> <span class="byte" data-r="tcp">cf</span> <span class="byte" data-r="tcp">4e</span> <span class="byte" data-r="tcp">00</span> <span class="byte" data-r="tcp">50</span> <span class="byte" data-r="tcp">8f</span> <span class="byte" data-r="tcp">2a</span>  <span class="byte" data-r="tcp">1c</span> <span class="byte" data-r="tcp">07</span> <span class="byte" data-r="tcp">00</span> <span class="byte" data-r="tcp">00</span> <span class="byte" data-r="tcp">00</span> <span class="byte" data-r="tcp">00</span> <span class="byte" data-r="tcp">50</span> <span class="byte" data-r="tcp">18</span></span><span class="dump-asc"><span class="byte" data-r="ip">.</span><span class="byte" data-r="ip">"</span><span class="byte" data-r="tcp">.</span><span class="byte" data-r="tcp">N</span><span class="byte" data-r="tcp">.</span><span class="byte" data-r="tcp">P</span><span class="byte" data-r="tcp">.</span><span class="byte" data-r="tcp">*</span><span class="byte" data-r="tcp">.</span><span class="byte" data-r="tcp">.</span><span class="byte" data-r="tcp">.</span><span class="byte" data-r="tcp">.</span><span class="byte" data-r="tcp">.</span><span class="byte" data-r="tcp">.</span><span class="byte" data-r="tcp">P</span><span class="byte" data-r="tcp">.</span></span></div>
+        <div class="dump-row"><span class="dump-off">0030</span><span class="dump-hex"><span class="byte" data-r="tcp">72</span> <span class="byte" data-r="tcp">10</span> <span class="byte" data-r="tcp">e1</span> <span class="byte" data-r="tcp">c4</span> <span class="byte" data-r="tcp">00</span> <span class="byte" data-r="tcp">00</span> <span class="byte" data-r="http">47</span> <span class="byte" data-r="http">45</span>  <span class="byte" data-r="http">54</span> <span class="byte" data-r="http">20</span> <span class="byte" data-r="http">2f</span> <span class="byte" data-r="http">20</span> <span class="byte" data-r="http">48</span> <span class="byte" data-r="http">54</span> <span class="byte" data-r="http">54</span> <span class="byte" data-r="http">50</span></span><span class="dump-asc"><span class="byte" data-r="tcp">r</span><span class="byte" data-r="tcp">.</span><span class="byte" data-r="tcp">.</span><span class="byte" data-r="tcp">.</span><span class="byte" data-r="tcp">.</span><span class="byte" data-r="tcp">.</span><span class="byte" data-r="http">G</span><span class="byte" data-r="http">E</span><span class="byte" data-r="http">T</span><span class="byte" data-r="http"> </span><span class="byte" data-r="http">/</span><span class="byte" data-r="http"> </span><span class="byte" data-r="http">H</span><span class="byte" data-r="http">T</span><span class="byte" data-r="http">T</span><span class="byte" data-r="http">P</span></span></div>
+        <div class="dump-row"><span class="dump-off">0040</span><span class="dump-hex"><span class="byte" data-r="http">2f</span> <span class="byte" data-r="http">31</span> <span class="byte" data-r="http">2e</span> <span class="byte" data-r="http">31</span> <span class="byte" data-r="http">0d</span> <span class="byte" data-r="http">0a</span> <span class="byte" data-r="http">48</span> <span class="byte" data-r="http">6f</span>  <span class="byte" data-r="http">73</span> <span class="byte" data-r="http">74</span> <span class="byte" data-r="http">3a</span> <span class="byte" data-r="http">20</span> <span class="byte" data-r="http">63</span> <span class="byte" data-r="http">79</span> <span class="byte" data-r="http">62</span> <span class="byte" data-r="http">65</span></span><span class="dump-asc"><span class="byte" data-r="http">/</span><span class="byte" data-r="http">1</span><span class="byte" data-r="http">.</span><span class="byte" data-r="http">1</span><span class="byte" data-r="http">.</span><span class="byte" data-r="http">.</span><span class="byte" data-r="http">H</span><span class="byte" data-r="http">o</span><span class="byte" data-r="http">s</span><span class="byte" data-r="http">t</span><span class="byte" data-r="http">:</span><span class="byte" data-r="http"> </span><span class="byte" data-r="http">c</span><span class="byte" data-r="http">y</span><span class="byte" data-r="http">b</span><span class="byte" data-r="http">e</span></span></div>
+        <div class="dump-row"><span class="dump-off">0050</span><span class="dump-hex"><span class="byte" data-r="http">72</span> <span class="byte" data-r="http">70</span> <span class="byte" data-r="http">61</span> <span class="byte" data-r="http">74</span> <span class="byte" data-r="http">68</span> <span class="byte" data-r="http">0d</span> <span class="byte" data-r="http">0a</span> <span class="byte" data-r="http">0d</span>  <span class="byte" data-r="http">0a</span></span><span class="dump-asc"><span class="byte" data-r="http">r</span><span class="byte" data-r="http">p</span><span class="byte" data-r="http">a</span><span class="byte" data-r="http">t</span><span class="byte" data-r="http">h</span><span class="byte" data-r="http">.</span><span class="byte" data-r="http">.</span><span class="byte" data-r="http">.</span><span class="byte" data-r="http">.</span></span></div>
+              </div>
+              <div class="inspector__legend">
+                <div class="layer" data-r="eth">
+                  <div class="layer__tag">L2 · Sicherung</div>
+                  <div class="layer__name">Ethernet-Rahmen</div>
+                  <div class="layer__desc">MAC-Adressen von Quelle und Ziel, gültig im lokalen Netz.</div>
+                </div>
+                <div class="layer" data-r="ip">
+                  <div class="layer__tag">L3 · Vermittlung</div>
+                  <div class="layer__name">IP-Header</div>
+                  <div class="layer__desc">Quell- und Ziel-IP, damit Router den Weg über Netze finden.</div>
+                </div>
+                <div class="layer" data-r="tcp">
+                  <div class="layer__tag">L4 · Transport</div>
+                  <div class="layer__name">TCP-Header</div>
+                  <div class="layer__desc">Ports und Sequenznummern für eine zuverlässige Verbindung.</div>
+                </div>
+                <div class="layer" data-r="http">
+                  <div class="layer__tag">L7 · Anwendung</div>
+                  <div class="layer__name">HTTP-Nutzlast</div>
+                  <div class="layer__desc">Die eigentliche Anfrage: GET / HTTP/1.1, Host: cyberpath.</div>
+                </div>
+              </div>
+            </div>
+          </figure>
+        </div>
+        <p class="mono hero__caption">Dieselbe Anfrage, sechs Zeilen Hex. Jede Schicht legt ihren eigenen Header davor. Genau das ist Kapselung.</p>
+      </div>
+    </section>
+
+    <!-- ============ Phase-1 Hinweis / Demo ============ -->
+    <section class="shell section">
+      <div class="note reveal">
+        <span class="note__label">Phase 1 · Fundament</span>
+        <p>Das Designsystem, das Room-Template, das simulierte Terminal und die Antwortprüfung stehen. Als vollständig ausgebautes Beispiel ist <a href="rooms/8-osi-modell.html">Room 8: Das OSI-Modell</a> fertig. Die übrigen 44 Rooms folgen pfadweise.</p>
+      </div>
+    </section>
+
+    <!-- ============ Lernpfade ============ -->
+    <section class="shell section" id="pfade" aria-labelledby="pfade-h">
+      <div class="eyebrow-row"><span class="eyebrow">Der Weg</span></div>
+      <h2 id="pfade-h">Sieben Lernpfade, ein roter Faden.</h2>
+      <p>Jeder Pfad baut auf dem vorherigen auf. Du kannst vorne anfangen oder direkt dort einsteigen, wo deine Lücken sind. Der Fortschritt bleibt in deinem Browser gespeichert.</p>
+
+      <div class="path-list stack">
+        <a class="path-row reveal" href="soon.html">
+          <span class="path-row__no tnum">0</span>
+          <span><span class="path-row__title">Wie ein Computer funktioniert</span><span class="path-row__meta">Bits, Hardware, Betriebssystem, Speicher: das Fundament unter allem.</span></span>
+          <span class="path-row__count"><span data-path-progress="1,2,3,4,5,6">0/6</span> Rooms</span>
+        </a>
+        <a class="path-row reveal" href="soon.html">
+          <span class="path-row__no tnum">1</span>
+          <span><span class="path-row__title">Netzwerke von Grund auf</span><span class="path-row__meta">Vom Kabel bis HTTP: wie Daten reisen und wo sie angreifbar werden. Enthält Room 8.</span></span>
+          <span class="path-row__count"><span data-path-progress="7,8,9,10,11,12,13,14,15">0/9</span> Rooms</span>
+        </a>
+        <a class="path-row reveal" href="soon.html">
+          <span class="path-row__no tnum">2</span>
+          <span><span class="path-row__title">Betriebssysteme für Security</span><span class="path-row__meta">Linux und Windows von innen, plus Bash und PowerShell.</span></span>
+          <span class="path-row__count"><span data-path-progress="16,17,18,19,20">0/5</span> Rooms</span>
+        </a>
+        <a class="path-row reveal" href="soon.html">
+          <span class="path-row__no tnum">3</span>
+          <span><span class="path-row__title">Security-Fundamente</span><span class="path-row__meta">Schutzziele, Kryptographie, Authentifizierung, Angreiferdenken.</span></span>
+          <span class="path-row__count"><span data-path-progress="21,22,23,24,25,26">0/6</span> Rooms</span>
+        </a>
+        <a class="path-row reveal" href="soon.html">
+          <span class="path-row__no tnum">4</span>
+          <span><span class="path-row__title">Offensive Security verstehen</span><span class="path-row__meta">Angriffe konzeptionell, immer mit dem sicheren Gegenbeispiel.</span></span>
+          <span class="path-row__count"><span data-path-progress="27,28,29,30,31,32">0/6</span> Rooms</span>
+        </a>
+        <a class="path-row reveal" href="soon.html">
+          <span class="path-row__no tnum">5</span>
+          <span><span class="path-row__title">Defensive Security</span><span class="path-row__meta">SOC, Incident Response, Forensik, Härtung, Netzwerkverteidigung.</span></span>
+          <span class="path-row__count"><span data-path-progress="33,34,35,36,37,38">0/6</span> Rooms</span>
+        </a>
+        <a class="path-row reveal" href="soon.html">
+          <span class="path-row__no tnum">6</span>
+          <span><span class="path-row__title">Fortgeschritten und Karriere</span><span class="path-row__meta">Reverse Engineering, Cloud, DevSecOps, Recht, der Weg in den Beruf.</span></span>
+          <span class="path-row__count"><span data-path-progress="39,40,41,42,43,44,45">0/7</span> Rooms</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ Fortschritt ============ -->
+    <section class="shell section" aria-labelledby="fortschritt-h">
+      <div class="panel registered">
+        <div class="eyebrow-row"><span class="eyebrow">Dein Stand</span></div>
+        <h2 id="fortschritt-h" style="margin-top: var(--sp-3);">Fortschritt</h2>
+        <p>Gelöste Rooms zählen automatisch hoch. Nichts verlässt deinen Rechner. Du kannst den Stand als Datei sichern und auf einem anderen Gerät wieder einlesen.</p>
+        <div class="progress" style="margin-top: var(--sp-4);" data-progress-total="45">
+          <span class="progress__track"><span class="progress__fill" data-progress-bar></span></span>
+          <span class="progress__count" data-progress-label>0 / 45 Rooms</span>
+        </div>
+        <div class="hero__cta" style="margin-top: var(--sp-5);">
+          <button class="btn btn--sm" data-action="export-progress">Fortschritt sichern</button>
+          <button class="btn btn--sm btn--ghost" data-action="import-progress">Fortschritt laden</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Roadmap-Teaser ============ -->
+    <section class="shell section" id="roadmap" aria-labelledby="roadmap-h">
+      <div class="eyebrow-row"><span class="eyebrow">Landkarte</span></div>
+      <h2 id="roadmap-h">Die Strecke auf einen Blick.</h2>
+      <p>Sieben Etappen von den Grundlagen bis zur Spezialisierung. Die volle, interaktive Roadmap mit allen Abhängigkeiten kommt als eigene Seite.</p>
+      <div class="panel registered" style="margin-top: var(--sp-5); overflow-x: auto;">
+        <svg class="roadmap-svg" viewBox="0 0 760 120" width="100%" height="120" role="img" aria-label="Lernpfad-Spine mit sieben Etappen von 0 bis 6" style="min-width: 640px;">
+          <line x1="40" y1="60" x2="720" y2="60" class="rm-spine"/>
+          <g class="rm-num">
+            <g><circle cx="40" cy="60" r="9" class="rm-dot rm-dot--done"/><text x="40" y="64" text-anchor="middle" class="rm-in">0</text><text x="40" y="92" text-anchor="middle" class="rm-lbl">Computer</text></g>
+            <g><circle cx="153" cy="60" r="9" class="rm-dot rm-dot--done"/><text x="153" y="64" text-anchor="middle" class="rm-in">1</text><text x="153" y="92" text-anchor="middle" class="rm-lbl">Netzwerke</text></g>
+            <g><circle cx="266" cy="60" r="9" class="rm-dot"/><text x="266" y="64" text-anchor="middle" class="rm-on">2</text><text x="266" y="92" text-anchor="middle" class="rm-lbl">Betriebssyst.</text></g>
+            <g><circle cx="380" cy="60" r="9" class="rm-dot"/><text x="380" y="64" text-anchor="middle" class="rm-on">3</text><text x="380" y="92" text-anchor="middle" class="rm-lbl">Fundamente</text></g>
+            <g><circle cx="493" cy="60" r="9" class="rm-dot rm-dot--atk"/><text x="493" y="64" text-anchor="middle" class="rm-on">4</text><text x="493" y="92" text-anchor="middle" class="rm-lbl">Offensive</text></g>
+            <g><circle cx="606" cy="60" r="9" class="rm-dot rm-dot--def"/><text x="606" y="64" text-anchor="middle" class="rm-on">5</text><text x="606" y="92" text-anchor="middle" class="rm-lbl">Defensive</text></g>
+            <g><circle cx="720" cy="60" r="9" class="rm-dot"/><text x="720" y="64" text-anchor="middle" class="rm-on">6</text><text x="720" y="92" text-anchor="middle" class="rm-lbl">Fortgeschr.</text></g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ============ Recht & Ethik ============ -->
+    <section class="shell section" id="recht" aria-labelledby="recht-h">
+      <div class="eyebrow-row"><span class="eyebrow">Grundhaltung</span></div>
+      <h2 id="recht-h">Recht und Ethik zuerst.</h2>
+      <div class="warn">
+        <span class="warn__label">Rechtlicher Hinweis</span>
+        <p>CyberPath ist defensiv und bildungsorientiert. Angriffstechniken werden erklärt, damit du sie verstehst und abwehrst: konzeptionell, im Kontext und immer mit dem sicheren Gegenbeispiel. Du findest hier keine einsatzfertigen Anleitungen gegen fremde Systeme.</p>
+        <p>Zugriff auf oder Veränderung von IT-Systemen ohne Erlaubnis ist strafbar: in Deutschland nach <b>§§ 202a–202c StGB</b> (Ausspähen und Abfangen von Daten) und <b>§§ 303a, 303b StGB</b> (Datenveränderung, Computersabotage), im Vereinigten Königreich nach dem <b>Computer Misuse Act 1990</b>. Übe ausschließlich auf Systemen, die dir gehören, oder in dafür vorgesehenen <a href="#ressourcen">legalen Übungsumgebungen</a>.</p>
+      </div>
+    </section>
+
+    <!-- ============ Ressourcen ============ -->
+    <section class="shell section" id="ressourcen" aria-labelledby="ressourcen-h">
+      <div class="eyebrow-row"><span class="eyebrow">Legal üben</span></div>
+      <h2 id="ressourcen-h">Wo du gefahrlos praktizierst.</h2>
+      <p>Diese Umgebungen sind ausdrücklich zum Lernen und Angreifen gedacht. Auf ihnen darfst du alles ausprobieren, was hier erklärt wird.</p>
+      <div class="card-grid">
+        <a class="rc" href="https://www.vulnhub.com/" rel="noopener noreferrer" target="_blank"><span class="rc__offset">VM</span><span class="rc__title">Eigene VM + Metasploitable</span><span class="rc__desc">Verwundbare Ziel-VM im isolierten Host-only-Netz, komplett unter deiner Kontrolle.</span></a>
+        <a class="rc" href="https://github.com/digininja/DVWA" rel="noopener noreferrer" target="_blank"><span class="rc__offset">WEB</span><span class="rc__title">DVWA</span><span class="rc__desc">Damn Vulnerable Web Application: OWASP-Schwachstellen zum Anfassen, lokal gehostet.</span></a>
+        <a class="rc" href="https://overthewire.org/wargames/" rel="noopener noreferrer" target="_blank"><span class="rc__offset">CLI</span><span class="rc__title">OverTheWire</span><span class="rc__desc">Wargames über SSH, die Linux und Grundlagen Level für Level aufbauen.</span></a>
+        <a class="rc" href="https://portswigger.net/web-security" rel="noopener noreferrer" target="_blank"><span class="rc__offset">WEB</span><span class="rc__title">PortSwigger Academy</span><span class="rc__desc">Kostenlose, geführte Labs zu Web-Sicherheit mit echten Angriffsübungen.</span></a>
+        <a class="rc" href="https://tryhackme.com/" rel="noopener noreferrer" target="_blank"><span class="rc__offset">LAB</span><span class="rc__title">TryHackMe</span><span class="rc__desc">Geführte Rooms im Browser, vom Einstieg bis zu realistischen Szenarien.</span></a>
+        <a class="rc" href="https://www.hackthebox.com/" rel="noopener noreferrer" target="_blank"><span class="rc__offset">LAB</span><span class="rc__title">Hack The Box</span><span class="rc__desc">Herausfordernde Maschinen und Challenges für Fortgeschrittene.</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="site-foot__inner">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom: var(--sp-3);">
+          <svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><rect x="7" y="7" width="10" height="10" rx="1" opacity="0.55"/><rect x="10.4" y="10.4" width="3.2" height="3.2" rx="0.5" fill="currentColor" stroke="none"/></svg>
+          CyberPath
+        </a>
+        <p class="site-foot__meta">Statisch, offline-fähig, keine Cookies, kein Tracking. Dein Fortschritt bleibt im Browser. Lizenz: MIT.</p>
+      </div>
+      <div>
+        <h4>Lernen</h4>
+        <ul>
+          <li><a href="#pfade">Alle Lernpfade</a></li>
+          <li><a href="rooms/8-osi-modell.html">Demo: Room 8</a></li>
+          <li><a href="#roadmap">Roadmap</a></li>
+          <li><a href="#" data-open-search>Suche</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Sicher üben</h4>
+        <ul>
+          <li><a href="#recht">Recht &amp; Ethik</a></li>
+          <li><a href="#ressourcen">Übungsumgebungen</a></li>
+          <li><a href="https://owasp.org/" rel="noopener noreferrer" target="_blank">OWASP</a></li>
+          <li><a href="https://attack.mitre.org/" rel="noopener noreferrer" target="_blank">MITRE ATT&amp;CK</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/data/rooms.js"></script>
+  <script src="assets/data/glossar.js"></script>
+  <script src="assets/js/highlight.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
