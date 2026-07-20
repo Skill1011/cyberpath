@@ -42,11 +42,11 @@ kein CDN, per Doppelklick auf `index.html` lauffähig.
   - [x] 0x0E WLAN, VPN, Proxies, Firewalls
   - [x] 0x0F Paketanalyse mit Wireshark
 - Pfad 2 — Betriebssysteme für Security
-  - [ ] 0x10 Linux: Shell, Rechte, Prozesse
-  - [ ] 0x11 Bash-Scripting
-  - [ ] 0x12 Windows-Interna
-  - [ ] 0x13 Active Directory
-  - [ ] 0x14 PowerShell für Verteidigung
+  - [x] 0x10 Linux: Shell, Rechte, Prozesse
+  - [x] 0x11 Bash-Scripting
+  - [x] 0x12 Windows-Interna
+  - [x] 0x13 Active Directory
+  - [x] 0x14 PowerShell für Verteidigung
 - Pfad 3 — Security-Fundamente
   - [ ] 0x15 CIA-Triade und Bedrohungsmodell
   - [ ] 0x16 Kryptographie und PKI

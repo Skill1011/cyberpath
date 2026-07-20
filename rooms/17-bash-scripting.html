@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="de" data-base="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room 0x11 · Bash-Scripting · CyberPath</title>
+  <meta name="description" content="Ein Skript ist nur eine Liste von Befehlen, die sonst niemand mehr von Hand tippt. In der Security automatisierst du damit Scans, Auswertungen und Aufräumarbeiten.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="../index.html" aria-label="CyberPath Startseite">
+        <svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><rect x="7" y="7" width="10" height="10" rx="1" opacity="0.55"/><rect x="10.4" y="10.4" width="3.2" height="3.2" rx="0.5" fill="currentColor" stroke="none"/></svg>
+        CyberPath
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü öffnen">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14"/></svg>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Hauptnavigation">
+        <a href="../index.html#pfade">Pfade</a>
+        <a href="../index.html#roadmap">Roadmap</a>
+        <a href="../index.html#ressourcen">Ressourcen</a>
+        <button class="nav__search" data-open-search aria-label="Suche öffnen">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+          Suchen <kbd>/</kbd>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" data-room="17">
+    <div class="sheet">
+      <aside class="sheet__margin" aria-label="Schnellreferenz">
+        <div class="margin-note">
+          <span class="m-key">Room</span>
+          0x11 · Pfad 2<br>Betriebssysteme für Security
+        </div>
+        <div class="margin-note">
+          <span class="m-key">Bausteine</span>
+          $VAR liest<br>| verkettet<br>#! wählt Shell<br>Exit 0 = ok
+        </div>
+        <div class="margin-note">
+          <span class="m-key">Schleife</span>
+          for f in *; do<br>&nbsp;&nbsp;echo $f<br>done
+        </div>
+      </aside>
+
+      <div class="sheet__main">
+        <header class="room-head">
+          <div class="room-head__offset">Room 0x11</div>
+          <h1>Bash-Scripting</h1>
+          <p class="room-head__lede">Ein Skript ist nur eine Liste von Befehlen, die sonst niemand mehr von Hand tippt. In der Security automatisierst du damit Scans, Auswertungen und Aufräumarbeiten.</p>
+          <div class="meta-row">
+            <span class="chip chip--aufbau"><b>Aufbau</b></span>
+            <span class="chip">Dauer <b>45 Min</b></span>
+            <span class="chip">Voraussetzung <a href="../rooms/16-linux-grundlagen.html">Room 0x10</a></span>
+            <span class="chip">Pfad <b>2 · Betriebssysteme</b></span>
+          </div>
+          <ul class="objectives">
+            <li>Du liest und setzt Variablen in Bash.</li>
+            <li>Du kennst die Shebang-Zeile und Exit-Codes.</li>
+            <li>Du verkettest Befehle mit einer Pipe.</li>
+            <li>Du erkennst, warum sauberes Quoting Injection verhindert.</li>
+          </ul>
+        </header>
+
+        <div class="legal-banner" role="note">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2l7 4v5c0 3.5-3 6-7 7-4-1.5-7-3.5-7-7V6z"/></svg>
+          <p><b>Legal üben.</b> Wende alles nur auf eigenen Systemen oder in <a href="../index.html#ressourcen">freigegebenen Laboren</a> an. Zugriff auf fremde Systeme ohne Erlaubnis ist strafbar (§§ 202a–202c, 303a/b StGB).</p>
+        </div>
+
+        <div class="progress" aria-label="Fortschritt in diesem Room">
+          <span class="progress__track"><span class="progress__fill"></span></span>
+          <span class="progress__count">0 / 3</span>
+        </div>
+
+        <article class="task section" id="task-1">
+          <div class="task__head"><span class="task__num">Aufgabe 01</span></div>
+          <h2>Variablen und Struktur</h2>
+          <p>Eine Variable hältst du mit <code>name="wert"</code> fest (ohne Leerzeichen um das Gleichheitszeichen). Ausgelesen wird sie mit einem vorangestellten Dollarzeichen: <code>echo "$name"</code>. Die Anführungszeichen bewahren den Wert als Ganzes, auch wenn Leerzeichen darin stehen.</p>
+          <div class="code">
+            <div class="code__bar"><span class="code__lang">Ein Skript mit Shebang</span></div>
+            <pre><code data-lang="bash">#!/bin/bash
+name="Welt"
+echo "Hallo, $name"
+# Kommandosubstitution: Ausgabe eines Befehls einfangen
+heute=$(date +%F)
+echo "Heute ist $heute"</code></pre>
+          </div>
+          <div class="question" data-answer="09fc96082d34c2dfc1295d92073b5ea1dc8ef8da95f14dfded011ffb96d3e54b" data-qid="q1" data-normalize="exact" data-praise="Genau.">
+            <p class="question__prompt">Welches Zeichen stellst du einem Variablennamen voran, um seinen Wert zu lesen?</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Ein Zeichen…" aria-label="Antwort auf q1">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p>Das Dollarzeichen <code>$</code>, also <code>$name</code>.</p></div></details>
+          </div>
+        </article>
+
+        <article class="task section" id="task-2">
+          <div class="task__head"><span class="task__num">Aufgabe 02</span></div>
+          <h2>Shebang, Exit-Codes, Schleifen</h2>
+          <p>Die erste Zeile eines Skripts, die <b>Shebang</b>, legt fest, womit es ausgeführt wird: <code>#!/bin/bash</code>. Jeder Befehl liefert danach einen <b>Exit-Code</b>: 0 bedeutet Erfolg, jede andere Zahl einen Fehler. Skripte prüfen diesen Code, um zu entscheiden, wie es weitergeht.</p>
+          <div class="code">
+            <div class="code__bar"><span class="code__lang">Schleife und Bedingung</span></div>
+            <pre><code data-lang="bash">#!/bin/bash
+for datei in *.log; do
+  if grep -q "Failed" "$datei"; then
+    echo "$datei enthaelt Fehlversuche"
+  fi
+done</code></pre>
+          </div>
+          <div class="question" data-answer="5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9" data-qid="q2" data-praise="Richtig.">
+            <p class="question__prompt">Welchen Exit-Code gibt ein erfolgreiches Kommando in Bash zurück?</p>
+            <form class="question__form">
+              <input class="question__input" type="text" inputmode="numeric" placeholder="Eine Zahl…" aria-label="Antwort auf q2">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p><b>0</b>. Alles andere signalisiert einen Fehler.</p></div></details>
+          </div>
+        </article>
+
+        <article class="task section" id="task-3">
+          <div class="task__head"><span class="task__num">Aufgabe 03</span></div>
+          <h2>Pipes und sicheres Quoting</h2>
+          <p>Die Stärke der Shell ist die <b>Pipe</b> <code>|</code>: Sie leitet die Ausgabe eines Befehls direkt als Eingabe in den nächsten. <code>cat auth.log | grep Failed | wc -l</code> zählt in einem Rutsch die Fehlversuche.</p>
+          <ol class="instructions">
+            <li>Probiere eine Pipeline: <code>ls</code>, dann <code>cat liste.txt</code>, dann <code>grep ssh liste.txt</code>.</li>
+          </ol>
+          <div id="bash-terminal" aria-label="Übungs-Terminal"></div>
+          <div class="warn">
+            <span class="warn__label">So bricht es</span>
+            <p>Baust du Befehle aus ungeprüften Eingaben zusammen, kann eine Eingabe zum Befehl werden, das ist Command Injection. Schreibt jemand als „Dateiname“ etwas wie <code>; rm -rf ~</code>, führt ein unvorsichtiges Skript das mit aus.</p>
+          </div>
+          <div class="harden">
+            <span class="harden__label">So härtest du</span>
+            <p>Setz Variablen immer in doppelte Anführungszeichen (<code>"$var"</code>) und übergib Nutzereingaben nie ungeprüft an die Shell. So bleibt Eingabe Eingabe und wird nie zu Code.</p>
+          </div>
+          <div class="question" data-answer="cbe5cfdf7c2118a9c3d78ef1d684f3afa089201352886449a06a6511cfef74a7" data-qid="q3" data-normalize="exact" data-praise="Korrekt.">
+            <p class="question__prompt">Mit welchem Zeichen leitest du die Ausgabe eines Befehls als Eingabe in den nächsten? (ein Zeichen)</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Ein Zeichen…" aria-label="Antwort auf q3">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p>Die Pipe <code>|</code>.</p></div></details>
+          </div>
+        </article>
+
+        <div class="badge-earned" role="status">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 3l3.6 2.6 4.4.1 1.3 4.2 3.6 2.6-1.4 4.2 1.4 4.2-3.6 2.6-1.3 4.2-4.4.1L16 33l-3.6-2.6-4.4-.1-1.3-4.2L3.1 23l1.4-4.2L3.1 14.6 6.7 12l1.3-4.2 4.4-.1z"/><path d="M11 16.5l3.2 3.2L21 12.5"/></svg>
+          <div><b>Room 0x11 abgeschlossen.</b><br>Du schreibst kleine Bash-Skripte. Als Nächstes wechselst du zu Windows.</div>
+        </div>
+
+        <section class="section" aria-labelledby="zus-h">
+          <div class="eyebrow-row"><span class="eyebrow">In fünf Sätzen</span></div>
+          <h2 id="zus-h">Was hängen bleibt</h2>
+          <ol class="summary-list">
+            <li>Variablen setzt du mit name=wert und liest sie mit $name.</li>
+            <li>Die Shebang wählt den Interpreter, Exit-Code 0 heißt Erfolg.</li>
+            <li>Schleifen und Bedingungen steuern den Ablauf eines Skripts.</li>
+            <li>Die Pipe | verkettet Befehle zu mächtigen Einzeilern.</li>
+            <li>Sauberes Quoting verhindert Command Injection.</li>
+          </ol>
+        </section>
+
+        <section class="section" aria-labelledby="weiter-h">
+          <div class="eyebrow-row"><span class="eyebrow">Weiter</span></div>
+          <h2 id="weiter-h">Vertiefen</h2>
+          <div class="next-list">
+            <a href="../rooms/18-windows-interna.html"><span class="nl-tag">Room 0x12</span><span>Die andere große Welt: Windows von innen.</span></a>
+          </div>
+        </section>
+
+        <nav class="pager" aria-label="Room-Navigation">
+          <a href="../rooms/16-linux-grundlagen.html" rel="prev"><span class="pager__dir">← Zurück</span><span class="pager__title">Room 0x10 · Linux-Grundlagen</span></a>
+          <a href="../rooms/18-windows-interna.html" rel="next"><span class="pager__dir">Weiter →</span><span class="pager__title">Room 0x12 · Windows-Interna</span></a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/data/rooms.js"></script>
+  <script src="../assets/data/glossar.js"></script>
+  <script src="../assets/js/highlight.js"></script>
+  <script src="../assets/js/terminal.js"></script>
+  <script src="../assets/js/room.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    (function(){
+      CyberTerminal.mount("#bash-terminal", {
+        user: "admin", host: "srv01", start: "/home/admin",
+        motd: "Übungs-Shell (simuliert). Verkette Befehle mit einer Pipe.",
+        fs: { home: { admin: { "liste.txt": "web ssh dns\nssh vpn\nmail dns" } } }
+      });
+    })();
+  </script>
+</body>
+</html>

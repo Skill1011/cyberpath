@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de" data-base="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room 0x10 · Linux: Shell, Rechte, Prozesse · CyberPath</title>
+  <meta name="description" content="Linux trägt das Internet und fast jedes Security-Werkzeug. Wer sich in der Shell zu Hause fühlt, arbeitet auf Servern, in Laboren und bei der Analyse gleichermaßen sicher.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="../index.html" aria-label="CyberPath Startseite">
+        <svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><rect x="7" y="7" width="10" height="10" rx="1" opacity="0.55"/><rect x="10.4" y="10.4" width="3.2" height="3.2" rx="0.5" fill="currentColor" stroke="none"/></svg>
+        CyberPath
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü öffnen">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14"/></svg>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Hauptnavigation">
+        <a href="../index.html#pfade">Pfade</a>
+        <a href="../index.html#roadmap">Roadmap</a>
+        <a href="../index.html#ressourcen">Ressourcen</a>
+        <button class="nav__search" data-open-search aria-label="Suche öffnen">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+          Suchen <kbd>/</kbd>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" data-room="16">
+    <div class="sheet">
+      <aside class="sheet__margin" aria-label="Schnellreferenz">
+        <div class="margin-note">
+          <span class="m-key">Room</span>
+          0x10 · Pfad 2<br>Betriebssysteme für Security
+        </div>
+        <div class="margin-note">
+          <span class="m-key">Baum</span>
+          /etc Konfig<br>/var/log Logs<br>/home Nutzer<br>/bin Programme
+        </div>
+        <div class="margin-note">
+          <span class="m-key">Prozesse</span>
+          ps zeigt<br>PID = Nummer<br>systemd startet
+        </div>
+      </aside>
+
+      <div class="sheet__main">
+        <header class="room-head">
+          <div class="room-head__offset">Room 0x10</div>
+          <h1>Linux: Shell, Rechte, Prozesse</h1>
+          <p class="room-head__lede">Linux trägt das Internet und fast jedes Security-Werkzeug. Wer sich in der Shell zu Hause fühlt, arbeitet auf Servern, in Laboren und bei der Analyse gleichermaßen sicher.</p>
+          <div class="meta-row">
+            <span class="chip chip--aufbau"><b>Aufbau</b></span>
+            <span class="chip">Dauer <b>50 Min</b></span>
+            <span class="chip">Voraussetzung <a href="../rooms/15-paketanalyse.html">Room 0x0F</a></span>
+            <span class="chip">Pfad <b>2 · Betriebssysteme</b></span>
+          </div>
+          <ul class="objectives">
+            <li>Du findest dich im Linux-Dateibaum zurecht.</li>
+            <li>Du benennst, wo Konfiguration und Logs liegen.</li>
+            <li>Du erklärst, was systemd tut.</li>
+            <li>Du durchsuchst ein Logfile im Terminal.</li>
+          </ul>
+        </header>
+
+        <div class="legal-banner" role="note">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2l7 4v5c0 3.5-3 6-7 7-4-1.5-7-3.5-7-7V6z"/></svg>
+          <p><b>Legal üben.</b> Wende alles nur auf eigenen Systemen oder in <a href="../index.html#ressourcen">freigegebenen Laboren</a> an. Zugriff auf fremde Systeme ohne Erlaubnis ist strafbar (§§ 202a–202c, 303a/b StGB).</p>
+        </div>
+
+        <div class="progress" aria-label="Fortschritt in diesem Room">
+          <span class="progress__track"><span class="progress__fill"></span></span>
+          <span class="progress__count">0 / 3</span>
+        </div>
+
+        <article class="task section" id="task-1">
+          <div class="task__head"><span class="task__num">Aufgabe 01</span></div>
+          <h2>Der Dateibaum und die Shell</h2>
+          <p>Unter Linux hat jedes Ding seinen Ort. <code>/etc</code> hält die systemweite Konfiguration, <code>/var/log</code> die Logdateien, <code>/home</code> die Benutzerverzeichnisse, <code>/bin</code> und <code>/usr/bin</code> die Programme. Wer diese Struktur kennt, findet auf jedem Linux-System sofort das Richtige.</p>
+          <p>Bedient wird das alles über die <b>Shell</b>, eine textbasierte Eingabe. Befehle wie <code>ls</code>, <code>cd</code>, <code>cat</code> und <code>grep</code> sind das tägliche Werkzeug. Sie lassen sich verketten und automatisieren, was grafische Oberflächen nicht bieten.</p>
+          <div class="question" data-answer="2824684de3d1a19390ca88cf826e77c6f750657e552edb83d466666c37521a08" data-qid="q1" data-normalize="exact" data-praise="Genau.">
+            <p class="question__prompt">In welchem Verzeichnis liegen unter Linux die systemweiten Konfigurationsdateien?</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Ein Pfad…" aria-label="Antwort auf q1">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p>In <code>/etc</code>.</p></div></details>
+          </div>
+        </article>
+
+        <article class="task section" id="task-2">
+          <div class="task__head"><span class="task__num">Aufgabe 02</span></div>
+          <h2>Prozesse und systemd</h2>
+          <p>Jedes laufende Programm ist ein <b>Prozess</b> mit einer eindeutigen Nummer, der PID. <code>ps</code> und <code>top</code> zeigen sie an. Prozesse lassen sich mit Signalen steuern, etwa freundlich beenden oder hart abschießen.</p>
+          <p>Was beim Start läuft und welche Dienste dauerhaft aktiv sind, verwaltet auf modernen Distributionen <b>systemd</b>. Mit <code>systemctl status ssh</code> siehst du, ob der SSH-Dienst läuft. systemd startet Dienste, hält sie am Leben und schreibt ihre Logs.</p>
+          <div class="question" data-answer="e0031c189e34e10d9c202fa8d75f72d3296a239164fe6b07e7dc206c7b723d98" data-qid="q2" data-praise="Korrekt.">
+            <p class="question__prompt">Welches System verwaltet auf modernen Linux-Distributionen die Dienste und den Startvorgang?</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Ein Wort…" aria-label="Antwort auf q2">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p><b>systemd</b>. Sein Werkzeug ist <code>systemctl</code>.</p></div></details>
+          </div>
+        </article>
+
+        <article class="task section" id="task-3">
+          <div class="task__head"><span class="task__num">Aufgabe 03</span></div>
+          <h2>Praxis: ein Logfile durchsuchen</h2>
+          <p>Logdateien sind das Gedächtnis eines Systems. In <code>/var/log/auth.log</code> steht jede An- und Abmeldung. Finde heraus, welcher Benutzer sich erfolgreich per SSH angemeldet hat.</p>
+          <ol class="instructions">
+            <li>Ins Log-Verzeichnis wechseln: <code>cd /var/log</code>, dann <code>ls</code>.</li>
+            <li>Erfolgreiche Anmeldungen filtern: <code>grep Accepted auth.log</code>.</li>
+          </ol>
+          <div id="linux-terminal" aria-label="Übungs-Terminal"></div>
+          <div class="harden">
+            <span class="harden__label">So härtest du</span>
+            <p>Wer Logs liest, sieht Angriffe. Viele fehlgeschlagene Anmeldungen (<code>Failed password</code>) hintereinander sind ein Brute-Force-Versuch. Verteidiger sperren solche Quellen automatisch, etwa mit fail2ban.</p>
+          </div>
+          <div class="question" data-answer="8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918" data-qid="q3" data-praise="Sauber gefunden.">
+            <p class="question__prompt">Welcher Benutzer meldete sich laut auth.log erfolgreich per SSH an?</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Ein Benutzername…" aria-label="Antwort auf q3">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Hinweis</summary><div class="hint-body"><p>Tippe <code>grep Accepted auth.log</code>. Der Name steht nach „for“.</p></div></details>
+            <details><summary>Lösung</summary><div class="hint-body"><p><b>admin</b>. Die Zeile lautet „Accepted password for admin“.</p></div></details>
+          </div>
+        </article>
+
+        <div class="badge-earned" role="status">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 3l3.6 2.6 4.4.1 1.3 4.2 3.6 2.6-1.4 4.2 1.4 4.2-3.6 2.6-1.3 4.2-4.4.1L16 33l-3.6-2.6-4.4-.1-1.3-4.2L3.1 23l1.4-4.2L3.1 14.6 6.7 12l1.3-4.2 4.4-.1z"/><path d="M11 16.5l3.2 3.2L21 12.5"/></svg>
+          <div><b>Room 0x10 abgeschlossen.</b><br>Du bewegst dich in der Shell. Als Nächstes automatisierst du sie mit Bash.</div>
+        </div>
+
+        <section class="section" aria-labelledby="zus-h">
+          <div class="eyebrow-row"><span class="eyebrow">In fünf Sätzen</span></div>
+          <h2 id="zus-h">Was hängen bleibt</h2>
+          <ol class="summary-list">
+            <li>Der Linux-Baum ordnet alles: /etc für Konfig, /var/log für Logs, /home für Nutzer.</li>
+            <li>Die Shell bedient das System über verkettbare Textbefehle.</li>
+            <li>Jeder Prozess hat eine PID; ps und top zeigen sie.</li>
+            <li>systemd verwaltet Dienste und den Startvorgang.</li>
+            <li>Logs wie auth.log verraten An- und Abmeldungen und Angriffsversuche.</li>
+          </ol>
+        </section>
+
+        <section class="section" aria-labelledby="weiter-h">
+          <div class="eyebrow-row"><span class="eyebrow">Weiter</span></div>
+          <h2 id="weiter-h">Vertiefen</h2>
+          <div class="next-list">
+            <a href="../rooms/17-bash-scripting.html"><span class="nl-tag">Room 0x11</span><span>Wiederkehrende Aufgaben mit Bash automatisieren.</span></a>
+          </div>
+        </section>
+
+        <nav class="pager" aria-label="Room-Navigation">
+          <a href="../rooms/15-paketanalyse.html" rel="prev"><span class="pager__dir">← Zurück</span><span class="pager__title">Room 0x0F · Paketanalyse</span></a>
+          <a href="../rooms/17-bash-scripting.html" rel="next"><span class="pager__dir">Weiter →</span><span class="pager__title">Room 0x11 · Bash-Scripting</span></a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/data/rooms.js"></script>
+  <script src="../assets/data/glossar.js"></script>
+  <script src="../assets/js/highlight.js"></script>
+  <script src="../assets/js/terminal.js"></script>
+  <script src="../assets/js/room.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    (function(){
+      CyberTerminal.mount("#linux-terminal", {
+        user: "admin", host: "srv01", start: "/home/admin",
+        motd: "Übungs-Shell (simuliert). Die Logs liegen in /var/log.",
+        fs: {
+          home: { admin: { "notiz.txt": "Auth-Log auf verdaechtige Anmeldungen pruefen." } },
+          var: { log: {
+            "auth.log": "May 3 09:12:44 srv01 sshd[2201]: Failed password for root from 45.9.1.7 port 40122 ssh2\nMay 3 09:12:47 srv01 sshd[2201]: Failed password for root from 45.9.1.7 port 40130 ssh2\nMay 3 09:15:02 srv01 sshd[2233]: Accepted password for admin from 192.168.1.50 port 51234 ssh2\nMay 3 09:15:02 srv01 sshd[2233]: pam_unix(sshd:session): session opened for user admin",
+            "syslog": "May 3 09:00:01 srv01 systemd[1]: Started Daily apt download activities."
+          } },
+          etc: { hostname: "srv01" }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

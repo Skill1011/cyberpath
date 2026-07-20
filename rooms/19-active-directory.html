@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="de" data-base="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room 0x13 · Active Directory · CyberPath</title>
+  <meta name="description" content="In Firmennetzen verwaltet Active Directory Konten, Rechner und Rechte zentral. Genau diese Zentralstelle macht es zum Hauptziel jedes Angriffs auf ein Unternehmen.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="../index.html" aria-label="CyberPath Startseite">
+        <svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><rect x="7" y="7" width="10" height="10" rx="1" opacity="0.55"/><rect x="10.4" y="10.4" width="3.2" height="3.2" rx="0.5" fill="currentColor" stroke="none"/></svg>
+        CyberPath
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü öffnen">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14"/></svg>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Hauptnavigation">
+        <a href="../index.html#pfade">Pfade</a>
+        <a href="../index.html#roadmap">Roadmap</a>
+        <a href="../index.html#ressourcen">Ressourcen</a>
+        <button class="nav__search" data-open-search aria-label="Suche öffnen">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+          Suchen <kbd>/</kbd>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" data-room="19">
+    <div class="sheet">
+      <aside class="sheet__margin" aria-label="Schnellreferenz">
+        <div class="margin-note">
+          <span class="m-key">Room</span>
+          0x13 · Pfad 2<br>Betriebssysteme für Security
+        </div>
+        <div class="margin-note">
+          <span class="m-key">Bausteine</span>
+          Domäne<br>Domänencontroller<br>OUs, Gruppen
+        </div>
+        <div class="margin-note">
+          <span class="m-key">Auth</span>
+          Kerberos: Tickets<br>NTLM: älter,<br>schwächer
+        </div>
+      </aside>
+
+      <div class="sheet__main">
+        <header class="room-head">
+          <div class="room-head__offset">Room 0x13</div>
+          <h1>Active Directory</h1>
+          <p class="room-head__lede">In Firmennetzen verwaltet Active Directory Konten, Rechner und Rechte zentral. Genau diese Zentralstelle macht es zum Hauptziel jedes Angriffs auf ein Unternehmen.</p>
+          <div class="meta-row">
+            <span class="chip chip--fortgeschritten"><b>Fortgeschritten</b></span>
+            <span class="chip">Dauer <b>55 Min</b></span>
+            <span class="chip">Voraussetzung <a href="../rooms/18-windows-interna.html">Room 0x12</a></span>
+            <span class="chip">Pfad <b>2 · Betriebssysteme</b></span>
+          </div>
+          <ul class="objectives">
+            <li>Du erklärst, was Active Directory verwaltet.</li>
+            <li>Du benennst die Rolle des Domänencontrollers.</li>
+            <li>Du unterscheidest Kerberos und NTLM.</li>
+            <li>Du weißt, wozu Gruppenrichtlinien dienen.</li>
+          </ul>
+        </header>
+
+        <div class="legal-banner" role="note">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2l7 4v5c0 3.5-3 6-7 7-4-1.5-7-3.5-7-7V6z"/></svg>
+          <p><b>Legal üben.</b> Wende alles nur auf eigenen Systemen oder in <a href="../index.html#ressourcen">freigegebenen Laboren</a> an. Zugriff auf fremde Systeme ohne Erlaubnis ist strafbar (§§ 202a–202c, 303a/b StGB).</p>
+        </div>
+
+        <div class="progress" aria-label="Fortschritt in diesem Room">
+          <span class="progress__track"><span class="progress__fill"></span></span>
+          <span class="progress__count">0 / 3</span>
+        </div>
+
+        <article class="task section" id="task-1">
+          <div class="task__head"><span class="task__num">Aufgabe 01</span></div>
+          <h2>Domäne und Domänencontroller</h2>
+          <p><b>Active Directory</b> (AD) ist das Verzeichnis, in dem ein Windows-Netz seine Benutzer, Rechner, Gruppen und Rechte zentral führt. Statt jedes Gerät einzeln zu verwalten, meldet sich alles gegen eine gemeinsame <b>Domäne</b> an.</p>
+          <p>Den Kern bildet der <b>Domänencontroller</b> (DC), ein Server, der die Datenbank hält und Anmeldungen prüft. Objekte werden in <b>Organisationseinheiten</b> (OUs) gegliedert, Rechte über Gruppen vergeben. Wer den DC kontrolliert, kontrolliert das gesamte Netz.</p>
+          <div class="question" data-answer="abecdf3503635c0be9eca61cddf5b25c7f8380d5aae7d73d0f62e9a38c87b70d" data-qid="q1" data-normalize="loose" data-praise="Genau.">
+            <p class="question__prompt">Wie heißt der Server, der eine Active-Directory-Domäne verwaltet und Anmeldungen prüft? (Abkürzung)</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Zwei Buchstaben…" aria-label="Antwort auf q1">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p>Der <b>DC</b> (Domänencontroller).</p></div></details>
+          </div>
+        </article>
+
+        <article class="task section" id="task-2">
+          <div class="task__head"><span class="task__num">Aufgabe 02</span></div>
+          <h2>Kerberos und NTLM</h2>
+          <p>Damit sich Nutzer nicht überall neu anmelden, arbeitet AD mit <b>Kerberos</b>. Nach der ersten Anmeldung erhält der Nutzer ein Ticket (ein TGT), mit dem er weitere Dienste ohne erneute Passworteingabe nutzt. Kerberos ist das moderne, sichere Verfahren.</p>
+          <p>Daneben lebt das ältere <b>NTLM</b> weiter, ein Challenge-Response-Verfahren ohne Tickets. Es gilt als schwächer und ist Ziel bekannter Angriffe, weshalb Organisationen es zurückdrängen, wo immer es geht.</p>
+          <div class="question" data-answer="d6f845779b5f0a377f3854eb15f1b5b6ec3b34afb690b5f1241bb4c69d680c41" data-qid="q2" data-praise="Korrekt.">
+            <p class="question__prompt">Welches moderne Authentifizierungsprotokoll in Active Directory arbeitet mit Tickets?</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Ein Wort…" aria-label="Antwort auf q2">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p><b>Kerberos</b>. Das ältere NTLM nutzt keine Tickets.</p></div></details>
+          </div>
+        </article>
+
+        <article class="task section" id="task-3">
+          <div class="task__head"><span class="task__num">Aufgabe 03</span></div>
+          <h2>Gruppenrichtlinien und Härtung</h2>
+          <p>Zentrale Einstellungen verteilt AD über <b>Gruppenrichtlinien</b> (GPOs): Passwortregeln, erlaubte Programme, Bildschirmsperren, alles einmal festgelegt und automatisch an alle Rechner ausgerollt. Das ist mächtig für Verwaltung und Härtung zugleich.</p>
+          <div class="harden">
+            <span class="harden__label">So härtest du</span>
+            <p>AD-Angriffe zielen auf Tickets und schwache Konten. Die Abwehr ist bekannt: starke, lange Passwörter für Dienstkonten, das Prinzip Least Privilege, gestaffelte Verwaltungsebenen (Tiering), NTLM abschalten und Anmeldungen genau überwachen. Ein kompromittierter DC bedeutet Totalverlust, deshalb steht sein Schutz an erster Stelle.</p>
+          </div>
+          <div class="question" data-answer="b46825e4c9999e9c555b72d2711f8a5dd552a1790bb9a5dc12d6c5efc6426c04" data-qid="q3" data-normalize="loose" data-praise="Richtig.">
+            <p class="question__prompt">Womit verteilt Active Directory zentrale Einstellungen an alle Domänenrechner? (Abkürzung)</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Drei Buchstaben…" aria-label="Antwort auf q3">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p>Über <b>GPO</b> (Group Policy Objects), die Gruppenrichtlinien.</p></div></details>
+          </div>
+        </article>
+
+        <div class="badge-earned" role="status">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 3l3.6 2.6 4.4.1 1.3 4.2 3.6 2.6-1.4 4.2 1.4 4.2-3.6 2.6-1.3 4.2-4.4.1L16 33l-3.6-2.6-4.4-.1-1.3-4.2L3.1 23l1.4-4.2L3.1 14.6 6.7 12l1.3-4.2 4.4-.1z"/><path d="M11 16.5l3.2 3.2L21 12.5"/></svg>
+          <div><b>Room 0x13 abgeschlossen.</b><br>Du verstehst Domänen und Kerberos. Als Nächstes: Verteidigung mit PowerShell.</div>
+        </div>
+
+        <section class="section" aria-labelledby="zus-h">
+          <div class="eyebrow-row"><span class="eyebrow">In fünf Sätzen</span></div>
+          <h2 id="zus-h">Was hängen bleibt</h2>
+          <ol class="summary-list">
+            <li>Active Directory verwaltet Konten, Rechner und Rechte einer Domäne zentral.</li>
+            <li>Der Domänencontroller hält die Datenbank und prüft Anmeldungen.</li>
+            <li>Kerberos arbeitet mit Tickets, das ältere NTLM gilt als schwächer.</li>
+            <li>Gruppenrichtlinien verteilen Einstellungen automatisch an alle Rechner.</li>
+            <li>Least Privilege, Tiering und der Schutz des DC sind die zentrale Abwehr.</li>
+          </ol>
+        </section>
+
+        <section class="section" aria-labelledby="weiter-h">
+          <div class="eyebrow-row"><span class="eyebrow">Weiter</span></div>
+          <h2 id="weiter-h">Vertiefen</h2>
+          <div class="next-list">
+            <a href="../rooms/20-powershell.html"><span class="nl-tag">Room 0x14</span><span>PowerShell als Werkzeug für Verwaltung und Verteidigung.</span></a>
+          </div>
+        </section>
+
+        <nav class="pager" aria-label="Room-Navigation">
+          <a href="../rooms/18-windows-interna.html" rel="prev"><span class="pager__dir">← Zurück</span><span class="pager__title">Room 0x12 · Windows-Interna</span></a>
+          <a href="../rooms/20-powershell.html" rel="next"><span class="pager__dir">Weiter →</span><span class="pager__title">Room 0x14 · PowerShell</span></a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/data/rooms.js"></script>
+  <script src="../assets/data/glossar.js"></script>
+  <script src="../assets/js/highlight.js"></script>
+  <script src="../assets/js/terminal.js"></script>
+  <script src="../assets/js/room.js"></script>
+  <script src="../assets/js/main.js"></script>
+
+</body>
+</html>
