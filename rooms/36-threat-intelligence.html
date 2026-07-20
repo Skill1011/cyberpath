@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="de" data-base="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room 0x24 · Threat Intelligence und Threat Hunting · CyberPath</title>
+  <meta name="description" content="Wer die Werkzeuge und Gewohnheiten seiner Gegner kennt, verteidigt gezielter. Threat Intelligence liefert dieses Wissen, Threat Hunting sucht damit aktiv nach Angreifern.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="../index.html" aria-label="CyberPath Startseite">
+        <svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><rect x="7" y="7" width="10" height="10" rx="1" opacity="0.55"/><rect x="10.4" y="10.4" width="3.2" height="3.2" rx="0.5" fill="currentColor" stroke="none"/></svg>
+        CyberPath
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü öffnen">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14"/></svg>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Hauptnavigation">
+        <a href="../index.html#pfade">Pfade</a>
+        <a href="../index.html#roadmap">Roadmap</a>
+        <a href="../index.html#ressourcen">Ressourcen</a>
+        <button class="nav__search" data-open-search aria-label="Suche öffnen">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+          Suchen <kbd>/</kbd>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" data-room="36">
+    <div class="sheet">
+      <aside class="sheet__margin" aria-label="Schnellreferenz">
+        <div class="margin-note">
+          <span class="m-key">Room</span>
+          0x24 · Pfad 5<br>Defensive Security
+        </div>
+        <div class="margin-note">
+          <span class="m-key">Ebenen</span>
+          IOC: konkrete Spur<br>TTP: Verhalten
+        </div>
+        <div class="margin-note">
+          <span class="m-key">Hunting</span>
+          aktiv suchen,<br>nicht auf Alarm<br>warten
+        </div>
+      </aside>
+
+      <div class="sheet__main">
+        <header class="room-head">
+          <div class="room-head__offset">Room 0x24</div>
+          <h1>Threat Intelligence und Threat Hunting</h1>
+          <p class="room-head__lede">Wer die Werkzeuge und Gewohnheiten seiner Gegner kennt, verteidigt gezielter. Threat Intelligence liefert dieses Wissen, Threat Hunting sucht damit aktiv nach Angreifern.</p>
+          <div class="meta-row">
+            <span class="chip chip--fortgeschritten"><b>Fortgeschritten</b></span>
+            <span class="chip">Dauer <b>45 Min</b></span>
+            <span class="chip">Voraussetzung <a href="../rooms/35-forensik.html">Room 0x23</a></span>
+            <span class="chip">Pfad <b>5 · Defensive</b></span>
+          </div>
+          <ul class="objectives">
+            <li>Du unterscheidest IOCs und TTPs.</li>
+            <li>Du erklärst, was Threat Hunting von reiner Alarmbearbeitung unterscheidet.</li>
+            <li>Du begründest, warum Verhalten schwerer zu ändern ist als eine IP.</li>
+            <li>Du ordnest Threat Intelligence in die Verteidigung ein.</li>
+          </ul>
+        </header>
+
+        <div class="legal-banner" role="note">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2l7 4v5c0 3.5-3 6-7 7-4-1.5-7-3.5-7-7V6z"/></svg>
+          <p><b>Legal üben.</b> Wende alles nur auf eigenen Systemen oder in <a href="../index.html#ressourcen">freigegebenen Laboren</a> an. Zugriff auf fremde Systeme ohne Erlaubnis ist strafbar (§§ 202a–202c, 303a/b StGB).</p>
+        </div>
+
+        <div class="progress" aria-label="Fortschritt in diesem Room">
+          <span class="progress__track"><span class="progress__fill"></span></span>
+          <span class="progress__count">0 / 3</span>
+        </div>
+
+        <article class="task section" id="task-1">
+          <div class="task__head"><span class="task__num">Aufgabe 01</span></div>
+          <h2>IOCs und TTPs</h2>
+          <p>Threat Intelligence beschreibt Angreifer auf zwei Ebenen. <b>Indicators of Compromise</b> (IOCs) sind konkrete Spuren: eine bösartige IP, ein Datei-Hash, eine Domain. Sie sind leicht zu teilen, aber ein Angreifer wechselt sie schnell. <b>Tactics, Techniques and Procedures</b> (TTPs) beschreiben sein Verhalten: wie er vorgeht, welche Werkzeuge und Muster er nutzt.</p>
+          <p>TTPs sind wertvoller, weil sie beständiger sind. Eine IP zu tauschen kostet Sekunden. Die eigene Arbeitsweise umzustellen kostet einen Angreifer viel mehr.</p>
+          <div class="question" data-answer="9e0a25b467849e5c166fa6be70197cc6fb83937f8970bc45cb153460f72c00c5" data-qid="q1" data-normalize="loose" data-praise="Genau.">
+            <p class="question__prompt">Wie heißt die Ebene, die das Verhalten eines Angreifers beschreibt (nicht einzelne Spuren)? (Abkürzung, drei Buchstaben)</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Drei Buchstaben…" aria-label="Antwort auf q1">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p><b>TTP</b> (Tactics, Techniques and Procedures).</p></div></details>
+          </div>
+        </article>
+
+        <article class="task section" id="task-2">
+          <div class="task__head"><span class="task__num">Aufgabe 02</span></div>
+          <h2>Aktiv jagen</h2>
+          <p><b>Threat Hunting</b> dreht die Verteidigung um. Statt zu warten, bis ein Alarm auslöst, geht das Team von einer Hypothese aus („Wenn ein Angreifer hier wäre, würde er X tun“) und sucht aktiv in Logs und Systemen nach Belegen dafür. So findet man auch Angreifer, die unter dem Radar bestehender Alarme bleiben.</p>
+          <div class="note">
+            <span class="note__label">Merksatz</span>
+            <p>Hunting nutzt Threat Intelligence als Landkarte: Bekannte TTPs geben die Hypothesen vor, nach denen gesucht wird. Was die Jagd findet, wird zu neuen Erkennungsregeln, die künftig automatisch alarmieren.</p>
+          </div>
+          <div class="question" data-answer="227835ebcc7b746ea42de04ec07fab5ccc09b6d6feb2f32543acb2f6231ca53c" data-qid="q2" data-normalize="loose" data-praise="Korrekt.">
+            <p class="question__prompt">Threat Hunting sucht aktiv nach Angreifern, statt nur auf Alarme zu …? (ein Wort)</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Ein Wort…" aria-label="Antwort auf q2">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p>zu <b>warten</b>. Hunting ist proaktiv.</p></div></details>
+          </div>
+        </article>
+
+        <article class="task section" id="task-3">
+          <div class="task__head"><span class="task__num">Aufgabe 03</span></div>
+          <h2>Warum Verhalten zählt</h2>
+          <p>Es gibt eine Rangordnung, wie schmerzhaft es für einen Angreifer ist, etwas zu ändern (bekannt als Pyramid of Pain). Ganz unten stehen IP-Adressen und Hashes, im Handumdrehen getauscht. Ganz oben stehen die TTPs, sein tief eingeübtes Verhalten. Wer die Verteidigung auf Verhalten stützt, trifft den Gegner dort, wo es ihm am schwersten fällt auszuweichen.</p>
+          <div class="harden">
+            <span class="harden__label">So härtest du</span>
+            <p>Deshalb der Rat: Blockiere bekannte IOCs, aber baue die Erkennung auf TTPs. Verhaltensbasierte Regeln überstehen den nächsten IP-Wechsel und zwingen den Angreifer, seine ganze Arbeitsweise zu ändern.</p>
+          </div>
+          <div class="question" data-answer="30145f2e936e9e2e09704e06ed16b2855890ab2abc77ed0ff9834002554fdf74" data-qid="q3" data-normalize="loose" data-praise="Richtig.">
+            <p class="question__prompt">Was ist für einen Angreifer schwerer zu ändern: seine IP-Adresse oder sein Verhalten? (ein Wort)</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Ein Wort…" aria-label="Antwort auf q3">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p>Sein <b>Verhalten</b> (die TTPs). Eine IP tauscht er in Sekunden.</p></div></details>
+          </div>
+        </article>
+
+        <div class="badge-earned" role="status">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 3l3.6 2.6 4.4.1 1.3 4.2 3.6 2.6-1.4 4.2 1.4 4.2-3.6 2.6-1.3 4.2-4.4.1L16 33l-3.6-2.6-4.4-.1-1.3-4.2L3.1 23l1.4-4.2L3.1 14.6 6.7 12l1.3-4.2 4.4-.1z"/><path d="M11 16.5l3.2 3.2L21 12.5"/></svg>
+          <div><b>Room 0x24 abgeschlossen.</b><br>Du kennst IOCs, TTPs und Hunting. Als Nächstes: Systeme grundlegend härten.</div>
+        </div>
+
+        <section class="section" aria-labelledby="zus-h">
+          <div class="eyebrow-row"><span class="eyebrow">In fünf Sätzen</span></div>
+          <h2 id="zus-h">Was hängen bleibt</h2>
+          <ol class="summary-list">
+            <li>IOCs sind konkrete Spuren, TTPs beschreiben das Verhalten eines Angreifers.</li>
+            <li>TTPs sind beständiger und damit wertvoller als einzelne Indikatoren.</li>
+            <li>Threat Hunting sucht aktiv anhand von Hypothesen, statt auf Alarme zu warten.</li>
+            <li>Gefundene Muster werden zu neuen automatischen Erkennungsregeln.</li>
+            <li>Verhaltensbasierte Erkennung trifft den Angreifer dort, wo Ausweichen am teuersten ist.</li>
+          </ol>
+        </section>
+
+        <section class="section" aria-labelledby="weiter-h">
+          <div class="eyebrow-row"><span class="eyebrow">Weiter</span></div>
+          <h2 id="weiter-h">Vertiefen</h2>
+          <div class="next-list">
+            <a href="../rooms/37-systemhaertung.html"><span class="nl-tag">Room 0x25</span><span>Systeme von Grund auf widerstandsfähig machen.</span></a>
+          </div>
+        </section>
+
+        <nav class="pager" aria-label="Room-Navigation">
+          <a href="../rooms/35-forensik.html" rel="prev"><span class="pager__dir">← Zurück</span><span class="pager__title">Room 0x23 · Forensik</span></a>
+          <a href="../rooms/37-systemhaertung.html" rel="next"><span class="pager__dir">Weiter →</span><span class="pager__title">Room 0x25 · Systemhärtung</span></a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/data/rooms.js"></script>
+  <script src="../assets/data/glossar.js"></script>
+  <script src="../assets/js/highlight.js"></script>
+  <script src="../assets/js/terminal.js"></script>
+  <script src="../assets/js/room.js"></script>
+  <script src="../assets/js/main.js"></script>
+
+</body>
+</html>

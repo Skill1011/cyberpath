@@ -62,12 +62,12 @@ kein CDN, per Doppelklick auf `index.html` lauffähig.
   - [x] 0x1F Rechteausweitung und Härtung
   - [x] 0x20 Post-Exploitation aus Blue-Sicht
 - Pfad 5 — Defensive Security
-  - [ ] 0x21 SOC, SIEM, Log-Analyse
-  - [ ] 0x22 Incident Response nach NIST
-  - [ ] 0x23 Digitale Forensik
-  - [ ] 0x24 Threat Intelligence und Hunting
-  - [ ] 0x25 Systemhärtung und Zero Trust
-  - [ ] 0x26 Netzwerkverteidigung
+  - [x] 0x21 SOC, SIEM, Log-Analyse
+  - [x] 0x22 Incident Response nach NIST
+  - [x] 0x23 Digitale Forensik
+  - [x] 0x24 Threat Intelligence und Hunting
+  - [x] 0x25 Systemhärtung und Zero Trust
+  - [x] 0x26 Netzwerkverteidigung
 - Pfad 6 — Fortgeschritten und Karriere
   - [ ] 0x27 Reverse Engineering
   - [ ] 0x28 Binary Exploitation verstehen
