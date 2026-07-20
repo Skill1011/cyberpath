@@ -69,16 +69,17 @@ kein CDN, per Doppelklick auf `index.html` lauffähig.
   - [x] 0x25 Systemhärtung und Zero Trust
   - [x] 0x26 Netzwerkverteidigung
 - Pfad 6 — Fortgeschritten und Karriere
-  - [ ] 0x27 Reverse Engineering
-  - [ ] 0x28 Binary Exploitation verstehen
-  - [ ] 0x29 Cloud Security
-  - [ ] 0x2A DevSecOps
-  - [ ] 0x2B Mobile und IoT Security
-  - [ ] 0x2C Recht und Compliance
-  - [ ] 0x2D Karriere, Zertifikate, CTFs
+  - [x] 0x27 Reverse Engineering
+  - [x] 0x28 Binary Exploitation verstehen
+  - [x] 0x29 Cloud Security
+  - [x] 0x2A DevSecOps
+  - [x] 0x2B Mobile und IoT Security
+  - [x] 0x2C Recht und Compliance
+  - [x] 0x2D Karriere, Zertifikate, CTFs
 
 ### Seiten & Features
-- [ ] Pfad-Übersichtsseiten `pfade/pfad-<n>.html`
+- [x] Alle 45 Rooms gebaut, pfadweise committet, interne Links geprüft
+- [x] Pfad-Übersichtsseiten `pfade/pfad-<n>.html`
 - [ ] Roadmap-Seite `roadmap.html` (Inline-SVG-Graph mit Abhängigkeiten)
 - [ ] Glossar-Seite `glossar.html` (durchsuchbar, A–Z)
 - [ ] Ressourcen-Seite `ressourcen.html`

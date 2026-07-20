@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="de" data-base="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room 0x2B · Mobile und IoT Security · CyberPath</title>
+  <meta name="description" content="Smartphones und vernetzte Geräte bringen die Angriffsfläche in jede Hosentasche und jedes Wohnzimmer. Zwei Welten mit ganz unterschiedlichen Schwächen.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="../index.html" aria-label="CyberPath Startseite">
+        <svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><rect x="7" y="7" width="10" height="10" rx="1" opacity="0.55"/><rect x="10.4" y="10.4" width="3.2" height="3.2" rx="0.5" fill="currentColor" stroke="none"/></svg>
+        CyberPath
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü öffnen">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14"/></svg>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Hauptnavigation">
+        <a href="../index.html#pfade">Pfade</a>
+        <a href="../index.html#roadmap">Roadmap</a>
+        <a href="../index.html#ressourcen">Ressourcen</a>
+        <button class="nav__search" data-open-search aria-label="Suche öffnen">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+          Suchen <kbd>/</kbd>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" data-room="43">
+    <div class="sheet">
+      <aside class="sheet__margin" aria-label="Schnellreferenz">
+        <div class="margin-note">
+          <span class="m-key">Room</span>
+          0x2B · Pfad 6<br>Fortgeschritten und Karriere
+        </div>
+        <div class="margin-note">
+          <span class="m-key">Mobile</span>
+          Sandbox<br>App-Rechte<br>App-Stores
+        </div>
+        <div class="margin-note">
+          <span class="m-key">IoT</span>
+          schwache Defaults<br>selten Updates<br>ins eigene VLAN
+        </div>
+      </aside>
+
+      <div class="sheet__main">
+        <header class="room-head">
+          <div class="room-head__offset">Room 0x2B</div>
+          <h1>Mobile und IoT Security</h1>
+          <p class="room-head__lede">Smartphones und vernetzte Geräte bringen die Angriffsfläche in jede Hosentasche und jedes Wohnzimmer. Zwei Welten mit ganz unterschiedlichen Schwächen.</p>
+          <div class="meta-row">
+            <span class="chip chip--aufbau"><b>Aufbau</b></span>
+            <span class="chip">Dauer <b>40 Min</b></span>
+            <span class="chip">Voraussetzung <a href="../rooms/42-devsecops.html">Room 0x2A</a></span>
+            <span class="chip">Pfad <b>6 · Fortgeschritten</b></span>
+          </div>
+          <ul class="objectives">
+            <li>Du erklärst, wie Apps auf Smartphones isoliert werden.</li>
+            <li>Du benennst die typischen Schwächen von IoT-Geräten.</li>
+            <li>Du beschreibst, wie man IoT-Geräte absichert.</li>
+            <li>Du kennst die Rolle der Netzsegmentierung für IoT.</li>
+          </ul>
+        </header>
+
+        <div class="legal-banner" role="note">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2l7 4v5c0 3.5-3 6-7 7-4-1.5-7-3.5-7-7V6z"/></svg>
+          <p><b>Legal üben.</b> Wende alles nur auf eigenen Systemen oder in <a href="../index.html#ressourcen">freigegebenen Laboren</a> an. Zugriff auf fremde Systeme ohne Erlaubnis ist strafbar (§§ 202a–202c, 303a/b StGB).</p>
+        </div>
+
+        <div class="progress" aria-label="Fortschritt in diesem Room">
+          <span class="progress__track"><span class="progress__fill"></span></span>
+          <span class="progress__count">0 / 3</span>
+        </div>
+
+        <article class="task section" id="task-1">
+          <div class="task__head"><span class="task__num">Aufgabe 01</span></div>
+          <h2>Mobile: Sandbox und Rechte</h2>
+          <p>Smartphones sind vergleichsweise gut abgesichert. Jede App läuft in einer <b>Sandbox</b>, isoliert von den anderen, und kommt nur an ihre eigenen Daten. Zusätzlich muss der Nutzer Berechtigungen einzeln erteilen: Kamera, Standort, Kontakte. Der Angriff verlagert sich dadurch oft auf Täuschung, Apps, die mehr Rechte erbitten als nötig, oder gefälschte Apps außerhalb der offiziellen Stores.</p>
+          <div class="question" data-answer="b7ad567477c83756aab9a542b2be04f77dbae25115d85f22070d74d8cc4779dc" data-qid="q1" data-normalize="loose" data-praise="Genau.">
+            <p class="question__prompt">Welches Konzept isoliert Apps voneinander, sodass eine nicht auf die Daten der anderen zugreift? (ein Wort, englisch)</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Ein Wort…" aria-label="Antwort auf q1">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p>Die <b>Sandbox</b>.</p></div></details>
+          </div>
+        </article>
+
+        <article class="task section" id="task-2">
+          <div class="task__head"><span class="task__num">Aufgabe 02</span></div>
+          <h2>IoT: viele Geräte, wenig Pflege</h2>
+          <p>Vernetzte Geräte (IoT), von der Überwachungskamera bis zur Glühbirne, sind oft das Gegenteil: schwache Standardpasswörter, selten oder nie Updates, offene Dienste. Weil es Millionen davon gibt, sind sie ein lohnendes Ziel. Das Mirai-Botnet kaperte hunderttausende IoT-Geräte allein über unveränderte Standardzugangsdaten und legte damit große Teile des Internets lahm.</p>
+          <div class="warn">
+            <span class="warn__label">So bricht es</span>
+            <p>Ein IoT-Gerät mit Werkspasswort und ohne Updates ist eine dauerhafte offene Tür. Es merkt niemand, weil das Gerät weiter funktioniert, während es längst Teil eines Botnets ist.</p>
+          </div>
+          <div class="question" data-answer="35759b3ca7da9a51b9d5bff661c6b6247d9d2f52c6b6df6a9dd4d6cc39209203" data-qid="q2" data-normalize="loose" data-praise="Korrekt.">
+            <p class="question__prompt">Womit hält man IoT-Geräte gegen bekannte Sicherheitslücken aktuell? (ein Wort)</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Ein Wort…" aria-label="Antwort auf q2">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p>Mit <b>Updates</b> (Firmware-Aktualisierungen).</p></div></details>
+          </div>
+        </article>
+
+        <article class="task section" id="task-3">
+          <div class="task__head"><span class="task__num">Aufgabe 03</span></div>
+          <h2>Absichern</h2>
+          <div class="harden">
+            <span class="harden__label">So härtest du</span>
+            <p>Für IoT gilt: Standardpasswörter sofort ändern, Updates einspielen, nicht gebrauchte Funktionen abschalten, und die Geräte in ein eigenes, getrenntes Netzsegment stecken. Ein eigenes <b>VLAN</b> für IoT sorgt dafür, dass ein gekapertes Gerät nicht an den Rechner mit den wichtigen Daten herankommt.</p>
+          </div>
+          <div class="question" data-answer="c3b258168c41c0bce97616716bef315eeed33eb1142904bfe7f32eb392c7cf80" data-qid="q3" data-normalize="loose" data-praise="Richtig.">
+            <p class="question__prompt">In welches getrennte Netzsegment gehören unsichere IoT-Geräte? Ein eigenes …? (Abkürzung)</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Vier Zeichen…" aria-label="Antwort auf q3">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p>Ein eigenes <b>VLAN</b>, damit sie vom Rest getrennt sind.</p></div></details>
+          </div>
+        </article>
+
+        <div class="badge-earned" role="status">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 3l3.6 2.6 4.4.1 1.3 4.2 3.6 2.6-1.4 4.2 1.4 4.2-3.6 2.6-1.3 4.2-4.4.1L16 33l-3.6-2.6-4.4-.1-1.3-4.2L3.1 23l1.4-4.2L3.1 14.6 6.7 12l1.3-4.2 4.4-.1z"/><path d="M11 16.5l3.2 3.2L21 12.5"/></svg>
+          <div><b>Room 0x2B abgeschlossen.</b><br>Du kennst die Besonderheiten von Mobile und IoT. Als Nächstes: Recht und Compliance.</div>
+        </div>
+
+        <section class="section" aria-labelledby="zus-h">
+          <div class="eyebrow-row"><span class="eyebrow">In fünf Sätzen</span></div>
+          <h2 id="zus-h">Was hängen bleibt</h2>
+          <ol class="summary-list">
+            <li>Auf Smartphones isoliert eine Sandbox jede App von den anderen.</li>
+            <li>App-Rechte werden einzeln erteilt; Angriffe setzen oft auf Täuschung.</li>
+            <li>IoT-Geräte leiden unter schwachen Defaults und fehlenden Updates.</li>
+            <li>Mirai kaperte IoT-Geräte allein über unveränderte Standardpasswörter.</li>
+            <li>Standardpasswörter ändern, updaten und IoT in ein eigenes VLAN trennen.</li>
+          </ol>
+        </section>
+
+        <section class="section" aria-labelledby="weiter-h">
+          <div class="eyebrow-row"><span class="eyebrow">Weiter</span></div>
+          <h2 id="weiter-h">Vertiefen</h2>
+          <div class="next-list">
+            <a href="../rooms/44-recht-compliance.html"><span class="nl-tag">Room 0x2C</span><span>Der rechtliche Rahmen: DSGVO, ISO 27001, NIS2.</span></a>
+          </div>
+        </section>
+
+        <nav class="pager" aria-label="Room-Navigation">
+          <a href="../rooms/42-devsecops.html" rel="prev"><span class="pager__dir">← Zurück</span><span class="pager__title">Room 0x2A · DevSecOps</span></a>
+          <a href="../rooms/44-recht-compliance.html" rel="next"><span class="pager__dir">Weiter →</span><span class="pager__title">Room 0x2C · Recht &amp; Compliance</span></a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/data/rooms.js"></script>
+  <script src="../assets/data/glossar.js"></script>
+  <script src="../assets/js/highlight.js"></script>
+  <script src="../assets/js/terminal.js"></script>
+  <script src="../assets/js/room.js"></script>
+  <script src="../assets/js/main.js"></script>
+
+</body>
+</html>

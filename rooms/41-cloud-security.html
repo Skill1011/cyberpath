@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="de" data-base="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room 0x29 · Cloud Security · CyberPath</title>
+  <meta name="description" content="In der Cloud verschiebt sich die Verantwortung, sie verschwindet nicht. Wer die Grenze zwischen Anbieter und Kunde kennt, vermeidet die häufigsten und teuersten Fehler.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="../index.html" aria-label="CyberPath Startseite">
+        <svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><rect x="7" y="7" width="10" height="10" rx="1" opacity="0.55"/><rect x="10.4" y="10.4" width="3.2" height="3.2" rx="0.5" fill="currentColor" stroke="none"/></svg>
+        CyberPath
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü öffnen">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14"/></svg>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Hauptnavigation">
+        <a href="../index.html#pfade">Pfade</a>
+        <a href="../index.html#roadmap">Roadmap</a>
+        <a href="../index.html#ressourcen">Ressourcen</a>
+        <button class="nav__search" data-open-search aria-label="Suche öffnen">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+          Suchen <kbd>/</kbd>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" data-room="41">
+    <div class="sheet">
+      <aside class="sheet__margin" aria-label="Schnellreferenz">
+        <div class="margin-note">
+          <span class="m-key">Room</span>
+          0x29 · Pfad 6<br>Fortgeschritten und Karriere
+        </div>
+        <div class="margin-note">
+          <span class="m-key">Modell</span>
+          Anbieter: der Cloud<br>Kunde: in der Cloud
+        </div>
+        <div class="margin-note">
+          <span class="m-key">Häufigster Fehler</span>
+          öffentlicher<br>Storage-Bucket
+        </div>
+      </aside>
+
+      <div class="sheet__main">
+        <header class="room-head">
+          <div class="room-head__offset">Room 0x29</div>
+          <h1>Cloud Security</h1>
+          <p class="room-head__lede">In der Cloud verschiebt sich die Verantwortung, sie verschwindet nicht. Wer die Grenze zwischen Anbieter und Kunde kennt, vermeidet die häufigsten und teuersten Fehler.</p>
+          <div class="meta-row">
+            <span class="chip chip--fortgeschritten"><b>Fortgeschritten</b></span>
+            <span class="chip">Dauer <b>50 Min</b></span>
+            <span class="chip">Voraussetzung <a href="../rooms/40-binary-exploitation.html">Room 0x28</a></span>
+            <span class="chip">Pfad <b>6 · Fortgeschritten</b></span>
+          </div>
+          <ul class="objectives">
+            <li>Du erklärst das Modell der geteilten Verantwortung.</li>
+            <li>Du benennst, wofür IAM in der Cloud sorgt.</li>
+            <li>Du kennst die häufigste Cloud-Fehlkonfiguration.</li>
+            <li>Du ordnest Container und Kubernetes grob ein.</li>
+          </ul>
+        </header>
+
+        <div class="legal-banner" role="note">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2l7 4v5c0 3.5-3 6-7 7-4-1.5-7-3.5-7-7V6z"/></svg>
+          <p><b>Legal üben.</b> Wende alles nur auf eigenen Systemen oder in <a href="../index.html#ressourcen">freigegebenen Laboren</a> an. Zugriff auf fremde Systeme ohne Erlaubnis ist strafbar (§§ 202a–202c, 303a/b StGB).</p>
+        </div>
+
+        <div class="progress" aria-label="Fortschritt in diesem Room">
+          <span class="progress__track"><span class="progress__fill"></span></span>
+          <span class="progress__count">0 / 3</span>
+        </div>
+
+        <article class="task section" id="task-1">
+          <div class="task__head"><span class="task__num">Aufgabe 01</span></div>
+          <h2>Geteilte Verantwortung</h2>
+          <p>In der Cloud teilen sich Anbieter und Kunde die Sicherheit, nach dem Modell der <b>Shared Responsibility</b>. Grob gilt: Der Anbieter sichert die Cloud selbst (Rechenzentren, Hardware, Basisdienste), der Kunde sichert, was er darin betreibt (seine Daten, Zugriffsrechte, Konfiguration). Wer glaubt, die Cloud sei automatisch sicher, übersieht seinen eigenen Teil.</p>
+          <div class="question" data-answer="2dbab7a48de51f5c2cbc3e0d6a9a9d6d2a6be0581df0789db88ec55154ba239d" data-qid="q1" data-normalize="loose" data-praise="Genau.">
+            <p class="question__prompt">Wie heißt das Modell, das Sicherheitsaufgaben zwischen Cloud-Anbieter und Kunde aufteilt? (englisch, zwei Wörter)</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Zwei Wörter…" aria-label="Antwort auf q1">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p>Das <b>Shared Responsibility</b>-Modell.</p></div></details>
+          </div>
+        </article>
+
+        <article class="task section" id="task-2">
+          <div class="task__head"><span class="task__num">Aufgabe 02</span></div>
+          <h2>IAM und der Klassiker</h2>
+          <p>Das Herz der Cloud-Sicherheit ist <b>IAM</b> (Identity and Access Management): Es regelt, welche Identität welche Aktion auf welcher Ressource ausführen darf. Zu weit gefasste Rechte sind eine der größten Gefahren, hier gilt Least Privilege besonders streng.</p>
+          <p>Die berüchtigtste Fehlkonfiguration ist der öffentlich zugängliche Speicher. Ein falsch gesetztes Recht macht einen <b>S3</b>-Bucket (den Objektspeicher von AWS) für die ganze Welt lesbar, und schon liegen Kundendaten offen. Zahllose Datenpannen gehen genau darauf zurück.</p>
+          <div class="question" data-answer="d457e3a99392a03f47057f50ac1cbc5d0365131575477971bf85177a0c0fed22" data-qid="q2" data-normalize="loose" data-praise="Korrekt.">
+            <p class="question__prompt">Welcher Cloud-Bereich regelt, welche Identität welche Aktion ausführen darf? (Abkürzung)</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Drei Buchstaben…" aria-label="Antwort auf q2">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p><b>IAM</b> (Identity and Access Management).</p></div></details>
+          </div>
+        </article>
+
+        <article class="task section" id="task-3">
+          <div class="task__head"><span class="task__num">Aufgabe 03</span></div>
+          <h2>Container und Kubernetes</h2>
+          <p>Moderne Cloud-Anwendungen laufen oft in <b>Containern</b>: schlanke, isolierte Pakete aus Anwendung und Abhängigkeiten. Viele Container verwaltet <b>Kubernetes</b>, das sie startet, skaliert und vernetzt. Beides bringt eigene Sicherheitsfragen mit: veraltete Images, zu weite Rechte, offengelegte Verwaltungsschnittstellen.</p>
+          <div class="harden">
+            <span class="harden__label">So härtest du</span>
+            <p>Cloud härten heißt: Least Privilege im IAM, keine öffentlichen Buckets ohne Grund, Verschlüsselung ruhender und übertragener Daten, aktuelle Container-Images und geschützte Kubernetes-Steuerung. Automatisierte Prüfungen (Cloud Security Posture Management) fangen Fehlkonfigurationen früh.</p>
+          </div>
+          <div class="question" data-answer="41242b9fae56fad4e6e77dfe33cb18d1c3fc583f988cf25ef9f2d9be0d440bbb" data-qid="q3" data-normalize="loose" data-praise="Richtig.">
+            <p class="question__prompt">Welcher AWS-Objektspeicher ist berüchtigt dafür, versehentlich öffentlich gestellt zu werden? (Abkürzung/Name)</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Zwei Zeichen…" aria-label="Antwort auf q3">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p><b>S3</b> (Simple Storage Service).</p></div></details>
+          </div>
+        </article>
+
+        <div class="badge-earned" role="status">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 3l3.6 2.6 4.4.1 1.3 4.2 3.6 2.6-1.4 4.2 1.4 4.2-3.6 2.6-1.3 4.2-4.4.1L16 33l-3.6-2.6-4.4-.1-1.3-4.2L3.1 23l1.4-4.2L3.1 14.6 6.7 12l1.3-4.2 4.4-.1z"/><path d="M11 16.5l3.2 3.2L21 12.5"/></svg>
+          <div><b>Room 0x29 abgeschlossen.</b><br>Du kennst Shared Responsibility und IAM. Als Nächstes: Sicherheit in die Entwicklung holen.</div>
+        </div>
+
+        <section class="section" aria-labelledby="zus-h">
+          <div class="eyebrow-row"><span class="eyebrow">In fünf Sätzen</span></div>
+          <h2 id="zus-h">Was hängen bleibt</h2>
+          <ol class="summary-list">
+            <li>Shared Responsibility teilt Sicherheit zwischen Anbieter und Kunde.</li>
+            <li>Der Anbieter sichert die Cloud, der Kunde, was er darin betreibt.</li>
+            <li>IAM regelt, wer was darf; zu weite Rechte sind gefährlich.</li>
+            <li>Öffentliche S3-Buckets sind die häufigste Cloud-Datenpanne.</li>
+            <li>Container und Kubernetes bringen eigene Härtungsaufgaben mit.</li>
+          </ol>
+        </section>
+
+        <section class="section" aria-labelledby="weiter-h">
+          <div class="eyebrow-row"><span class="eyebrow">Weiter</span></div>
+          <h2 id="weiter-h">Vertiefen</h2>
+          <div class="next-list">
+            <a href="../rooms/42-devsecops.html"><span class="nl-tag">Room 0x2A</span><span>Sicherheit früh in die Entwicklung holen: DevSecOps.</span></a>
+          </div>
+        </section>
+
+        <nav class="pager" aria-label="Room-Navigation">
+          <a href="../rooms/40-binary-exploitation.html" rel="prev"><span class="pager__dir">← Zurück</span><span class="pager__title">Room 0x28 · Binary Exploitation</span></a>
+          <a href="../rooms/42-devsecops.html" rel="next"><span class="pager__dir">Weiter →</span><span class="pager__title">Room 0x2A · DevSecOps</span></a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/data/rooms.js"></script>
+  <script src="../assets/data/glossar.js"></script>
+  <script src="../assets/js/highlight.js"></script>
+  <script src="../assets/js/terminal.js"></script>
+  <script src="../assets/js/room.js"></script>
+  <script src="../assets/js/main.js"></script>
+
+</body>
+</html>
