@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="de" data-base="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room 0x0B · TCP, UDP, Ports und Sockets · CyberPath</title>
+  <meta name="description" content="IP bringt Pakete zum richtigen Rechner. Aber zum richtigen Programm? Das regeln Ports, und ob zuverlässig oder schnell, das entscheiden TCP und UDP.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="../index.html" aria-label="CyberPath Startseite">
+        <svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><rect x="7" y="7" width="10" height="10" rx="1" opacity="0.55"/><rect x="10.4" y="10.4" width="3.2" height="3.2" rx="0.5" fill="currentColor" stroke="none"/></svg>
+        CyberPath
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü öffnen">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14"/></svg>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Hauptnavigation">
+        <a href="../index.html#pfade">Pfade</a>
+        <a href="../index.html#roadmap">Roadmap</a>
+        <a href="../index.html#ressourcen">Ressourcen</a>
+        <button class="nav__search" data-open-search aria-label="Suche öffnen">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+          Suchen <kbd>/</kbd>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" data-room="11">
+    <div class="sheet">
+      <aside class="sheet__margin" aria-label="Schnellreferenz">
+        <div class="margin-note">
+          <span class="m-key">Room</span>
+          0x0B · Pfad 1<br>Netzwerke von Grund auf
+        </div>
+        <div class="margin-note">
+          <span class="m-key">TCP</span>
+          Verbindung<br>zuverlässig<br>Reihenfolge
+        </div>
+        <div class="margin-note">
+          <span class="m-key">UDP</span>
+          verbindungslos<br>schnell<br>ohne Garantie
+        </div>
+        <div class="margin-note">
+          <span class="m-key">Ports</span>
+          HTTP 80<br>HTTPS 443<br>SSH 22<br>DNS 53
+        </div>
+      </aside>
+
+      <div class="sheet__main">
+        <header class="room-head">
+          <div class="room-head__offset">Room 0x0B</div>
+          <h1>TCP, UDP, Ports und Sockets</h1>
+          <p class="room-head__lede">IP bringt Pakete zum richtigen Rechner. Aber zum richtigen Programm? Das regeln Ports, und ob zuverlässig oder schnell, das entscheiden TCP und UDP.</p>
+          <div class="meta-row">
+            <span class="chip chip--aufbau"><b>Aufbau</b></span>
+            <span class="chip">Dauer <b>40 Min</b></span>
+            <span class="chip">Voraussetzung <a href="../rooms/10-ip-subnetting.html">Room 0x0A</a></span>
+            <span class="chip">Pfad <b>1 · Netzwerke</b></span>
+          </div>
+          <ul class="objectives">
+            <li>Du unterscheidest TCP und UDP nach ihren Garantien.</li>
+            <li>Du beschreibst den Drei-Wege-Handshake von TCP.</li>
+            <li>Du erklärst, wozu Portnummern dienen, und kennst einige Standardports.</li>
+            <li>Du liest Verbindungszustände aus einer Statusanzeige.</li>
+          </ul>
+        </header>
+
+        <div class="legal-banner" role="note">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2l7 4v5c0 3.5-3 6-7 7-4-1.5-7-3.5-7-7V6z"/></svg>
+          <p><b>Legal üben.</b> Wende alles nur auf eigenen Systemen oder in <a href="../index.html#ressourcen">freigegebenen Laboren</a> an. Zugriff auf fremde Systeme ohne Erlaubnis ist strafbar (§§ 202a–202c, 303a/b StGB).</p>
+        </div>
+
+        <div class="progress" aria-label="Fortschritt in diesem Room">
+          <span class="progress__track"><span class="progress__fill"></span></span>
+          <span class="progress__count">0 / 4</span>
+        </div>
+
+        <article class="task section" id="task-1">
+          <div class="task__head"><span class="task__num">Aufgabe 01</span></div>
+          <h2>Zuverlässig oder schnell</h2>
+          <p>Auf Schicht 4 gibt es zwei Wege. <b>TCP</b> baut zuerst eine Verbindung auf, nummeriert alle Datenstücke, bestätigt jeden Empfang und sendet Verlorenes erneut. Das kostet etwas Zeit, garantiert aber vollständige Daten in richtiger Reihenfolge, ideal für Webseiten, Dateien, E-Mail.</p>
+          <p><b>UDP</b> verzichtet auf all das. Es feuert Pakete ohne Verbindungsaufbau und ohne Bestätigung los. Geht eines verloren, ist es weg. Dafür ist es schnell und schlank, gut für Videotelefonie, Spiele und DNS-Anfragen, wo Tempo vor Vollständigkeit geht.</p>
+          <div class="question" data-answer="00645195b93272275b50a6c935a23fb62e3e793e8476e83414fed0fcdfee8b41" data-qid="q1" data-praise="Genau.">
+            <p class="question__prompt">Welches Transportprotokoll baut vor dem Senden eine Verbindung auf und garantiert die Reihenfolge? (Abkürzung)</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Drei Buchstaben…" aria-label="Antwort auf q1">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p><b>TCP</b>. UDP dagegen ist verbindungslos und gibt keine Garantie.</p></div></details>
+          </div>
+        </article>
+
+        <article class="task section" id="task-2">
+          <div class="task__head"><span class="task__num">Aufgabe 02</span></div>
+          <h2>Handshake und Ports</h2>
+          <p>TCP baut eine Verbindung in drei Schritten auf, dem <abbr data-term="handshake">Drei-Wege-Handshake</abbr>: Der Client schickt <code>SYN</code>, der Server antwortet mit <code>SYN-ACK</code>, der Client bestätigt mit <code>ACK</code>. Erst danach fließen Daten.</p>
+          <p>Eine IP-Adresse führt zum richtigen Rechner, aber dort laufen viele Programme. Der <abbr data-term="port">Port</abbr> (eine Zahl von 0 bis 65535) sagt, welches gemeint ist. Viele Dienste haben feste Standardports.</p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>Häufige Standardports</caption>
+              <thead><tr><th class="mono">Port</th><th>Dienst</th><th>Transport</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">22</td><td>SSH</td><td>TCP</td></tr>
+                <tr><td class="mono">53</td><td>DNS</td><td>UDP/TCP</td></tr>
+                <tr><td class="mono">80</td><td>HTTP</td><td>TCP</td></tr>
+                <tr><td class="mono">443</td><td>HTTPS</td><td>TCP</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="question" data-answer="4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce" data-qid="q2" data-praise="SYN, SYN-ACK, ACK.">
+            <p class="question__prompt">Aus wie vielen Schritten besteht der TCP-Verbindungsaufbau?</p>
+            <form class="question__form">
+              <input class="question__input" type="text" inputmode="numeric" placeholder="Eine Zahl…" aria-label="Antwort auf q2">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p><b>3</b>: SYN, SYN-ACK, ACK.</p></div></details>
+          </div>
+          <div class="question" data-answer="6d05621ab7cb7b4fb796ca2ffbe1a141e0d4319d3deb6a05322b9de85d69b923" data-qid="q3" data-praise="Korrekt.">
+            <p class="question__prompt">Auf welchem Standard-Port lauscht HTTPS?</p>
+            <form class="question__form">
+              <input class="question__input" type="text" inputmode="numeric" placeholder="Eine Zahl…" aria-label="Antwort auf q3">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p><b>443</b>. Unverschlüsseltes HTTP nutzt 80.</p></div></details>
+          </div>
+        </article>
+
+        <article class="task section" id="task-3">
+          <div class="task__head"><span class="task__num">Aufgabe 03</span></div>
+          <h2>Sockets und Zustände</h2>
+          <p>Ein <b>Socket</b> ist die Kombination aus IP und Port an einem Ende einer Verbindung. Ein Server öffnet einen Socket und wartet darin auf Verbindungen, er ist im Zustand <code>LISTEN</code>. Läuft eine Verbindung, steht sie auf <code>ESTABLISHED</code>. Sieh selbst nach:</p>
+          <ol class="instructions">
+            <li>Offene Ports und Verbindungen anzeigen: <code>netstat</code>.</li>
+          </ol>
+          <div id="sock-terminal" aria-label="Übungs-Terminal"></div>
+          <div class="harden">
+            <span class="harden__label">So härtest du</span>
+            <p>Jeder offene Port ist eine mögliche Tür. Verteidiger schließen alles, was nicht gebraucht wird, und prüfen regelmäßig, welche Dienste lauschen. Genau das kartiert ein Port-Scan, das Thema von Room 0x1C.</p>
+          </div>
+          <div class="question" data-answer="6f8860eb5103a16b917146f9cbf21aa00fe7d2291b1aad7f4fe83a6db71688cf" data-qid="q4" data-praise="Richtig.">
+            <p class="question__prompt">In welchem Zustand wartet ein Server-Port auf eingehende Verbindungen? (ein Wort)</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Ein Wort…" aria-label="Antwort auf q4">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Hinweis</summary><div class="hint-body"><p>Der Zustand steht in der Ausgabe von <code>netstat</code>.</p></div></details>
+            <details><summary>Lösung</summary><div class="hint-body"><p><b>LISTEN</b>.</p></div></details>
+          </div>
+        </article>
+
+        <div class="badge-earned" role="status">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 3l3.6 2.6 4.4.1 1.3 4.2 3.6 2.6-1.4 4.2 1.4 4.2-3.6 2.6-1.3 4.2-4.4.1L16 33l-3.6-2.6-4.4-.1-1.3-4.2L3.1 23l1.4-4.2L3.1 14.6 6.7 12l1.3-4.2 4.4-.1z"/><path d="M11 16.5l3.2 3.2L21 12.5"/></svg>
+          <div><b>Room 0x0B abgeschlossen.</b><br>Du kennst Handshake, Ports und Zustände. Als Nächstes: wie aus Namen IP-Adressen werden.</div>
+        </div>
+
+        <section class="section" aria-labelledby="zus-h">
+          <div class="eyebrow-row"><span class="eyebrow">In fünf Sätzen</span></div>
+          <h2 id="zus-h">Was hängen bleibt</h2>
+          <ol class="summary-list">
+            <li>TCP ist verbindungsorientiert und zuverlässig, UDP verbindungslos und schnell.</li>
+            <li>Der Drei-Wege-Handshake (SYN, SYN-ACK, ACK) eröffnet jede TCP-Verbindung.</li>
+            <li>Ports adressieren das richtige Programm; 22, 53, 80 und 443 solltest du kennen.</li>
+            <li>Ein Socket ist IP plus Port; LISTEN wartet, ESTABLISHED läuft.</li>
+            <li>Jeder offene Port ist Angriffsfläche, deshalb nur nötige Dienste offen lassen.</li>
+          </ol>
+        </section>
+
+        <section class="section" aria-labelledby="weiter-h">
+          <div class="eyebrow-row"><span class="eyebrow">Weiter</span></div>
+          <h2 id="weiter-h">Vertiefen</h2>
+          <div class="next-list">
+            <a href="../rooms/12-dns.html"><span class="nl-tag">Room 0x0C</span><span>Wie das DNS Namen in IP-Adressen übersetzt.</span></a>
+          </div>
+        </section>
+
+        <nav class="pager" aria-label="Room-Navigation">
+          <a href="../rooms/10-ip-subnetting.html" rel="prev"><span class="pager__dir">← Zurück</span><span class="pager__title">Room 0x0A · IP &amp; Subnetting</span></a>
+          <a href="../rooms/12-dns.html" rel="next"><span class="pager__dir">Weiter →</span><span class="pager__title">Room 0x0C · DNS</span></a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/data/rooms.js"></script>
+  <script src="../assets/data/glossar.js"></script>
+  <script src="../assets/js/highlight.js"></script>
+  <script src="../assets/js/terminal.js"></script>
+  <script src="../assets/js/room.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    (function(){
+      CyberTerminal.mount("#sock-terminal", {
+        user: "analyst", host: "srv-lab", start: "/home/analyst",
+        motd: "Übungs-Shell (simuliert). Tippe 'netstat'.",
+        fs: { home: { analyst: {} } },
+        commands: {
+          netstat: [
+            "Proto Recv-Q Send-Q Local Address         Foreign Address       State",
+            "tcp        0      0 0.0.0.0:22            0.0.0.0:*             LISTEN",
+            "tcp        0      0 0.0.0.0:443           0.0.0.0:*             LISTEN",
+            "tcp        0      0 192.168.1.31:52210    93.184.216.34:443     ESTABLISHED",
+            "udp        0      0 0.0.0.0:53            0.0.0.0:*"
+          ]
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

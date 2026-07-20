@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="de" data-base="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room 0x09 · Ethernet, MAC-Adressen und ARP · CyberPath</title>
+  <meta name="description" content="Im lokalen Netz zählt nicht die IP, sondern die MAC-Adresse. Wie Geräte einander finden und warum dieser Mechanismus leicht zu täuschen ist, klärt dieser Room.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="../index.html" aria-label="CyberPath Startseite">
+        <svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><rect x="7" y="7" width="10" height="10" rx="1" opacity="0.55"/><rect x="10.4" y="10.4" width="3.2" height="3.2" rx="0.5" fill="currentColor" stroke="none"/></svg>
+        CyberPath
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü öffnen">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14"/></svg>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Hauptnavigation">
+        <a href="../index.html#pfade">Pfade</a>
+        <a href="../index.html#roadmap">Roadmap</a>
+        <a href="../index.html#ressourcen">Ressourcen</a>
+        <button class="nav__search" data-open-search aria-label="Suche öffnen">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+          Suchen <kbd>/</kbd>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" data-room="9">
+    <div class="sheet">
+      <aside class="sheet__margin" aria-label="Schnellreferenz">
+        <div class="margin-note">
+          <span class="m-key">Room</span>
+          0x09 · Pfad 1<br>Netzwerke von Grund auf
+        </div>
+        <div class="margin-note">
+          <span class="m-key">Schicht 2</span>
+          Frame trägt<br>MAC-Adressen<br>im lokalen Netz
+        </div>
+        <div class="margin-note">
+          <span class="m-key">ARP</span>
+          IP → MAC<br>per Broadcast<br>„wer hat …?“
+        </div>
+      </aside>
+
+      <div class="sheet__main">
+        <header class="room-head">
+          <div class="room-head__offset">Room 0x09</div>
+          <h1>Ethernet, MAC-Adressen und ARP</h1>
+          <p class="room-head__lede">Im lokalen Netz zählt nicht die IP, sondern die MAC-Adresse. Wie Geräte einander finden und warum dieser Mechanismus leicht zu täuschen ist, klärt dieser Room.</p>
+          <div class="meta-row">
+            <span class="chip chip--einsteiger"><b>Einsteiger</b></span>
+            <span class="chip">Dauer <b>40 Min</b></span>
+            <span class="chip">Voraussetzung <a href="../rooms/8-osi-modell.html">Room 0x08</a></span>
+            <span class="chip">Pfad <b>1 · Netzwerke</b></span>
+          </div>
+          <ul class="objectives">
+            <li>Du beschreibst, was ein Ethernet-Frame und eine MAC-Adresse sind.</li>
+            <li>Du erklärst, wie ein Switch lernt, wohin er Frames schickt.</li>
+            <li>Du beschreibst, wie ARP eine IP zu einer MAC auflöst.</li>
+            <li>Du erkennst, warum ARP so leicht zu fälschen ist, und wie man das abwehrt.</li>
+          </ul>
+        </header>
+
+        <div class="legal-banner" role="note">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2l7 4v5c0 3.5-3 6-7 7-4-1.5-7-3.5-7-7V6z"/></svg>
+          <p><b>Legal üben.</b> Wende alles nur auf eigenen Systemen oder in <a href="../index.html#ressourcen">freigegebenen Laboren</a> an. Zugriff auf fremde Systeme ohne Erlaubnis ist strafbar (§§ 202a–202c, 303a/b StGB).</p>
+        </div>
+
+        <div class="progress" aria-label="Fortschritt in diesem Room">
+          <span class="progress__track"><span class="progress__fill"></span></span>
+          <span class="progress__count">0 / 3</span>
+        </div>
+
+        <article class="task section" id="task-1">
+          <div class="task__head"><span class="task__num">Aufgabe 01</span></div>
+          <h2>Frames und MAC-Adressen</h2>
+          <p>Im lokalen Netz (Schicht 2) reisen Daten als <abbr data-term="frame">Frame</abbr>. Jeder Frame trägt zwei Hardwareadressen: die des Absenders und die des Ziels. Diese <abbr data-term="mac">MAC-Adresse</abbr> ist 48 Bit lang und ab Werk in jede Netzwerkkarte gebrannt, meist geschrieben als sechs Hex-Paare wie <code>e8:6a:64:1c:2b:90</code>.</p>
+          <p>Ein <abbr data-term="switch">Switch</abbr> verbindet die Geräte im lokalen Netz. Er merkt sich, hinter welchem Port welche MAC-Adresse sitzt, und schickt jeden Frame gezielt dorthin, statt ihn an alle zu schleudern. Diese Lerntabelle baut er im Betrieb selbst auf.</p>
+          <div class="question" data-answer="98010bd9270f9b100b6214a21754fd33bdc8d41b2bc9f9dd16ff54d3c34ffd71" data-qid="q1" data-praise="Richtig, sechs Byte.">
+            <p class="question__prompt">Wie viele Bit hat eine MAC-Adresse?</p>
+            <form class="question__form">
+              <input class="question__input" type="text" inputmode="numeric" placeholder="Eine Zahl…" aria-label="Antwort auf q1">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Hinweis</summary><div class="hint-body"><p>Sechs Hex-Paare, jedes Paar ist ein Byte.</p></div></details>
+            <details><summary>Lösung</summary><div class="hint-body"><p><b>48</b> Bit, also sechs Byte.</p></div></details>
+          </div>
+        </article>
+
+        <article class="task section" id="task-2">
+          <div class="task__head"><span class="task__num">Aufgabe 02</span></div>
+          <h2>ARP: von der IP zur MAC</h2>
+          <p>Programme adressieren über IP-Adressen (Schicht 3), zustellen muss der Switch aber über MAC (Schicht 2). Die Brücke schlägt das <b>Address Resolution Protocol</b>, kurz ARP. Will ein Gerät ein anderes im selben Netz erreichen, fragt es per Broadcast: „Wer hat die IP 192.168.1.1? Sag mir deine MAC.“ Das gemeinte Gerät antwortet, und die Zuordnung landet im ARP-Cache.</p>
+          <div class="code">
+            <div class="code__bar"><span class="code__lang">Der ARP-Cache eines Rechners</span></div>
+            <pre><code data-lang="bash">$ arp -a
+gateway (192.168.1.1)   at e8:6a:64:1c:2b:90 [ether] on eth0
+drucker (192.168.1.20)  at 44:11:3a:b7:00:1b [ether] on eth0</code></pre>
+          </div>
+          <div class="question" data-answer="cf835fc094349f22c2214fc8256cb895fcbcc01c77083c0f94114703d9e79a29" data-qid="q2" data-praise="Genau.">
+            <p class="question__prompt">Welches Protokoll löst im lokalen Netz eine IP-Adresse zu einer MAC-Adresse auf? (Abkürzung)</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Drei Buchstaben…" aria-label="Antwort auf q2">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p><b>ARP</b> (Address Resolution Protocol).</p></div></details>
+          </div>
+        </article>
+
+        <article class="task section" id="task-3">
+          <div class="task__head"><span class="task__num">Aufgabe 03</span></div>
+          <h2>Warum ARP leicht zu täuschen ist</h2>
+          <p>ARP hat keine Prüfung. Wer eine Antwort schickt, wird geglaubt. Ein Gerät im selben Netz kann also behaupten, es sei das Gateway, und seine MAC in die Caches der anderen setzen. Dann läuft deren Verkehr über den Angreifer, der mitliest oder verändert. Das nennt man ARP-Spoofing.</p>
+          <ol class="instructions">
+            <li>Sieh dir den ARP-Cache an: <code>arp -a</code>.</li>
+            <li>Prüfe die Nachbarn: <code>ip neigh</code>.</li>
+            <li>Teste die Erreichbarkeit: <code>ping 192.168.1.1</code>.</li>
+          </ol>
+          <div id="arp-terminal" aria-label="Übungs-Terminal"></div>
+          <div class="warn">
+            <span class="warn__label">So bricht es</span>
+            <p>Fällt in <code>arp -a</code> zweimal dieselbe MAC für verschiedene IPs auf, ist das ein starkes Warnsignal für ARP-Spoofing: Ein Gerät gibt sich als mehrere aus.</p>
+          </div>
+          <div class="harden">
+            <span class="harden__label">So härtest du</span>
+            <p>Gegenmittel: statische ARP-Einträge für kritische Geräte, Dynamic ARP Inspection auf verwalteten Switches, Netzsegmentierung und vor allem Verschlüsselung. Läuft alles über TLS, sieht ein Angreifer in der Mitte nur unlesbare Bytes.</p>
+          </div>
+          <div class="question" data-answer="348a629f5ceed032c3e8706ec47d9bfafb00fb4250b018dd965435ca50cb836e" data-qid="q3" data-praise="Korrekt.">
+            <p class="question__prompt">Bei ARP-Spoofing fälscht ein Angreifer die Zuordnung von IP zu welcher Adresse?</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Ein Wort…" aria-label="Antwort auf q3">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p>Zur <b>MAC</b>-Adresse. Der Angreifer trägt seine eigene MAC für eine fremde IP ein.</p></div></details>
+          </div>
+        </article>
+
+        <div class="badge-earned" role="status">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 3l3.6 2.6 4.4.1 1.3 4.2 3.6 2.6-1.4 4.2 1.4 4.2-3.6 2.6-1.3 4.2-4.4.1L16 33l-3.6-2.6-4.4-.1-1.3-4.2L3.1 23l1.4-4.2L3.1 14.6 6.7 12l1.3-4.2 4.4-.1z"/><path d="M11 16.5l3.2 3.2L21 12.5"/></svg>
+          <div><b>Room 0x09 abgeschlossen.</b><br>Du verstehst ARP und seine Schwäche. Als Nächstes: IP-Adressen und Subnetting.</div>
+        </div>
+
+        <section class="section" aria-labelledby="zus-h">
+          <div class="eyebrow-row"><span class="eyebrow">In fünf Sätzen</span></div>
+          <h2 id="zus-h">Was hängen bleibt</h2>
+          <ol class="summary-list">
+            <li>Im lokalen Netz stellen Frames anhand von 48-Bit-MAC-Adressen zu.</li>
+            <li>Ein Switch lernt selbst, hinter welchem Port welche MAC sitzt.</li>
+            <li>ARP löst eine IP per Broadcast zur passenden MAC auf.</li>
+            <li>ARP prüft nichts, deshalb lässt sich die Zuordnung fälschen (Spoofing).</li>
+            <li>Statische Einträge, DAI, Segmentierung und TLS entschärfen die Gefahr.</li>
+          </ol>
+        </section>
+
+        <section class="section" aria-labelledby="weiter-h">
+          <div class="eyebrow-row"><span class="eyebrow">Weiter</span></div>
+          <h2 id="weiter-h">Vertiefen</h2>
+          <div class="next-list">
+            <a href="../rooms/10-ip-subnetting.html"><span class="nl-tag">Room 0x0A</span><span>Wie IP-Adressen aufgebaut sind und wie man Netze in Subnetze teilt.</span></a>
+          </div>
+        </section>
+
+        <nav class="pager" aria-label="Room-Navigation">
+          <a href="../rooms/8-osi-modell.html" rel="prev"><span class="pager__dir">← Zurück</span><span class="pager__title">Room 0x08 · OSI-Modell</span></a>
+          <a href="../rooms/10-ip-subnetting.html" rel="next"><span class="pager__dir">Weiter →</span><span class="pager__title">Room 0x0A · IP &amp; Subnetting</span></a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/data/rooms.js"></script>
+  <script src="../assets/data/glossar.js"></script>
+  <script src="../assets/js/highlight.js"></script>
+  <script src="../assets/js/terminal.js"></script>
+  <script src="../assets/js/room.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    (function(){
+      CyberTerminal.mount("#arp-terminal", {
+        user: "analyst", host: "lan-lab", start: "/home/analyst",
+        motd: "Übungs-Shell (simuliert). Untersuche das lokale Netz.",
+        fs: { home: { analyst: { "hinweis.txt": "Achte auf doppelte MAC-Adressen im ARP-Cache." } } },
+        commands: {
+          arp: function(){ return [
+            "gateway (192.168.1.1)   at e8:6a:64:1c:2b:90 [ether] on eth0",
+            "drucker (192.168.1.20)  at 44:11:3a:b7:00:1b [ether] on eth0",
+            "laptop  (192.168.1.31)  at 9c:2a:70:41:18:d0 [ether] on eth0" ]; },
+          ip: function(args){ if(args[0]==="neigh") return [
+            "192.168.1.1 dev eth0 lladdr e8:6a:64:1c:2b:90 REACHABLE",
+            "192.168.1.20 dev eth0 lladdr 44:11:3a:b7:00:1b STALE" ];
+            return "Aufruf: ip neigh"; },
+          ping: function(args){ var t=args.filter(function(a){return a[0]!=="-";})[0]||"192.168.1.1";
+            return [ "PING "+t+" 56 data bytes",
+              "64 bytes from "+t+": icmp_seq=1 ttl=64 time=0.8 ms",
+              "64 bytes from "+t+": icmp_seq=2 ttl=64 time=0.7 ms",
+              "--- "+t+" ping statistics ---",
+              "2 packets transmitted, 2 received, 0% packet loss" ]; }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

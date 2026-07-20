@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="de" data-base="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room 0x0D · HTTP und HTTPS · CyberPath</title>
+  <meta name="description" content="Fast alles im Web läuft über HTTP: eine erstaunlich einfache Frage-Antwort-Sprache aus Klartext. HTTPS packt sie in einen verschlüsselten Umschlag.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="../index.html" aria-label="CyberPath Startseite">
+        <svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><rect x="7" y="7" width="10" height="10" rx="1" opacity="0.55"/><rect x="10.4" y="10.4" width="3.2" height="3.2" rx="0.5" fill="currentColor" stroke="none"/></svg>
+        CyberPath
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü öffnen">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14"/></svg>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Hauptnavigation">
+        <a href="../index.html#pfade">Pfade</a>
+        <a href="../index.html#roadmap">Roadmap</a>
+        <a href="../index.html#ressourcen">Ressourcen</a>
+        <button class="nav__search" data-open-search aria-label="Suche öffnen">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+          Suchen <kbd>/</kbd>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" data-room="13">
+    <div class="sheet">
+      <aside class="sheet__margin" aria-label="Schnellreferenz">
+        <div class="margin-note">
+          <span class="m-key">Room</span>
+          0x0D · Pfad 1<br>Netzwerke von Grund auf
+        </div>
+        <div class="margin-note">
+          <span class="m-key">Methoden</span>
+          GET holt<br>POST sendet<br>PUT ersetzt<br>DELETE löscht
+        </div>
+        <div class="margin-note">
+          <span class="m-key">Status</span>
+          2xx ok<br>3xx Umleitung<br>4xx Client-Fehler<br>5xx Server-Fehler
+        </div>
+      </aside>
+
+      <div class="sheet__main">
+        <header class="room-head">
+          <div class="room-head__offset">Room 0x0D</div>
+          <h1>HTTP und HTTPS</h1>
+          <p class="room-head__lede">Fast alles im Web läuft über HTTP: eine erstaunlich einfache Frage-Antwort-Sprache aus Klartext. HTTPS packt sie in einen verschlüsselten Umschlag.</p>
+          <div class="meta-row">
+            <span class="chip chip--aufbau"><b>Aufbau</b></span>
+            <span class="chip">Dauer <b>45 Min</b></span>
+            <span class="chip">Voraussetzung <a href="../rooms/12-dns.html">Room 0x0C</a></span>
+            <span class="chip">Pfad <b>1 · Netzwerke</b></span>
+          </div>
+          <ul class="objectives">
+            <li>Du beschreibst Aufbau und Methoden einer HTTP-Anfrage.</li>
+            <li>Du ordnest Statuscodes ihren Klassen zu.</li>
+            <li>Du erklärst, wie Cookies eine Sitzung tragen, und welche Attribute sie schützen.</li>
+            <li>Du benennst, was HTTPS gegenüber HTTP absichert.</li>
+          </ul>
+        </header>
+
+        <div class="legal-banner" role="note">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2l7 4v5c0 3.5-3 6-7 7-4-1.5-7-3.5-7-7V6z"/></svg>
+          <p><b>Legal üben.</b> Wende alles nur auf eigenen Systemen oder in <a href="../index.html#ressourcen">freigegebenen Laboren</a> an. Zugriff auf fremde Systeme ohne Erlaubnis ist strafbar (§§ 202a–202c, 303a/b StGB).</p>
+        </div>
+
+        <div class="progress" aria-label="Fortschritt in diesem Room">
+          <span class="progress__track"><span class="progress__fill"></span></span>
+          <span class="progress__count">0 / 3</span>
+        </div>
+
+        <article class="task section" id="task-1">
+          <div class="task__head"><span class="task__num">Aufgabe 01</span></div>
+          <h2>Frage und Antwort</h2>
+          <p>HTTP ist ein Klartext-Protokoll. Der Client schickt eine Anfrage mit einer <b>Methode</b>, einem Pfad und Kopfzeilen. Der Server antwortet mit einem Statuscode und dem Inhalt. Die Methode sagt, was gewollt ist: <code>GET</code> holt eine Ressource, <code>POST</code> sendet Daten, <code>PUT</code> ersetzt, <code>DELETE</code> löscht.</p>
+          <div class="code">
+            <div class="code__bar"><span class="code__lang">Eine vollständige HTTP-Runde</span></div>
+            <pre><code data-lang="http">GET /kurs HTTP/1.1
+Host: cyberpath
+Accept: text/html
+
+HTTP/1.1 200 OK
+Content-Type: text/html
+Set-Cookie: sid=ab12cd; HttpOnly; Secure</code></pre>
+          </div>
+          <div class="question" data-answer="2998b3232d29e8dc5a78d97a32ce83f556f3ed31b057077503df05641dd79158" data-qid="q1" data-praise="Genau.">
+            <p class="question__prompt">Welche HTTP-Methode fordert eine Ressource an, ohne Daten im Body zu senden?</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Ein Wort…" aria-label="Antwort auf q1">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p><b>GET</b>. Zum Senden von Daten nutzt man POST.</p></div></details>
+          </div>
+        </article>
+
+        <article class="task section" id="task-2">
+          <div class="task__head"><span class="task__num">Aufgabe 02</span></div>
+          <h2>Statuscodes und Sitzungen</h2>
+          <p>Der Statuscode fasst das Ergebnis in drei Ziffern. Die erste Ziffer nennt die Klasse: 2xx Erfolg, 3xx Umleitung, 4xx Fehler beim Client, 5xx Fehler beim Server. <code>404</code> heißt „nicht gefunden“, <code>500</code> „interner Serverfehler“.</p>
+          <p>HTTP selbst merkt sich nichts zwischen zwei Anfragen. Damit ein Server dich über mehrere Seiten hinweg wiedererkennt, setzt er ein <b>Cookie</b>, das der Browser bei jeder weiteren Anfrage mitschickt. So trägt ein kleiner Wert deine ganze Sitzung.</p>
+          <div class="question" data-answer="6b3c238ebcf1f3c07cf0e556faa82c6b8fe96840ff4b6b7e9962a2d855843a0b" data-qid="q2" data-praise="Korrekt.">
+            <p class="question__prompt">Welcher Statuscode steht für „Not Found“?</p>
+            <form class="question__form">
+              <input class="question__input" type="text" inputmode="numeric" placeholder="Drei Ziffern…" aria-label="Antwort auf q2">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p><b>404</b>. Die 4 zeigt einen Fehler auf Client-Seite an.</p></div></details>
+          </div>
+        </article>
+
+        <article class="task section" id="task-3">
+          <div class="task__head"><span class="task__num">Aufgabe 03</span></div>
+          <h2>HTTPS und sichere Cookies</h2>
+          <p>Weil HTTP Klartext ist, kann jeder auf dem Weg mitlesen. <b>HTTPS</b> legt darum TLS zwischen HTTP und TCP: Es verschlüsselt den Inhalt und bestätigt per Zertifikat, dass der Server echt ist. Ein Angreifer sieht dann nur noch, mit welchem Server du sprichst, nicht was.</p>
+          <ol class="instructions">
+            <li>Sieh dir eine Runde im Detail an: <code>curl -v http://cyberpath/</code>. Zeilen mit &gt; sind die Anfrage, Zeilen mit &lt; die Antwort.</li>
+          </ol>
+          <div id="http-terminal" aria-label="Übungs-Terminal"></div>
+          <div class="harden">
+            <span class="harden__label">So härtest du</span>
+            <p>Sitzungs-Cookies gehören abgesichert: <code>HttpOnly</code> verwehrt den Zugriff per JavaScript (und entschärft damit XSS-Diebstahl), <code>Secure</code> sendet sie nur über HTTPS, <code>SameSite</code> bremst Cross-Site-Anfragen aus. Fehlt HttpOnly, kann gestohlenes JavaScript die Sitzung übernehmen.</p>
+          </div>
+          <div class="question" data-answer="33d8ce420e65b03cd89a4de87decd82e0c0358e10e96a31738ee16f0c41059b6" data-qid="q3" data-normalize="loose" data-praise="Richtig.">
+            <p class="question__prompt">Welches Cookie-Attribut verhindert den Zugriff auf das Cookie per JavaScript?</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Ein Wort…" aria-label="Antwort auf q3">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Hinweis</summary><div class="hint-body"><p>Es steht im Set-Cookie-Header des Beispiels und im Härtungskasten.</p></div></details>
+            <details><summary>Lösung</summary><div class="hint-body"><p><b>HttpOnly</b>.</p></div></details>
+          </div>
+        </article>
+
+        <div class="badge-earned" role="status">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 3l3.6 2.6 4.4.1 1.3 4.2 3.6 2.6-1.4 4.2 1.4 4.2-3.6 2.6-1.3 4.2-4.4.1L16 33l-3.6-2.6-4.4-.1-1.3-4.2L3.1 23l1.4-4.2L3.1 14.6 6.7 12l1.3-4.2 4.4-.1z"/><path d="M11 16.5l3.2 3.2L21 12.5"/></svg>
+          <div><b>Room 0x0D abgeschlossen.</b><br>Du liest HTTP-Anfragen und -Antworten. Als Nächstes: WLAN, VPN und Firewalls.</div>
+        </div>
+
+        <section class="section" aria-labelledby="zus-h">
+          <div class="eyebrow-row"><span class="eyebrow">In fünf Sätzen</span></div>
+          <h2 id="zus-h">Was hängen bleibt</h2>
+          <ol class="summary-list">
+            <li>HTTP ist eine Klartext-Sprache aus Methode, Pfad, Headern und Antwort.</li>
+            <li>GET holt, POST sendet; der Statuscode nennt in der ersten Ziffer die Klasse.</li>
+            <li>404 ist nicht gefunden, 5xx sind Serverfehler.</li>
+            <li>Cookies tragen die Sitzung, weil HTTP selbst zustandslos ist.</li>
+            <li>HTTPS verschlüsselt per TLS; HttpOnly, Secure und SameSite härten Cookies.</li>
+          </ol>
+        </section>
+
+        <section class="section" aria-labelledby="weiter-h">
+          <div class="eyebrow-row"><span class="eyebrow">Weiter</span></div>
+          <h2 id="weiter-h">Vertiefen</h2>
+          <div class="next-list">
+            <a href="../rooms/14-wlan-vpn-firewall.html"><span class="nl-tag">Room 0x0E</span><span>Wie WLAN, VPN und Firewalls den Verkehr schützen und lenken.</span></a>
+          </div>
+        </section>
+
+        <nav class="pager" aria-label="Room-Navigation">
+          <a href="../rooms/12-dns.html" rel="prev"><span class="pager__dir">← Zurück</span><span class="pager__title">Room 0x0C · DNS</span></a>
+          <a href="../rooms/14-wlan-vpn-firewall.html" rel="next"><span class="pager__dir">Weiter →</span><span class="pager__title">Room 0x0E · WLAN, VPN, Firewall</span></a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/data/rooms.js"></script>
+  <script src="../assets/data/glossar.js"></script>
+  <script src="../assets/js/highlight.js"></script>
+  <script src="../assets/js/terminal.js"></script>
+  <script src="../assets/js/room.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    (function(){
+      CyberTerminal.mount("#http-terminal", {
+        user: "analyst", host: "web-lab", start: "/home/analyst",
+        motd: "Übungs-Shell (simuliert). Tippe 'curl -v http://cyberpath/'.",
+        fs: { home: { analyst: {} } },
+        commands: {
+          curl: function(args){ if(!args.some(function(a){return a.indexOf("cyberpath")>-1||a.indexOf("http")===0;})) return "curl: Ziel fehlt. curl -v http://cyberpath/";
+            return [ "* Connected to cyberpath port 80",
+              "> GET / HTTP/1.1","> Host: cyberpath","> User-Agent: curl/8.5.0","> Accept: */*",">",
+              "< HTTP/1.1 200 OK","< Content-Type: text/html; charset=utf-8","< Set-Cookie: sid=ab12cd; HttpOnly; Secure","< Content-Length: 33","<",
+              "<html><body>OSI Lab</body></html>","* Connection closed" ]; }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

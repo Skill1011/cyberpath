@@ -32,15 +32,15 @@ kein CDN, per Doppelklick auf `index.html` lauffähig.
   - [x] 0x05 Dateisysteme und Berechtigungen
   - [x] 0x06 Was ist Code?
 - Pfad 1 — Netzwerke von Grund auf
-  - [ ] 0x07 Warum Netzwerke existieren
+  - [x] 0x07 Warum Netzwerke existieren
   - [x] 0x08 Das OSI- und TCP/IP-Modell
-  - [ ] 0x09 Ethernet, MAC, ARP
-  - [ ] 0x0A IP-Adressierung und Subnetting
-  - [ ] 0x0B TCP, UDP, Ports, Sockets
-  - [ ] 0x0C DNS von A bis Z
-  - [ ] 0x0D HTTP und HTTPS
-  - [ ] 0x0E WLAN, VPN, Proxies, Firewalls
-  - [ ] 0x0F Paketanalyse mit Wireshark
+  - [x] 0x09 Ethernet, MAC, ARP
+  - [x] 0x0A IP-Adressierung und Subnetting
+  - [x] 0x0B TCP, UDP, Ports, Sockets
+  - [x] 0x0C DNS von A bis Z
+  - [x] 0x0D HTTP und HTTPS
+  - [x] 0x0E WLAN, VPN, Proxies, Firewalls
+  - [x] 0x0F Paketanalyse mit Wireshark
 - Pfad 2 — Betriebssysteme für Security
   - [ ] 0x10 Linux: Shell, Rechte, Prozesse
   - [ ] 0x11 Bash-Scripting

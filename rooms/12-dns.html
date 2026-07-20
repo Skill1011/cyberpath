@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="de" data-base="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room 0x0C · DNS von A bis Z · CyberPath</title>
+  <meta name="description" content="Menschen merken sich Namen, Maschinen brauchen Zahlen. Das DNS übersetzt zwischen beidem und ist gerade deshalb ein Dauerziel für Angriffe.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="../index.html" aria-label="CyberPath Startseite">
+        <svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><rect x="7" y="7" width="10" height="10" rx="1" opacity="0.55"/><rect x="10.4" y="10.4" width="3.2" height="3.2" rx="0.5" fill="currentColor" stroke="none"/></svg>
+        CyberPath
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü öffnen">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14"/></svg>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Hauptnavigation">
+        <a href="../index.html#pfade">Pfade</a>
+        <a href="../index.html#roadmap">Roadmap</a>
+        <a href="../index.html#ressourcen">Ressourcen</a>
+        <button class="nav__search" data-open-search aria-label="Suche öffnen">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+          Suchen <kbd>/</kbd>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" data-room="12">
+    <div class="sheet">
+      <aside class="sheet__margin" aria-label="Schnellreferenz">
+        <div class="margin-note">
+          <span class="m-key">Room</span>
+          0x0C · Pfad 1<br>Netzwerke von Grund auf
+        </div>
+        <div class="margin-note">
+          <span class="m-key">Kette</span>
+          Resolver<br>→ Root<br>→ TLD<br>→ autoritativ
+        </div>
+        <div class="margin-note">
+          <span class="m-key">Records</span>
+          A → IPv4<br>AAAA → IPv6<br>MX → Mail<br>CNAME → Alias
+        </div>
+      </aside>
+
+      <div class="sheet__main">
+        <header class="room-head">
+          <div class="room-head__offset">Room 0x0C</div>
+          <h1>DNS von A bis Z</h1>
+          <p class="room-head__lede">Menschen merken sich Namen, Maschinen brauchen Zahlen. Das DNS übersetzt zwischen beidem und ist gerade deshalb ein Dauerziel für Angriffe.</p>
+          <div class="meta-row">
+            <span class="chip chip--aufbau"><b>Aufbau</b></span>
+            <span class="chip">Dauer <b>45 Min</b></span>
+            <span class="chip">Voraussetzung <a href="../rooms/11-tcp-udp-ports.html">Room 0x0B</a></span>
+            <span class="chip">Pfad <b>1 · Netzwerke</b></span>
+          </div>
+          <ul class="objectives">
+            <li>Du erklärst, wozu DNS dient und wie eine Auflösung abläuft.</li>
+            <li>Du benennst die wichtigsten Record-Typen.</li>
+            <li>Du beschreibst, welche Rolle Caching und TTL spielen.</li>
+            <li>Du erkennst, warum DNS ein beliebtes Angriffsziel ist.</li>
+          </ul>
+        </header>
+
+        <div class="legal-banner" role="note">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2l7 4v5c0 3.5-3 6-7 7-4-1.5-7-3.5-7-7V6z"/></svg>
+          <p><b>Legal üben.</b> Wende alles nur auf eigenen Systemen oder in <a href="../index.html#ressourcen">freigegebenen Laboren</a> an. Zugriff auf fremde Systeme ohne Erlaubnis ist strafbar (§§ 202a–202c, 303a/b StGB).</p>
+        </div>
+
+        <div class="progress" aria-label="Fortschritt in diesem Room">
+          <span class="progress__track"><span class="progress__fill"></span></span>
+          <span class="progress__count">0 / 3</span>
+        </div>
+
+        <article class="task section" id="task-1">
+          <div class="task__head"><span class="task__num">Aufgabe 01</span></div>
+          <h2>Vom Namen zur Zahl</h2>
+          <p>Tippst du <code>example.com</code> ein, muss daraus eine IP-Adresse werden. Diese Übersetzung erledigt das <b>Domain Name System</b>. Dein Rechner fragt einen <b>Resolver</b> (meist beim Provider). Kennt der die Antwort nicht, fragt er sich die Hierarchie entlang: erst einen Root-Server, der zur richtigen Top-Level-Domain (<code>.com</code>) verweist, dann den TLD-Server, der zum <b>autoritativen</b> Server der Domain führt, welcher die endgültige Antwort hält.</p>
+          <p>Jede Antwort ist ein <b>Record</b>. Der wichtigste ist der <b>A-Record</b>, er bildet einen Namen auf eine IPv4-Adresse ab.</p>
+          <div class="question" data-answer="ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb" data-qid="q1" data-praise="Genau, der A-Record.">
+            <p class="question__prompt">Welcher Record-Typ bildet einen Namen auf eine IPv4-Adresse ab? (ein Buchstabe)</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Ein Buchstabe…" aria-label="Antwort auf q1">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p>Der <b>A</b>-Record. Für IPv6 gibt es den AAAA-Record.</p></div></details>
+          </div>
+        </article>
+
+        <article class="task section" id="task-2">
+          <div class="task__head"><span class="task__num">Aufgabe 02</span></div>
+          <h2>Record-Typen, Caching und TTL</h2>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>Wichtige DNS-Record-Typen</caption>
+              <thead><tr><th class="mono">Typ</th><th>Zweck</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">A</td><td>Name → IPv4</td></tr>
+                <tr><td class="mono">AAAA</td><td>Name → IPv6</td></tr>
+                <tr><td class="mono">MX</td><td>Mailserver der Domain</td></tr>
+                <tr><td class="mono">CNAME</td><td>Alias auf einen anderen Namen</td></tr>
+                <tr><td class="mono">NS</td><td>zuständige Nameserver</td></tr>
+                <tr><td class="mono">TXT</td><td>Freitext, z. B. für SPF</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Damit nicht jede Anfrage die ganze Kette durchläuft, speichern Resolver Antworten zwischen. Wie lange, legt die <b>TTL</b> (Time To Live) jedes Records fest. Kurze TTL heißt frische Daten, aber mehr Anfragen. Lange TTL heißt weniger Last, aber Änderungen brauchen länger, bis sie überall ankommen.</p>
+          <div class="question" data-answer="d7f890c4f72a3d49b69870b2dc2850c698e7b841eb2dd7cd21e4de551a29f4c4" data-qid="q2" data-praise="Korrekt.">
+            <p class="question__prompt">Welcher Record-Typ verweist auf den Mailserver einer Domain?</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Zwei Zeichen…" aria-label="Antwort auf q2">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p>Der <b>MX</b>-Record (Mail Exchange).</p></div></details>
+          </div>
+        </article>
+
+        <article class="task section" id="task-3">
+          <div class="task__head"><span class="task__num">Aufgabe 03</span></div>
+          <h2>Warum DNS ein Dauerziel ist</h2>
+          <p>DNS ist überall und war lange ungeschützt. Wer eine falsche Antwort unterschiebt (Cache Poisoning), lenkt Opfer auf eigene Server. Wer DNS-Anfragen mitliest, sieht, welche Seiten jemand besucht, auch bei sonst verschlüsseltem Verkehr. Und weil DNS fast nie blockiert wird, schmuggeln Angreifer Daten in DNS-Anfragen (Tunneling).</p>
+          <ol class="instructions">
+            <li>Frag einen Namen ab: <code>dig cyberpath</code>. Sieh dir die ANSWER SECTION an.</li>
+          </ol>
+          <div id="dns-terminal" aria-label="Übungs-Terminal"></div>
+          <div class="harden">
+            <span class="harden__label">So härtest du</span>
+            <p>Schutz bieten <b>DNSSEC</b> (signiert Antworten, damit Fälschungen auffallen) und verschlüsselte Auflösung über <b>DoH</b> oder <b>DoT</b>, die das Mitlesen verhindern. Auf der Verteidigerseite ist DNS außerdem eine Goldgrube: Ungewöhnliche Anfragen verraten oft Schadsoftware.</p>
+          </div>
+          <div class="question" data-answer="ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb" data-qid="q3" data-praise="Richtig abgelesen.">
+            <p class="question__prompt">Welcher Record-Typ steht in der ANSWER SECTION der <code>dig</code>-Ausgabe? (ein Buchstabe)</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Ein Buchstabe…" aria-label="Antwort auf q3">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Hinweis</summary><div class="hint-body"><p>Führe <code>dig cyberpath</code> aus und lies die Zeile in der ANSWER SECTION.</p></div></details>
+            <details><summary>Lösung</summary><div class="hint-body"><p>Ein <b>A</b>-Record, er zeigt auf eine IPv4-Adresse.</p></div></details>
+          </div>
+        </article>
+
+        <div class="badge-earned" role="status">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 3l3.6 2.6 4.4.1 1.3 4.2 3.6 2.6-1.4 4.2 1.4 4.2-3.6 2.6-1.3 4.2-4.4.1L16 33l-3.6-2.6-4.4-.1-1.3-4.2L3.1 23l1.4-4.2L3.1 14.6 6.7 12l1.3-4.2 4.4-.1z"/><path d="M11 16.5l3.2 3.2L21 12.5"/></svg>
+          <div><b>Room 0x0C abgeschlossen.</b><br>Du kennst DNS und seine Records. Als Nächstes: HTTP, die Sprache des Webs.</div>
+        </div>
+
+        <section class="section" aria-labelledby="zus-h">
+          <div class="eyebrow-row"><span class="eyebrow">In fünf Sätzen</span></div>
+          <h2 id="zus-h">Was hängen bleibt</h2>
+          <ol class="summary-list">
+            <li>DNS übersetzt Namen in IP-Adressen über eine Hierarchie aus Resolver, Root, TLD und autoritativem Server.</li>
+            <li>Der A-Record führt zu IPv4, AAAA zu IPv6, MX zum Mailserver.</li>
+            <li>Caching mit TTL spart Anfragen, verzögert aber Änderungen.</li>
+            <li>DNS ist Ziel von Cache Poisoning, Mitlesen und Tunneling.</li>
+            <li>DNSSEC signiert Antworten, DoH und DoT verschlüsseln sie.</li>
+          </ol>
+        </section>
+
+        <section class="section" aria-labelledby="weiter-h">
+          <div class="eyebrow-row"><span class="eyebrow">Weiter</span></div>
+          <h2 id="weiter-h">Vertiefen</h2>
+          <div class="next-list">
+            <a href="../rooms/13-http-https.html"><span class="nl-tag">Room 0x0D</span><span>Was passiert, sobald die IP-Adresse feststeht: HTTP.</span></a>
+          </div>
+        </section>
+
+        <nav class="pager" aria-label="Room-Navigation">
+          <a href="../rooms/11-tcp-udp-ports.html" rel="prev"><span class="pager__dir">← Zurück</span><span class="pager__title">Room 0x0B · TCP, UDP, Ports</span></a>
+          <a href="../rooms/13-http-https.html" rel="next"><span class="pager__dir">Weiter →</span><span class="pager__title">Room 0x0D · HTTP &amp; HTTPS</span></a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/data/rooms.js"></script>
+  <script src="../assets/data/glossar.js"></script>
+  <script src="../assets/js/highlight.js"></script>
+  <script src="../assets/js/terminal.js"></script>
+  <script src="../assets/js/room.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    (function(){
+      CyberTerminal.mount("#dns-terminal", {
+        user: "analyst", host: "dns-lab", start: "/home/analyst",
+        motd: "Übungs-Shell (simuliert). Tippe 'dig cyberpath'.",
+        fs: { home: { analyst: {} } },
+        commands: {
+          dig: function(args){ var name=args.filter(function(a){return a[0]!=="+"&&a[0]!=="-";})[0]||"cyberpath";
+            return [ "; <<>> DiG 9.18 <<>> "+name,
+              ";; QUESTION SECTION:", ";"+name+".            IN  A", "",
+              ";; ANSWER SECTION:", name+".   300  IN  A  93.184.216.34", "",
+              ";; Query time: 12 msec", ";; SERVER: 192.168.1.1#53" ]; },
+          nslookup: function(args){ var n=args[0]||"cyberpath"; return ["Server: 192.168.1.1","Address: 192.168.1.1#53","","Name: "+n,"Address: 93.184.216.34"]; }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

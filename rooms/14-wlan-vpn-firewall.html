@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="de" data-base="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room 0x0E · WLAN, VPN, Proxies und Firewalls · CyberPath</title>
+  <meta name="description" content="Der Weg eines Pakets führt durch Funkstrecken, Tunnel, Vermittler und Kontrollpunkte. Jeder Baustein schützt oder lenkt den Verkehr auf seine Art.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="../index.html" aria-label="CyberPath Startseite">
+        <svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><rect x="7" y="7" width="10" height="10" rx="1" opacity="0.55"/><rect x="10.4" y="10.4" width="3.2" height="3.2" rx="0.5" fill="currentColor" stroke="none"/></svg>
+        CyberPath
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü öffnen">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14"/></svg>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Hauptnavigation">
+        <a href="../index.html#pfade">Pfade</a>
+        <a href="../index.html#roadmap">Roadmap</a>
+        <a href="../index.html#ressourcen">Ressourcen</a>
+        <button class="nav__search" data-open-search aria-label="Suche öffnen">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+          Suchen <kbd>/</kbd>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" data-room="14">
+    <div class="sheet">
+      <aside class="sheet__margin" aria-label="Schnellreferenz">
+        <div class="margin-note">
+          <span class="m-key">Room</span>
+          0x0E · Pfad 1<br>Netzwerke von Grund auf
+        </div>
+        <div class="margin-note">
+          <span class="m-key">Bausteine</span>
+          WLAN: Funk<br>VPN: Tunnel<br>Proxy: Vermittler<br>Firewall: Filter
+        </div>
+        <div class="margin-note">
+          <span class="m-key">Prinzip</span>
+          Default Deny:<br>nur Erlaubtes<br>kommt durch
+        </div>
+      </aside>
+
+      <div class="sheet__main">
+        <header class="room-head">
+          <div class="room-head__offset">Room 0x0E</div>
+          <h1>WLAN, VPN, Proxies und Firewalls</h1>
+          <p class="room-head__lede">Der Weg eines Pakets führt durch Funkstrecken, Tunnel, Vermittler und Kontrollpunkte. Jeder Baustein schützt oder lenkt den Verkehr auf seine Art.</p>
+          <div class="meta-row">
+            <span class="chip chip--aufbau"><b>Aufbau</b></span>
+            <span class="chip">Dauer <b>40 Min</b></span>
+            <span class="chip">Voraussetzung <a href="../rooms/13-http-https.html">Room 0x0D</a></span>
+            <span class="chip">Pfad <b>1 · Netzwerke</b></span>
+          </div>
+          <ul class="objectives">
+            <li>Du benennst den aktuellen WLAN-Sicherheitsstandard.</li>
+            <li>Du unterscheidest VPN und Proxy.</li>
+            <li>Du erklärst, wonach eine Firewall Verkehr filtert.</li>
+            <li>Du kennst das Prinzip Default Deny.</li>
+          </ul>
+        </header>
+
+        <div class="legal-banner" role="note">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2l7 4v5c0 3.5-3 6-7 7-4-1.5-7-3.5-7-7V6z"/></svg>
+          <p><b>Legal üben.</b> Wende alles nur auf eigenen Systemen oder in <a href="../index.html#ressourcen">freigegebenen Laboren</a> an. Zugriff auf fremde Systeme ohne Erlaubnis ist strafbar (§§ 202a–202c, 303a/b StGB).</p>
+        </div>
+
+        <div class="progress" aria-label="Fortschritt in diesem Room">
+          <span class="progress__track"><span class="progress__fill"></span></span>
+          <span class="progress__count">0 / 3</span>
+        </div>
+
+        <article class="task section" id="task-1">
+          <div class="task__head"><span class="task__num">Aufgabe 01</span></div>
+          <h2>Funk und Tunnel</h2>
+          <p><b>WLAN</b> überträgt Daten per Funk, den jeder in Reichweite empfangen kann. Deshalb wird der Funkverkehr verschlüsselt. Aktueller Standard ist <b>WPA3</b>, das WPA2 ablöst und Passwortangriffe erschwert. Offene Netze ohne Verschlüsselung sind für Vertrauliches tabu.</p>
+          <p>Ein <b>VPN</b> (Virtual Private Network) legt einen verschlüsselten Tunnel von deinem Gerät zu einem entfernten Netz. Dein gesamter Verkehr läuft darin, sodass niemand dazwischen ihn lesen kann und du wirkst, als säßest du im entfernten Netz.</p>
+          <div class="question" data-answer="309aac9f6bd9faa666230baa1d5be92c323031eb68238dd78eb45936d6983ea8" data-qid="q1" data-normalize="loose" data-praise="Genau.">
+            <p class="question__prompt">Welcher WLAN-Sicherheitsstandard ist der aktuelle Nachfolger von WPA2?</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Vier Zeichen…" aria-label="Antwort auf q1">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p><b>WPA3</b>.</p></div></details>
+          </div>
+        </article>
+
+        <article class="task section" id="task-2">
+          <div class="task__head"><span class="task__num">Aufgabe 02</span></div>
+          <h2>Vermittler und Filter</h2>
+          <p>Ein <b>Proxy</b> steht als Vermittler zwischen Client und Ziel: Anfragen laufen über ihn, er kann sie filtern, zwischenspeichern oder protokollieren. Anders als ein VPN verschlüsselt ein Proxy nicht zwangsläufig und leitet oft nur einzelne Dienste weiter, nicht den gesamten Verkehr.</p>
+          <p>Eine <b>Firewall</b> entscheidet anhand von Regeln, welche Pakete passieren dürfen, meist nach IP, Port und Richtung. <b>VLANs</b> zerteilen ein physisches Netz in getrennte logische Netze, sodass Bereiche sich nicht sehen. Zusammen bilden sie den Perimeter, die kontrollierte Grenze eines Netzes.</p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>VPN und Proxy im Vergleich</caption>
+              <thead><tr><th></th><th>VPN</th><th>Proxy</th></tr></thead>
+              <tbody>
+                <tr><td>Umfang</td><td>gesamter Verkehr</td><td>meist einzelne Dienste</td></tr>
+                <tr><td>Verschlüsselung</td><td>immer</td><td>nicht zwingend</td></tr>
+                <tr><td>Zweck</td><td>sicher tunneln</td><td>vermitteln, filtern, cachen</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="question" data-answer="ebf20cefc9169e0b714703d63d480c3e63c64a8535a13acf5a62ea66c5f0ea8c" data-qid="q2" data-praise="Korrekt.">
+            <p class="question__prompt">Was legt einen verschlüsselten Tunnel für deinen gesamten Verkehr zu einem entfernten Netz? (Abkürzung)</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Drei Buchstaben…" aria-label="Antwort auf q2">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p>Ein <b>VPN</b>.</p></div></details>
+          </div>
+        </article>
+
+        <article class="task section" id="task-3">
+          <div class="task__head"><span class="task__num">Aufgabe 03</span></div>
+          <h2>Default Deny</h2>
+          <p>Eine gute Firewall folgt dem Prinzip <b>Default Deny</b>: Alles ist verboten, außer es ist ausdrücklich erlaubt. Das Gegenteil, Default Allow, lässt alles durch und verbietet nur Einzelnes, und übersieht dabei zwangsläufig etwas.</p>
+          <div class="harden">
+            <span class="harden__label">So härtest du</span>
+            <p>Verteidigung in der Tiefe kombiniert die Bausteine: Segmentierung per VLAN, strikte Firewall-Regeln nach Default Deny, VPN für Fernzugriff. Fällt eine Schicht, hält die nächste. Kein Baustein allein genügt.</p>
+          </div>
+          <div class="question" data-answer="3026a0ca485e5831657ba0120fa8dd66b3425427bfb0a2be0db743e2305cc7c5" data-qid="q3" data-praise="Richtig.">
+            <p class="question__prompt">Wie lautet die Standard-Aktion einer restriktiven Firewall für nicht ausdrücklich erlaubten Verkehr? (deny oder allow)</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Ein Wort…" aria-label="Antwort auf q3">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p><b>Deny</b>. Nur ausdrücklich Erlaubtes kommt durch.</p></div></details>
+          </div>
+        </article>
+
+        <div class="badge-earned" role="status">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 3l3.6 2.6 4.4.1 1.3 4.2 3.6 2.6-1.4 4.2 1.4 4.2-3.6 2.6-1.3 4.2-4.4.1L16 33l-3.6-2.6-4.4-.1-1.3-4.2L3.1 23l1.4-4.2L3.1 14.6 6.7 12l1.3-4.2 4.4-.1z"/><path d="M11 16.5l3.2 3.2L21 12.5"/></svg>
+          <div><b>Room 0x0E abgeschlossen.</b><br>Du ordnest die Bausteine der Perimeterverteidigung ein. Als Nächstes: Pakete selbst lesen.</div>
+        </div>
+
+        <section class="section" aria-labelledby="zus-h">
+          <div class="eyebrow-row"><span class="eyebrow">In fünf Sätzen</span></div>
+          <h2 id="zus-h">Was hängen bleibt</h2>
+          <ol class="summary-list">
+            <li>WLAN verschlüsselt Funkverkehr; aktueller Standard ist WPA3.</li>
+            <li>Ein VPN tunnelt den gesamten Verkehr verschlüsselt zu einem entfernten Netz.</li>
+            <li>Ein Proxy vermittelt einzelne Dienste, ohne zwingend zu verschlüsseln.</li>
+            <li>Firewalls filtern nach IP, Port und Richtung, VLANs trennen Netze.</li>
+            <li>Default Deny lässt nur ausdrücklich Erlaubtes durch.</li>
+          </ol>
+        </section>
+
+        <section class="section" aria-labelledby="weiter-h">
+          <div class="eyebrow-row"><span class="eyebrow">Weiter</span></div>
+          <h2 id="weiter-h">Vertiefen</h2>
+          <div class="next-list">
+            <a href="../rooms/15-paketanalyse.html"><span class="nl-tag">Room 0x0F</span><span>Den Verkehr selbst mitschneiden und lesen.</span></a>
+          </div>
+        </section>
+
+        <nav class="pager" aria-label="Room-Navigation">
+          <a href="../rooms/13-http-https.html" rel="prev"><span class="pager__dir">← Zurück</span><span class="pager__title">Room 0x0D · HTTP &amp; HTTPS</span></a>
+          <a href="../rooms/15-paketanalyse.html" rel="next"><span class="pager__dir">Weiter →</span><span class="pager__title">Room 0x0F · Paketanalyse</span></a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/data/rooms.js"></script>
+  <script src="../assets/data/glossar.js"></script>
+  <script src="../assets/js/highlight.js"></script>
+  <script src="../assets/js/terminal.js"></script>
+  <script src="../assets/js/room.js"></script>
+  <script src="../assets/js/main.js"></script>
+
+</body>
+</html>
