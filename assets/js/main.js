@@ -200,6 +200,12 @@
       el.textContent = done + "/" + ids.length;
       if (done === ids.length && ids.length) el.classList.add("is-complete");
     });
+
+    document.querySelectorAll("[data-path-fill]").forEach(function (el) {
+      var ids = (el.getAttribute("data-path-fill") || "").split(",").filter(Boolean);
+      var done = ids.filter(function (id) { return prog.rooms[id] && prog.rooms[id].done; }).length;
+      el.style.width = ids.length ? (done / ids.length * 100) + "%" : "0%";
+    });
   }
 
   /* ---- Progress export / import ---------------------------- */

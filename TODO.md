@@ -25,12 +25,12 @@ kein CDN, per Doppelklick auf `index.html` lauffähig.
 
 ### Rooms
 - Pfad 0 — Wie ein Computer funktioniert
-  - [ ] 0x01 Bits, Bytes, Hex
-  - [ ] 0x02 Hardware und Bootvorgang
-  - [ ] 0x03 Was ein Betriebssystem tut
-  - [ ] 0x04 Speicher: Stack, Heap, virtuell
-  - [ ] 0x05 Dateisysteme und Berechtigungen
-  - [ ] 0x06 Was ist Code?
+  - [x] 0x01 Bits, Bytes, Hex
+  - [x] 0x02 Hardware und Bootvorgang
+  - [x] 0x03 Was ein Betriebssystem tut
+  - [x] 0x04 Speicher: Stack, Heap, virtuell
+  - [x] 0x05 Dateisysteme und Berechtigungen
+  - [x] 0x06 Was ist Code?
 - Pfad 1 — Netzwerke von Grund auf
   - [ ] 0x07 Warum Netzwerke existieren
   - [x] 0x08 Das OSI- und TCP/IP-Modell

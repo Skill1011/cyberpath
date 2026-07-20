@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="de" data-base="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room 0x01 · Bits, Bytes, Hex · CyberPath</title>
+  <meta name="description" content="Ein Computer kennt nur an und aus. Aus diesen zwei Zuständen entsteht alles Weitere. Wenn du Binär und Hex liest, verstehst du später Speicher, Pakete und Exploits.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="../index.html" aria-label="CyberPath Startseite">
+        <svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><rect x="7" y="7" width="10" height="10" rx="1" opacity="0.55"/><rect x="10.4" y="10.4" width="3.2" height="3.2" rx="0.5" fill="currentColor" stroke="none"/></svg>
+        CyberPath
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü öffnen">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14"/></svg>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Hauptnavigation">
+        <a href="../index.html#pfade">Pfade</a>
+        <a href="../index.html#roadmap">Roadmap</a>
+        <a href="../index.html#ressourcen">Ressourcen</a>
+        <button class="nav__search" data-open-search aria-label="Suche öffnen">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+          Suchen <kbd>/</kbd>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" data-room="1">
+    <div class="sheet">
+      <aside class="sheet__margin" aria-label="Schnellreferenz">
+        <div class="margin-note">
+          <span class="m-key">Room</span>
+          0x01 · Pfad 0<br>Wie ein Computer funktioniert
+        </div>
+        <div class="margin-note">
+          <span class="m-key">Einheiten</span>
+          1 Nibble = 4 Bit<br>1 Byte = 8 Bit<br>1 Byte = 2 Hex-Ziffern<br>1 Byte = 0 … 255
+        </div>
+        <div class="margin-note">
+          <span class="m-key">Basen</span>
+          Binär = Basis 2<br>Dezimal = Basis 10<br>Hex = Basis 16
+        </div>
+      </aside>
+
+      <div class="sheet__main">
+        <header class="room-head">
+          <div class="room-head__offset">Room 0x01</div>
+          <h1>Bits, Bytes, Hex</h1>
+          <p class="room-head__lede">Ein Computer kennt nur an und aus. Aus diesen zwei Zuständen entsteht alles Weitere. Wenn du Binär und Hex liest, verstehst du später Speicher, Pakete und Exploits.</p>
+          <div class="meta-row">
+            <span class="chip chip--einsteiger"><b>Einsteiger</b></span>
+            <span class="chip">Dauer <b>35 Min</b></span>
+            
+            <span class="chip">Pfad <b>0 · Computer</b></span>
+          </div>
+          <ul class="objectives">
+            <li>Du erklärst, warum Computer im Binärsystem rechnen.</li>
+            <li>Du wandelst zwischen Binär, Dezimal und Hexadezimal um.</li>
+            <li>Du benennst Bit, Nibble und Byte und ihre Wertebereiche.</li>
+            <li>Du erkennst, wo Hex in der Security überall auftaucht.</li>
+          </ul>
+        </header>
+
+        <div class="legal-banner" role="note">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2l7 4v5c0 3.5-3 6-7 7-4-1.5-7-3.5-7-7V6z"/></svg>
+          <p><b>Legal üben.</b> Wende alles nur auf eigenen Systemen oder in <a href="../index.html#ressourcen">freigegebenen Laboren</a> an. Zugriff auf fremde Systeme ohne Erlaubnis ist strafbar (§§ 202a–202c, 303a/b StGB).</p>
+        </div>
+
+        <div class="progress" aria-label="Fortschritt in diesem Room">
+          <span class="progress__track"><span class="progress__fill"></span></span>
+          <span class="progress__count">0 / 5</span>
+        </div>
+
+        <article class="task section" id="task-1">
+          <div class="task__head"><span class="task__num">Aufgabe 01</span></div>
+          <h2>Zwei Zustände, mehr braucht es nicht</h2>
+          <p>Im Inneren eines Rechners fließt entweder Strom oder nicht. Diese zwei Zustände nennen wir 0 und 1. Ein einzelnes solches Zeichen ist ein <abbr data-term="bit">Bit</abbr>. Ein Bit allein trägt wenig: eine Ja/Nein-Entscheidung.</p>
+          <p>Reihe mehrere Bits aneinander, und die Zahl der Möglichkeiten verdoppelt sich mit jedem Bit. Zwei Bit ergeben vier Muster (00, 01, 10, 11), drei Bit acht, acht Bit ganze 256. Genau diese acht Bit fasst man zu einem <abbr data-term="byte">Byte</abbr> zusammen, die Standardportion, in der Computer Daten ablegen. Vier Bit heißen Nibble, also ein halbes Byte.</p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>Stellenwerte in einem Byte (Basis 2)</caption>
+              <thead><tr><th class="mono">Bit</th><th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">Beispiel</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Das Muster <code>01001101</code> heißt also 64 + 8 + 4 + 1 = 77. So wird aus einer Bitfolge eine Zahl.</p>
+          <div class="question" data-answer="51e8ea280b44e16934d4d611901f3d3afc41789840acdff81942c2f65009cd52" data-qid="q1" data-praise="Genau, 2 hoch 8.">
+            <p class="question__prompt">Wie viele verschiedene Werte kann ein Byte (8 Bit) darstellen?</p>
+            <form class="question__form">
+              <input class="question__input" type="text" inputmode="numeric" placeholder="Eine Zahl…" aria-label="Antwort auf q1">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Hinweis</summary><div class="hint-body"><p>Jedes zusätzliche Bit verdoppelt die Anzahl. Rechne 2 mal 2, achtmal.</p></div></details>
+            <details><summary>Lösung</summary><div class="hint-body"><p>2⁸ = <b>256</b> Werte, also 0 bis 255.</p></div></details>
+          </div>
+          <div class="question" data-answer="4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a" data-qid="q2" data-praise="Ein halbes Byte.">
+            <p class="question__prompt">Wie viele Bit sind ein Nibble?</p>
+            <form class="question__form">
+              <input class="question__input" type="text" inputmode="numeric" placeholder="Eine Zahl…" aria-label="Antwort auf q2">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p>Ein Nibble ist ein halbes Byte, also <b>4</b> Bit. Es entspricht genau einer Hex-Ziffer.</p></div></details>
+          </div>
+        </article>
+
+        <article class="task section" id="task-2">
+          <div class="task__head"><span class="task__num">Aufgabe 02</span></div>
+          <h2>Hexadezimal: kürzer schreiben, was Nibbles sagen</h2>
+          <p>Binär ist korrekt, aber lang. <code>11111111</code> liest sich schlecht. Deshalb nutzt die Security-Welt Hexadezimal, das Zahlensystem zur Basis 16. Es hat die Ziffern 0 bis 9 und dann A bis F für die Werte 10 bis 15.</p>
+          <p>Der Trick: Eine Hex-Ziffer deckt genau ein Nibble ab, zwei Hex-Ziffern genau ein Byte. Statt acht Nullen und Einsen schreibst du zwei Zeichen. Das Präfix <code>0x</code> zeigt an, dass eine Hex-Zahl folgt.</p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>Dezimal, Binär und Hex im Vergleich</caption>
+              <thead><tr><th class="mono">Dezimal</th><th>Binär</th><th>Hex</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">10</td><td>1010</td><td>A</td></tr>
+                <tr><td class="mono">15</td><td>1111</td><td>F</td></tr>
+                <tr><td class="mono">16</td><td>1 0000</td><td>10</td></tr>
+                <tr><td class="mono">255</td><td>1111 1111</td><td>FF</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note">
+            <span class="note__label">Merksatz</span>
+            <p>Merke: <code>0xFF</code> ist das größte Byte, dezimal 255. Und <code>0x10</code> ist nicht zehn, sondern sechzehn. Hex zählt in Sechzehnerschritten.</p>
+          </div>
+          <div class="question" data-answer="9556b82499cc0aaf86aee7f0d253e17c61b7ef73d48a295f37d98f08b04ffa7f" data-qid="q3" data-praise="Das volle Byte.">
+            <p class="question__prompt">Welche Dezimalzahl ist <code>0xFF</code>?</p>
+            <form class="question__form">
+              <input class="question__input" type="text" inputmode="numeric" placeholder="Eine Zahl…" aria-label="Antwort auf q3">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Hinweis</summary><div class="hint-body"><p>F ist 15. Rechne 15 × 16 + 15.</p></div></details>
+            <details><summary>Lösung</summary><div class="hint-body"><p>0xFF = 15·16 + 15 = <b>255</b>.</p></div></details>
+          </div>
+          <div class="question" data-answer="05a9bf223fedf80a9d0da5f73f5c191a665bf4a0a4a3e608f2f9e7d5ff23959c" data-qid="q4" data-praise="Sauber.">
+            <p class="question__prompt">Schreibe die Dezimalzahl 255 als Hex, zwei Ziffern, ohne Präfix.</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Zwei Zeichen…" aria-label="Antwort auf q4">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p>255 sind zwei volle Nibbles, also <b>ff</b> (oder FF, Groß- und Kleinschreibung ist egal).</p></div></details>
+          </div>
+        </article>
+
+        <article class="task section" id="task-3">
+          <div class="task__head"><span class="task__num">Aufgabe 03</span></div>
+          <h2>Warum du Hex überall wiedersiehst</h2>
+          <p>Sobald du tiefer gehst, ist Hex die Standardsprache. Speicheradressen, Netzwerkpakete, MAC-Adressen, Farbwerte, Prüfsummen: alles Hex. Der Grund ist immer derselbe, Hex bildet Bytes sauber ab.</p>
+          <p>Ein Hex-Dump zeigt links den Offset (die Position), in der Mitte die Bytes in Hex und rechts dieselben Bytes als Text. Nicht druckbare Bytes werden zu einem Punkt. Genau so liest der Paket-Inspektor auf der Startseite ein HTTP-Paket:</p>
+          <div class="code">
+            <div class="code__bar"><span class="code__lang">Auszug: HTTP-Nutzlast als Text hinter den Hex-Bytes</span></div>
+            <pre><code data-lang="http">47 45 54 20 2f 20 48 54 54 50   GET / HTTP
+2f 31 2e 31                     /1.1</code></pre>
+          </div>
+          <div class="harden">
+            <span class="harden__label">So nutzt es die Verteidigung</span>
+            <p>Wer Hex liest, erkennt Schadmuster, prüft Dateiköpfe (die ersten Bytes verraten den Dateityp) und versteht, was ein Sniffer wirklich sieht. Diese eine Fertigkeit trägt durch fast jeden weiteren Room.</p>
+          </div>
+          <div class="question" data-answer="ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb" data-qid="q5" data-praise="0x41 ist 65, also A.">
+            <p class="question__prompt">Das Byte <code>0x41</code> steht im ASCII-Code für welchen Großbuchstaben?</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Ein Buchstabe…" aria-label="Antwort auf q5">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Hinweis</summary><div class="hint-body"><p>0x41 ist dezimal 65. Im ASCII-Code beginnt A bei 65.</p></div></details>
+            <details><summary>Lösung</summary><div class="hint-body"><p><b>A</b>. Von da an zählt ASCII weiter: B ist 0x42, C ist 0x43.</p></div></details>
+          </div>
+        </article>
+
+        <div class="badge-earned" role="status">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 3l3.6 2.6 4.4.1 1.3 4.2 3.6 2.6-1.4 4.2 1.4 4.2-3.6 2.6-1.3 4.2-4.4.1L16 33l-3.6-2.6-4.4-.1-1.3-4.2L3.1 23l1.4-4.2L3.1 14.6 6.7 12l1.3-4.2 4.4-.1z"/><path d="M11 16.5l3.2 3.2L21 12.5"/></svg>
+          <div><b>Room 0x01 abgeschlossen.</b><br>Du liest Bytes in Hex. Als Nächstes schaust du dir an, welche Hardware diese Bytes verarbeitet.</div>
+        </div>
+
+        <section class="section" aria-labelledby="zus-h">
+          <div class="eyebrow-row"><span class="eyebrow">In fünf Sätzen</span></div>
+          <h2 id="zus-h">Was hängen bleibt</h2>
+          <ol class="summary-list">
+            <li>Ein Bit ist 0 oder 1, acht Bit sind ein Byte, ein Byte fasst 256 Werte.</li>
+            <li>Hexadezimal (Basis 16) bildet ein Nibble pro Ziffer und ein Byte pro Ziffernpaar ab.</li>
+            <li>0x markiert Hex; 0xFF ist 255, 0x10 ist sechzehn.</li>
+            <li>Hex-Dumps zeigen Offset, Bytes und ASCII nebeneinander.</li>
+            <li>Hex ist die gemeinsame Sprache von Speicher, Paketen und Dateiköpfen.</li>
+          </ol>
+        </section>
+
+        <section class="section" aria-labelledby="weiter-h">
+          <div class="eyebrow-row"><span class="eyebrow">Weiter</span></div>
+          <h2 id="weiter-h">Vertiefen</h2>
+          <div class="next-list">
+            <a href="../soon.html"><span class="nl-tag">Werkzeug</span><span>Base64- und Hex-Konverter zum Ausprobieren (folgt).</span></a>
+            <a href="../rooms/2-hardware-boot.html"><span class="nl-tag">Room 0x02</span><span>Welche Hardware diese Bytes verarbeitet und was beim Booten passiert.</span></a>
+          </div>
+        </section>
+
+        <nav class="pager" aria-label="Room-Navigation">
+      <span class="pager__spacer"></span>
+          <a href="../rooms/2-hardware-boot.html" rel="next"><span class="pager__dir">Weiter →</span><span class="pager__title">Room 0x02 · Hardware &amp; Boot</span></a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/data/rooms.js"></script>
+  <script src="../assets/data/glossar.js"></script>
+  <script src="../assets/js/highlight.js"></script>
+  <script src="../assets/js/terminal.js"></script>
+  <script src="../assets/js/room.js"></script>
+  <script src="../assets/js/main.js"></script>
+
+</body>
+</html>

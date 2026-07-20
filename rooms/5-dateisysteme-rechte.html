@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="de" data-base="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room 0x05 · Dateisysteme und Berechtigungen · CyberPath</title>
+  <meta name="description" content="Wo liegen Daten, und wer darf sie lesen, ändern, ausführen? Berechtigungen sind die einfachste und meistverletzte Sicherheitsgrenze auf einem System.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="../index.html" aria-label="CyberPath Startseite">
+        <svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><rect x="7" y="7" width="10" height="10" rx="1" opacity="0.55"/><rect x="10.4" y="10.4" width="3.2" height="3.2" rx="0.5" fill="currentColor" stroke="none"/></svg>
+        CyberPath
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü öffnen">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14"/></svg>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Hauptnavigation">
+        <a href="../index.html#pfade">Pfade</a>
+        <a href="../index.html#roadmap">Roadmap</a>
+        <a href="../index.html#ressourcen">Ressourcen</a>
+        <button class="nav__search" data-open-search aria-label="Suche öffnen">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+          Suchen <kbd>/</kbd>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" data-room="5">
+    <div class="sheet">
+      <aside class="sheet__margin" aria-label="Schnellreferenz">
+        <div class="margin-note">
+          <span class="m-key">Room</span>
+          0x05 · Pfad 0<br>Wie ein Computer funktioniert
+        </div>
+        <div class="margin-note">
+          <span class="m-key">Rechte</span>
+          r = lesen (4)<br>w = schreiben (2)<br>x = ausführen (1)
+        </div>
+        <div class="margin-note">
+          <span class="m-key">Reihenfolge</span>
+          Eigentümer<br>Gruppe<br>Andere
+        </div>
+        <div class="margin-note">
+          <span class="m-key">Beispiel</span>
+          rwxr-xr-x<br>= 755
+        </div>
+      </aside>
+
+      <div class="sheet__main">
+        <header class="room-head">
+          <div class="room-head__offset">Room 0x05</div>
+          <h1>Dateisysteme und Berechtigungen</h1>
+          <p class="room-head__lede">Wo liegen Daten, und wer darf sie lesen, ändern, ausführen? Berechtigungen sind die einfachste und meistverletzte Sicherheitsgrenze auf einem System.</p>
+          <div class="meta-row">
+            <span class="chip chip--einsteiger"><b>Einsteiger</b></span>
+            <span class="chip">Dauer <b>35 Min</b></span>
+            <span class="chip">Voraussetzung <a href="../rooms/4-speicher-stack-heap.html">Room 0x04</a></span>
+            <span class="chip">Pfad <b>0 · Computer</b></span>
+          </div>
+          <ul class="objectives">
+            <li>Du beschreibst, wie ein Dateisystem Daten als Baum ordnet.</li>
+            <li>Du liest Unix-Rechte in Buchstaben- und Oktalschreibweise.</li>
+            <li>Du nutzt das Terminal, um Dateien zu untersuchen.</li>
+            <li>Du erklärst, warum knappe Rechte ein Sicherheitsgewinn sind.</li>
+          </ul>
+        </header>
+
+        <div class="legal-banner" role="note">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2l7 4v5c0 3.5-3 6-7 7-4-1.5-7-3.5-7-7V6z"/></svg>
+          <p><b>Legal üben.</b> Wende alles nur auf eigenen Systemen oder in <a href="../index.html#ressourcen">freigegebenen Laboren</a> an. Zugriff auf fremde Systeme ohne Erlaubnis ist strafbar (§§ 202a–202c, 303a/b StGB).</p>
+        </div>
+
+        <div class="progress" aria-label="Fortschritt in diesem Room">
+          <span class="progress__track"><span class="progress__fill"></span></span>
+          <span class="progress__count">0 / 3</span>
+        </div>
+
+        <article class="task section" id="task-1">
+          <div class="task__head"><span class="task__num">Aufgabe 01</span></div>
+          <h2>Der Dateibaum</h2>
+          <p>Ein Dateisystem ordnet Daten in einem Baum aus Verzeichnissen. Bei Unix und Linux beginnt alles an der Wurzel <code>/</code>, darunter hängen <code>/home</code>, <code>/etc</code>, <code>/var</code> und der Rest. Jede Datei hat einen eindeutigen Pfad von der Wurzel aus.</p>
+          <p>Hinter jeder Datei steht ein Verwaltungseintrag (bei Linux ein <b>Inode</b>), der festhält, wem sie gehört, wie groß sie ist und wer was mit ihr darf. Der Dateiname ist nur ein Verweis auf diesen Eintrag.</p>
+          <div class="question" data-answer="8a5edab282632443219e051e4ade2d1d5bbc671c781051bf1437897cbdfea0f1" data-qid="q1" data-normalize="exact" data-praise="Die Wurzel.">
+            <p class="question__prompt">Wie lautet das oberste Verzeichnis eines Unix-Dateisystems? (ein Zeichen)</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Ein Zeichen…" aria-label="Antwort auf q1">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p>Der Schrägstrich <code>/</code>, genannt Wurzel oder Root.</p></div></details>
+          </div>
+        </article>
+
+        <article class="task section" id="task-2">
+          <div class="task__head"><span class="task__num">Aufgabe 02</span></div>
+          <h2>Rechte lesen: rwx und Oktal</h2>
+          <p>Jede Datei trägt drei Rechtegruppen: für den <b>Eigentümer</b>, für die <b>Gruppe</b> und für <b>Andere</b>. Pro Gruppe gibt es drei Rechte: lesen (r), schreiben (w), ausführen (x). Ein Listing zeigt sie als Kette:</p>
+          <div class="code">
+            <div class="code__bar"><span class="code__lang">Ausgabe von ls -l</span></div>
+            <pre><code data-lang="bash">$ ls -l
+-rwxr-xr-x  1 lerner  team   824  skript.sh
+-rw-r--r--  1 lerner  team  1200  notiz.txt
+drwx------  2 lerner  team  4096  privat/</code></pre>
+          </div>
+          <p>Dieselben Rechte schreibt man kürzer als Oktalzahl. Dazu zählt man pro Gruppe: r ist 4, w ist 2, x ist 1. <code>rwx</code> ergibt 4+2+1 = 7, <code>r-x</code> ergibt 4+1 = 5. Aus <code>rwxr-xr-x</code> wird so <code>755</code>.</p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>Rechte in Oktal</caption>
+              <thead><tr><th class="mono">Buchstaben</th><th>Rechnung</th><th>Oktal</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">rwxr-xr-x</td><td>7 5 5</td><td>755</td></tr>
+                <tr><td class="mono">rw-r--r--</td><td>6 4 4</td><td>644</td></tr>
+                <tr><td class="mono">rwx------</td><td>7 0 0</td><td>700</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="question" data-answer="86ab8cbe5869bd1f9c70924e9c04fef3bbe3bbaaf4e816efeeaf7eb6a31937d2" data-qid="q2" data-praise="Sauber gerechnet.">
+            <p class="question__prompt">Welche Oktalzahl steht für die Rechte <code>rwxr-xr-x</code>?</p>
+            <form class="question__form">
+              <input class="question__input" type="text" inputmode="numeric" placeholder="Drei Ziffern…" aria-label="Antwort auf q2">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Hinweis</summary><div class="hint-body"><p>Eigentümer rwx = 7, Gruppe r-x = 5, Andere r-x = 5.</p></div></details>
+            <details><summary>Lösung</summary><div class="hint-body"><p><b>755</b>. Typisch für ausführbare Dateien, die alle starten dürfen.</p></div></details>
+          </div>
+        </article>
+
+        <article class="task section" id="task-3">
+          <div class="task__head"><span class="task__num">Aufgabe 03</span></div>
+          <h2>Praxis: im Terminal nachsehen</h2>
+          <p>Auf einem Übungsrechner liegt eine Startdatei mit einer wichtigen Einstellung: der <code>umask</code>. Sie legt fest, welche Rechte neue Dateien standardmäßig <em>nicht</em> bekommen, ein leiser, aber wirksamer Schutz. Finde ihren Wert.</p>
+          <ol class="instructions">
+            <li>Überblick verschaffen: <code>ls -a</code> zeigt auch versteckte Dateien (die mit Punkt).</li>
+            <li>Die Startdatei durchsuchen: <code>grep umask .profile</code>.</li>
+            <li>Zum Vergleich das ganze Verzeichnis ansehen: <code>ls -l</code>.</li>
+          </ol>
+          <div id="fs-terminal" aria-label="Übungs-Terminal"></div>
+          <div class="question" data-answer="79f918029276a9945ab1751873e7c5fc76ad909ad902b814f5b787271df33b5f" data-qid="q3" data-praise="Gut gesucht.">
+            <p class="question__prompt">Welchen Wert setzt die <code>umask</code> in der Datei <code>.profile</code>?</p>
+            <form class="question__form">
+              <input class="question__input" type="text" inputmode="numeric" placeholder="Drei Ziffern…" aria-label="Antwort auf q3">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Hinweis</summary><div class="hint-body"><p>Tippe <code>grep umask .profile</code>. Der Wert steht direkt hinter dem Befehl.</p></div></details>
+            <details><summary>Lösung</summary><div class="hint-body"><p><b>027</b>. Damit sind neue Dateien für Andere nicht lesbar und für die Gruppe nicht schreibbar.</p></div></details>
+          </div>
+        </article>
+
+        <div class="badge-earned" role="status">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 3l3.6 2.6 4.4.1 1.3 4.2 3.6 2.6-1.4 4.2 1.4 4.2-3.6 2.6-1.3 4.2-4.4.1L16 33l-3.6-2.6-4.4-.1-1.3-4.2L3.1 23l1.4-4.2L3.1 14.6 6.7 12l1.3-4.2 4.4-.1z"/><path d="M11 16.5l3.2 3.2L21 12.5"/></svg>
+          <div><b>Room 0x05 abgeschlossen.</b><br>Du liest Unix-Rechte. Als Nächstes: was Code eigentlich ist und wie er ausgeführt wird.</div>
+        </div>
+
+        <section class="section" aria-labelledby="zus-h">
+          <div class="eyebrow-row"><span class="eyebrow">In fünf Sätzen</span></div>
+          <h2 id="zus-h">Was hängen bleibt</h2>
+          <ol class="summary-list">
+            <li>Ein Dateisystem ordnet Daten als Baum ab der Wurzel /.</li>
+            <li>Jede Datei hat Rechte für Eigentümer, Gruppe und Andere.</li>
+            <li>r, w, x stehen für lesen, schreiben, ausführen und ergeben in Oktal 4, 2, 1.</li>
+            <li>rwxr-xr-x entspricht 755, rw-r--r-- entspricht 644.</li>
+            <li>Knappe Rechte und eine strenge umask sind ein einfacher Sicherheitsgewinn.</li>
+          </ol>
+        </section>
+
+        <section class="section" aria-labelledby="weiter-h">
+          <div class="eyebrow-row"><span class="eyebrow">Weiter</span></div>
+          <h2 id="weiter-h">Vertiefen</h2>
+          <div class="next-list">
+            <a href="../soon.html"><span class="nl-tag">Room 0x1F</span><span>Wie falsch gesetzte Rechte und SUID zu Rechteausweitung führen.</span></a>
+            <a href="../rooms/6-was-ist-code.html"><span class="nl-tag">Room 0x06</span><span>Was Code ist und wie aus Quelltext ein laufendes Programm wird.</span></a>
+          </div>
+        </section>
+
+        <nav class="pager" aria-label="Room-Navigation">
+          <a href="../rooms/4-speicher-stack-heap.html" rel="prev"><span class="pager__dir">← Zurück</span><span class="pager__title">Room 0x04 · Speicher</span></a>
+          <a href="../rooms/6-was-ist-code.html" rel="next"><span class="pager__dir">Weiter →</span><span class="pager__title">Room 0x06 · Was ist Code?</span></a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/data/rooms.js"></script>
+  <script src="../assets/data/glossar.js"></script>
+  <script src="../assets/js/highlight.js"></script>
+  <script src="../assets/js/terminal.js"></script>
+  <script src="../assets/js/room.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    (function(){
+      CyberTerminal.mount("#fs-terminal", {
+        user: "lerner", host: "fs-lab", start: "/home/lerner",
+        motd: "Übungs-Shell (simuliert). Versteckte Dateien zeigt 'ls -a'.",
+        fs: {
+          home: { lerner: {
+            ".profile": "# Startdatei der Login-Shell\numask 027\nexport EDITOR=nano",
+            "notiz.txt": "Denk dran: privat/ ist nur fuer mich lesbar.",
+            "skript.sh": "#!/bin/bash\necho hallo",
+            "privat": { "tagebuch.txt": "streng geheim" }
+          } },
+          etc: { hostname: "fs-lab" }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
