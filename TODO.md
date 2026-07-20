@@ -80,13 +80,13 @@ kein CDN, per Doppelklick auf `index.html` lauffähig.
 ### Seiten & Features
 - [x] Alle 45 Rooms gebaut, pfadweise committet, interne Links geprüft
 - [x] Pfad-Übersichtsseiten `pfade/pfad-<n>.html`
-- [ ] Roadmap-Seite `roadmap.html` (Inline-SVG-Graph mit Abhängigkeiten)
-- [ ] Glossar-Seite `glossar.html` (durchsuchbar, A–Z)
-- [ ] Ressourcen-Seite `ressourcen.html`
+- [x] Roadmap-Seite `roadmap.html` (Inline-SVG-Graph, erledigte Rooms eingefärbt)
+- [x] Glossar-Seite `glossar.html` (durchsuchbar, A–Z, 52 Begriffe)
+- [x] Ressourcen-Seite `ressourcen.html`
+- [x] Werkzeuge `tools/`: Subnetzrechner, Hash-Generator, Base64/Hex, Caesar/XOR, Entropie-Checker (+ Übersicht)
+- [x] Glossar in globale Navigation aufgenommen
 - [ ] Cheatsheets: Netzwerk, Linux, Windows, Krypto, Ports, HTTP-Status, nmap
-- [ ] Werkzeuge `tools/`: Subnetzrechner, Hash-Generator, Base64/Hex, Caesar/XOR, Entropie-Checker
 - [ ] Quiz am Ende jedes Pfads mit Auswertung
-- [ ] Roadmap: erledigte Rooms einfärben
 
 ### Abschluss
 - [ ] Alle internen Links prüfen, `rooms.json` aktuell halten

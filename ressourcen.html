@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de" data-base="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ressourcen · CyberPath</title>
+  <meta name="description" content="Legale Übungsumgebungen und kuratierte Quellen für Cybersecurity.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="index.html" aria-label="CyberPath Startseite">
+        <svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><rect x="7" y="7" width="10" height="10" rx="1" opacity="0.55"/><rect x="10.4" y="10.4" width="3.2" height="3.2" rx="0.5" fill="currentColor" stroke="none"/></svg>
+        CyberPath
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü öffnen">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14"/></svg>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Hauptnavigation">
+        <a href="index.html#pfade">Pfade</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="glossar.html">Glossar</a>
+        <a href="ressourcen.html" aria-current="page">Ressourcen</a>
+        <button class="nav__search" data-open-search aria-label="Suche öffnen">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+          Suchen <kbd>/</kbd>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="shell section" style="margin-top: var(--sp-6);">
+      <div class="eyebrow-row"><span class="eyebrow">Legal üben</span></div>
+      <h1 style="margin-top: var(--sp-3);">Ressourcen</h1>
+      <p style="margin-top: var(--sp-3); color: var(--paper-dim); max-width: var(--measure);">Diese Umgebungen sind ausdrücklich zum Lernen und Angreifen gedacht. Auf ihnen darfst du alles ausprobieren, was in den Rooms erklärt wird. Alles andere bleibt tabu.</p>
+      <div class="warn" style="max-width: var(--measure);">
+        <span class="warn__label">Rechtlicher Hinweis</span>
+        <p>Zugriff auf oder Veränderung fremder Systeme ohne Erlaubnis ist strafbar (§§ 202a–202c, 303a/b StGB; Computer Misuse Act 1990). Übe nur auf eigenen Systemen oder den hier gelisteten Plattformen.</p>
+      </div>
+      <div class="card-grid">
+        <a class="rc" href="https://www.vulnhub.com/" rel="noopener noreferrer" target="_blank"><span class="rc__offset">VM</span><span class="rc__title">Eigene VM + Metasploitable</span><span class="rc__desc">Verwundbare Ziel-VM im isolierten Host-only-Netz, komplett unter deiner Kontrolle.</span></a>
+        <a class="rc" href="https://github.com/digininja/DVWA" rel="noopener noreferrer" target="_blank"><span class="rc__offset">WEB</span><span class="rc__title">DVWA</span><span class="rc__desc">Damn Vulnerable Web Application: OWASP-Schwachstellen zum Anfassen, lokal gehostet.</span></a>
+        <a class="rc" href="https://overthewire.org/wargames/" rel="noopener noreferrer" target="_blank"><span class="rc__offset">CLI</span><span class="rc__title">OverTheWire</span><span class="rc__desc">Wargames über SSH, die Linux und Grundlagen Level für Level aufbauen.</span></a>
+        <a class="rc" href="https://portswigger.net/web-security" rel="noopener noreferrer" target="_blank"><span class="rc__offset">WEB</span><span class="rc__title">PortSwigger Academy</span><span class="rc__desc">Kostenlose, geführte Labs zu Web-Sicherheit mit echten Angriffsübungen.</span></a>
+        <a class="rc" href="https://tryhackme.com/" rel="noopener noreferrer" target="_blank"><span class="rc__offset">LAB</span><span class="rc__title">TryHackMe</span><span class="rc__desc">Geführte Rooms im Browser, vom Einstieg bis zu realistischen Szenarien.</span></a>
+        <a class="rc" href="https://www.hackthebox.com/" rel="noopener noreferrer" target="_blank"><span class="rc__offset">LAB</span><span class="rc__title">Hack The Box</span><span class="rc__desc">Herausfordernde Maschinen und Challenges für Fortgeschrittene.</span></a>
+        <a class="rc" href="https://picoctf.org/" rel="noopener noreferrer" target="_blank"><span class="rc__offset">CTF</span><span class="rc__title">picoCTF</span><span class="rc__desc">Anfängerfreundliche CTF-Plattform mit dauerhaft verfügbaren Aufgaben.</span></a>
+        <a class="rc" href="https://owasp.org/" rel="noopener noreferrer" target="_blank"><span class="rc__offset">DOC</span><span class="rc__title">OWASP</span><span class="rc__desc">Die Referenz für Web-Sicherheit, inklusive der Top 10.</span></a>
+        <a class="rc" href="https://attack.mitre.org/" rel="noopener noreferrer" target="_blank"><span class="rc__offset">DOC</span><span class="rc__title">MITRE ATT&amp;CK</span><span class="rc__desc">Katalog realer Angriffstechniken nach Taktik und Technik.</span></a>
+        <a class="rc" href="https://www.bsi.bund.de/" rel="noopener noreferrer" target="_blank"><span class="rc__offset">DOC</span><span class="rc__title">BSI-Grundschutz</span><span class="rc__desc">Bausteine und Baselines des deutschen Bundesamts für Sicherheit in der Informationstechnik.</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="site-foot__inner">
+      <div>
+        <a class="brand" href="index.html"><svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><rect x="7" y="7" width="10" height="10" rx="1" opacity="0.55"/><rect x="10.4" y="10.4" width="3.2" height="3.2" rx="0.5" fill="currentColor" stroke="none"/></svg> CyberPath</a>
+        <p class="site-foot__meta" style="margin-top: var(--sp-3);">Statisch, offline-fähig, keine Cookies, kein Tracking. Lizenz: MIT.</p>
+      </div>
+      <div><h4>Lernen</h4><ul><li><a href="index.html#pfade">Alle Pfade</a></li><li><a href="glossar.html">Glossar</a></li></ul></div>
+      <div><h4>Sicher üben</h4><ul><li><a href="index.html#recht">Recht &amp; Ethik</a></li><li><a href="ressourcen.html">Übungsumgebungen</a></li></ul></div>
+    </div>
+  </footer>
+
+  <script src="assets/data/rooms.js"></script>
+  <script src="assets/data/glossar.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

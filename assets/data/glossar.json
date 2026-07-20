@@ -82,5 +82,129 @@
   "encapsulation": {
     "term": "Encapsulation",
     "def": "Englisch für Kapselung: das schichtweise Verpacken der Daten mit je einem eigenen Header."
+  },
+  "tcp": {
+    "term": "TCP",
+    "def": "Verbindungsorientiertes Transportprotokoll, das Daten zuverlässig und in richtiger Reihenfolge liefert. Beginnt mit dem Drei-Wege-Handshake."
+  },
+  "udp": {
+    "term": "UDP",
+    "def": "Verbindungsloses Transportprotokoll ohne Zustell- oder Reihenfolgegarantie, dafür schnell und schlank. Genutzt für DNS, Video, Spiele."
+  },
+  "dns": {
+    "term": "DNS",
+    "def": "Domain Name System: übersetzt Namen wie example.com in IP-Adressen über eine Hierarchie aus Resolver, Root, TLD und autoritativem Server."
+  },
+  "http": {
+    "term": "HTTP",
+    "def": "Klartext-Protokoll des Webs aus Anfrage (Methode, Pfad, Header) und Antwort (Statuscode, Inhalt)."
+  },
+  "https": {
+    "term": "HTTPS",
+    "def": "HTTP über TLS: verschlüsselt den Inhalt und weist den Server per Zertifikat aus."
+  },
+  "tls": {
+    "term": "TLS",
+    "def": "Transport Layer Security: verschlüsselt Verbindungen und stellt die Echtheit des Servers sicher. Grundlage von HTTPS."
+  },
+  "firewall": {
+    "term": "Firewall",
+    "def": "Filtert Netzverkehr anhand von Regeln (IP, Port, Richtung). Nach dem Prinzip Default Deny kommt nur ausdrücklich Erlaubtes durch."
+  },
+  "vpn": {
+    "term": "VPN",
+    "def": "Virtual Private Network: verschlüsselter Tunnel, durch den der gesamte Verkehr zu einem entfernten Netz läuft."
+  },
+  "proxy": {
+    "term": "Proxy",
+    "def": "Vermittler zwischen Client und Ziel, der Anfragen filtern, zwischenspeichern oder protokollieren kann."
+  },
+  "phishing": {
+    "term": "Phishing",
+    "def": "Gefälschte Nachrichten, die zur Preisgabe von Zugangsdaten oder zum Ausführen von Schadcode verleiten. Spear Phishing ist gezielt."
+  },
+  "malware": {
+    "term": "Malware",
+    "def": "Sammelbegriff für Schadsoftware. Unterschieden nach Verhalten: Virus, Wurm, Trojaner, Ransomware, Spyware, Rootkit."
+  },
+  "ransomware": {
+    "term": "Ransomware",
+    "def": "Schadsoftware, die Daten verschlüsselt und Lösegeld fordert. Wirksamster Schutz: getrennte, aktuelle Backups."
+  },
+  "exploit": {
+    "term": "Exploit",
+    "def": "Code oder Vorgehen, das eine konkrete Schwachstelle ausnutzt, um ein System zu einem unbeabsichtigten Verhalten zu bringen."
+  },
+  "cve": {
+    "term": "CVE",
+    "def": "Common Vulnerabilities and Exposures: eindeutige Kennung für eine öffentlich bekannte Schwachstelle, z. B. CVE-2021-44228."
+  },
+  "hash": {
+    "term": "Hash",
+    "def": "Einwegfunktion, die aus beliebigen Daten einen festen Fingerabdruck erzeugt. Nicht umkehrbar, prüft Integrität. Beispiel: SHA-256."
+  },
+  "salt": {
+    "term": "Salt",
+    "def": "Zufälliger Wert, der vor dem Hashen an ein Passwort gehängt wird, damit gleiche Passwörter verschiedene Hashes ergeben. Entwertet Rainbow Tables."
+  },
+  "mfa": {
+    "term": "MFA",
+    "def": "Mehr-Faktor-Authentifizierung: verlangt Beweise aus mehreren Kategorien (Wissen, Besitz, Sein). Ein gestohlenes Passwort allein genügt dann nicht."
+  },
+  "jwt": {
+    "term": "JWT",
+    "def": "JSON Web Token: kompaktes, signiertes Token mit Angaben über den Nutzer (Claims), oft in Web-APIs."
+  },
+  "xss": {
+    "term": "XSS",
+    "def": "Cross-Site Scripting: ein Angreifer schleust Skripte in eine Seite ein, die im Browser anderer Nutzer laufen. Abwehr: Ausgaben kodieren, CSP."
+  },
+  "sqli": {
+    "term": "SQL-Injection",
+    "def": "Eingabe verändert eine zusammengeklebte Datenbankabfrage. Abwehr: Prepared Statements mit Platzhaltern."
+  },
+  "least-privilege": {
+    "term": "Least Privilege",
+    "def": "Prinzip der geringsten Rechte: jeder Nutzer und jede Komponente bekommt nur die minimal nötigen Rechte."
+  },
+  "zero-trust": {
+    "term": "Zero Trust",
+    "def": "Sicherheitsmodell, das keinem Gerät und keinem Nutzer automatisch vertraut, auch nicht im internen Netz. Leitmotiv: never trust, always verify."
+  },
+  "ids": {
+    "term": "IDS",
+    "def": "Intrusion Detection System: erkennt und meldet verdächtigen Netzverkehr. Ein IPS blockiert ihn zusätzlich."
+  },
+  "siem": {
+    "term": "SIEM",
+    "def": "Security Information and Event Management: sammelt Logs zentral, korreliert sie und löst Alarme aus. Werkzeug des SOC."
+  },
+  "ioc": {
+    "term": "IOC",
+    "def": "Indicator of Compromise: konkrete Spur eines Einbruchs, etwa eine bösartige IP oder ein Datei-Hash."
+  },
+  "ttp": {
+    "term": "TTP",
+    "def": "Tactics, Techniques and Procedures: das Verhalten eines Angreifers. Beständiger und wertvoller als einzelne IOCs."
+  },
+  "honeypot": {
+    "term": "Honeypot",
+    "def": "Absichtlich verwundbares Lockziel ohne echten Wert. Jeder Zugriff ist verdächtig und liefert frühe, rauscharme Alarme."
+  },
+  "aslr": {
+    "term": "ASLR",
+    "def": "Address Space Layout Randomization: verwürfelt bei jedem Start die Speicheradressen, damit Exploits sie nicht vorhersagen können."
+  },
+  "suid": {
+    "term": "SUID",
+    "def": "Unix-Dateibit, das ein Programm mit den Rechten seines Eigentümers (oft root) laufen lässt. Fehlkonfiguriert ein Hebel für Rechteausweitung."
+  },
+  "cia": {
+    "term": "CIA-Triade",
+    "def": "Die drei Schutzziele der Informationssicherheit: Vertraulichkeit (Confidentiality), Integrität (Integrity), Verfügbarkeit (Availability)."
+  },
+  "dsgvo": {
+    "term": "DSGVO",
+    "def": "Datenschutz-Grundverordnung: EU-Verordnung zum Schutz personenbezogener Daten, englisch GDPR."
   }
 }

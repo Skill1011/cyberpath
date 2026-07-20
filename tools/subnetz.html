@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de" data-base="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subnetzrechner · Werkzeug · CyberPath</title>
+  <meta name="description" content="IPv4-Subnetze berechnen: Netzmaske, Netz- und Broadcast-Adresse, Hostbereich.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="../index.html" aria-label="CyberPath Startseite">
+        <svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><rect x="7" y="7" width="10" height="10" rx="1" opacity="0.55"/><rect x="10.4" y="10.4" width="3.2" height="3.2" rx="0.5" fill="currentColor" stroke="none"/></svg>
+        CyberPath
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü öffnen">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14"/></svg>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Hauptnavigation">
+        <a href="../index.html#pfade">Pfade</a>
+        <a href="../roadmap.html">Roadmap</a>
+        <a href="../glossar.html">Glossar</a>
+        <a href="../ressourcen.html">Ressourcen</a>
+        <button class="nav__search" data-open-search aria-label="Suche öffnen">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+          Suchen <kbd>/</kbd>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell shell--text" style="padding-block: var(--sp-7);">
+    <div class="eyebrow-row"><span class="eyebrow">Werkzeug</span></div>
+    <h1 style="margin-top: var(--sp-3);">Subnetzrechner</h1>
+    <p style="margin-top: var(--sp-3); color: var(--paper-dim); max-width: var(--measure);">Gib eine IPv4-Adresse und eine Präfixlänge ein. Der Rechner zeigt Netzmaske, Netz- und Broadcast-Adresse sowie den nutzbaren Hostbereich. Passt zu Room 0x0A.</p>
+    <div class="tool">
+      <div class="tool-row">
+        <div class="tool-field"><label for="ip">IPv4-Adresse</label><input type="text" id="ip" value="192.168.1.10" autocomplete="off"></div>
+        <div class="tool-field"><label for="cidr">Präfix (/0 bis /32)</label><input type="text" id="cidr" value="24" inputmode="numeric" autocomplete="off"></div>
+      </div>
+      <div id="out" class="tool-out">…</div>
+    </div>
+    <p style="margin-top: var(--sp-6);"><a href="../tools/">Alle Werkzeuge</a></p>
+  </main>
+
+  <footer class="site-foot">
+    <div class="site-foot__inner">
+      <div><a class="brand" href="../index.html"><svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><rect x="7" y="7" width="10" height="10" rx="1" opacity="0.55"/><rect x="10.4" y="10.4" width="3.2" height="3.2" rx="0.5" fill="currentColor" stroke="none"/></svg> CyberPath</a><p class="site-foot__meta" style="margin-top: var(--sp-3);">Alles läuft lokal im Browser. Keine Eingabe verlässt deinen Rechner.</p></div>
+      <div><h4>Lernen</h4><ul><li><a href="../index.html#pfade">Alle Pfade</a></li><li><a href="../glossar.html">Glossar</a></li></ul></div>
+      <div><h4>Sicher üben</h4><ul><li><a href="../ressourcen.html">Übungsumgebungen</a></li></ul></div>
+    </div>
+  </footer>
+
+  <script src="../assets/data/rooms.js"></script>
+  <script src="../assets/data/glossar.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    var ipEl=document.getElementById("ip"),cidrEl=document.getElementById("cidr"),out=document.getElementById("out");
+    function toInt(a){var p=a.trim().split(".");if(p.length!==4)return null;var n=0;for(var i=0;i<4;i++){var o=Number(p[i]);if(!/^\d+$/.test(p[i])||o<0||o>255)return null;n=(n*256)+o;}return n>>>0;}
+    function toIp(n){return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join(".");}
+    function calc(){
+      var ip=toInt(ipEl.value),c=Number(cidrEl.value);
+      if(ip===null){out.className="tool-out is-error";out.textContent="Ungültige IPv4-Adresse. Format: 192.168.1.10";return;}
+      if(!/^\d+$/.test(cidrEl.value.trim())||c<0||c>32){out.className="tool-out is-error";out.textContent="Präfix muss zwischen 0 und 32 liegen.";return;}
+      var mask=c===0?0:(0xFFFFFFFF<<(32-c))>>>0;
+      var net=(ip&mask)>>>0, bc=(net|(~mask>>>0))>>>0;
+      var hosts=c>=31?0:(bc-net-1);
+      var first=c>=31?net:net+1, last=c>=31?bc:bc-1;
+      out.className="tool-out";
+      out.textContent=
+        "Netzmaske      "+toIp(mask)+"\n"+
+        "Netzadresse    "+toIp(net)+"\n"+
+        "Broadcast      "+toIp(bc)+"\n"+
+        "Erster Host    "+toIp(first)+"\n"+
+        "Letzter Host   "+toIp(last)+"\n"+
+        "Nutzbare Hosts "+hosts;
+    }
+    ipEl.addEventListener("input",calc);cidrEl.addEventListener("input",calc);calc();
+  </script>
+</body>
+</html>

@@ -549,6 +549,49 @@ table.data td.mono, table.data th.mono { font-family: var(--font-mono); }
 .rm-on { fill: var(--paper); font-size: 11px; }
 .rm-lbl { fill: var(--muted); font-size: 10px; }
 
+/* ---- Glossary page ---------------------------------------- */
+.gloss-search { display: flex; align-items: center; gap: var(--sp-3); border: var(--hair) solid var(--rule); border-radius: var(--radius); padding: var(--sp-3) var(--sp-4); background: var(--slate); margin-block: var(--sp-5); max-width: 30rem; }
+.gloss-search svg { width: 18px; height: 18px; color: var(--muted); flex: none; }
+.gloss-search input { flex: 1; background: none; border: none; outline: none; color: var(--paper); font-size: var(--fs-md); }
+.gloss-group { margin-top: var(--sp-6); }
+.gloss-letter { font-family: var(--font-mono); font-size: var(--fs-lg); color: var(--signal); border-bottom: var(--hair) solid var(--rule); padding-bottom: var(--sp-2); }
+.gloss-term { padding-block: var(--sp-4); border-bottom: var(--hair) solid var(--rule-soft); scroll-margin-top: 5rem; }
+.gloss-term:target { border-left: 3px solid var(--signal); padding-left: var(--sp-4); background: var(--signal-wash); }
+.gloss-term dt { font-family: var(--font-display); font-size: var(--fs-md); color: var(--paper); }
+.gloss-term dd { margin: var(--sp-2) 0 0; color: var(--paper-dim); max-width: var(--measure); }
+.gloss-empty { color: var(--muted); padding: var(--sp-5) 0; }
+
+/* ---- Roadmap page ----------------------------------------- */
+.roadmap-wrap { overflow-x: auto; border: var(--hair) solid var(--rule); border-radius: var(--radius); background: var(--slate); padding: var(--sp-4); margin-block: var(--sp-5); }
+.roadmap-full { min-width: 780px; font-family: var(--font-mono); }
+.roadmap-full .road-spine { stroke: var(--rule); stroke-width: 2; }
+.roadmap-full .road-pathlabel { fill: var(--paper); font-family: var(--font-display); font-size: 13px; }
+.roadmap-full .road-pathnum { fill: var(--signal); font-size: 12px; font-weight: 600; }
+.roadmap-full .road-node { fill: var(--slate-2); stroke: var(--rule); stroke-width: 1.5; transition: fill var(--dur) var(--ease-out); }
+.roadmap-full a:hover .road-node { stroke: var(--signal); }
+.roadmap-full .road-node.is-done { fill: var(--signal); stroke: none; }
+.roadmap-full .road-num { fill: var(--paper-dim); font-size: 10px; }
+.roadmap-full .road-num.is-done { fill: var(--ink); font-weight: 600; }
+.roadmap-legend { display: flex; gap: var(--sp-5); flex-wrap: wrap; font-family: var(--font-mono); font-size: var(--fs-2xs); color: var(--muted); margin-top: var(--sp-3); }
+.roadmap-legend b { display: inline-block; width: 10px; height: 10px; border-radius: 999px; vertical-align: middle; margin-right: 6px; }
+
+/* ---- Tools ------------------------------------------------ */
+.tool { background: var(--slate); border: var(--hair) solid var(--rule); border-radius: var(--radius); padding: var(--sp-5); margin-block: var(--sp-5); }
+.tool label { display: block; font-family: var(--font-mono); font-size: var(--fs-2xs); text-transform: uppercase; letter-spacing: var(--track-label); color: var(--muted); margin-bottom: var(--sp-2); }
+.tool input[type="text"], .tool textarea, .tool select { width: 100%; background: var(--ink-well); border: var(--hair) solid var(--rule); border-radius: var(--radius); padding: var(--sp-3) var(--sp-4); color: var(--paper); font-family: var(--font-mono); font-size: var(--fs-sm); }
+.tool textarea { min-height: 5rem; resize: vertical; }
+.tool input:focus-visible, .tool textarea:focus-visible, .tool select:focus-visible { outline: none; border-color: var(--signal); }
+.tool .tool-row { display: grid; gap: var(--sp-4); grid-template-columns: 1fr 1fr; }
+@media (max-width: 560px) { .tool .tool-row { grid-template-columns: 1fr; } }
+.tool .tool-field { margin-bottom: var(--sp-4); }
+.tool .tool-out { background: var(--ink-well); border: var(--hair) solid var(--rule); border-left: 3px solid var(--verify); border-radius: var(--radius); padding: var(--sp-3) var(--sp-4); font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--paper); word-break: break-all; white-space: pre-wrap; min-height: 2.5rem; }
+.tool .tool-out.is-error { border-left-color: var(--copper); color: var(--copper); }
+.tool .tool-meter { height: 8px; background: var(--ink-well); border: var(--hair) solid var(--rule); border-radius: var(--radius); overflow: hidden; margin-top: var(--sp-2); }
+.tool .tool-meter span { display: block; height: 100%; width: 0; background: var(--copper); transition: width var(--dur) var(--ease-out), background var(--dur) var(--ease-out); }
+.tool .tool-range { display: flex; align-items: center; gap: var(--sp-3); }
+.tool .tool-range input[type="range"] { flex: 1; accent-color: var(--signal); }
+.tools-grid { display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); margin-top: var(--sp-5); }
+
 /* ---- Path index (landing) --------------------------------- */
 .path-list { display: grid; gap: var(--sp-4); margin-top: var(--sp-5); }
 .path-row {

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de" data-base="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glossar · CyberPath</title>
+  <meta name="description" content="Durchsuchbares A–Z-Glossar der Cybersecurity-Fachbegriffe aus allen CyberPath-Rooms.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="index.html" aria-label="CyberPath Startseite">
+        <svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><rect x="7" y="7" width="10" height="10" rx="1" opacity="0.55"/><rect x="10.4" y="10.4" width="3.2" height="3.2" rx="0.5" fill="currentColor" stroke="none"/></svg>
+        CyberPath
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü öffnen">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14"/></svg>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Hauptnavigation">
+        <a href="index.html#pfade">Pfade</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="glossar.html" aria-current="page">Glossar</a>
+        <a href="ressourcen.html">Ressourcen</a>
+        <button class="nav__search" data-open-search aria-label="Suche öffnen">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+          Suchen <kbd>/</kbd>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell shell--text" style="padding-block: var(--sp-7);">
+    <div class="eyebrow-row"><span class="eyebrow">Nachschlagen</span></div>
+    <h1 style="margin-top: var(--sp-3);">Glossar</h1>
+    <p style="margin-top: var(--sp-3); color: var(--paper-dim);">Die Fachbegriffe aus allen Rooms, kurz erklärt. Tippe, um zu filtern.</p>
+    <div class="gloss-search">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+      <input type="text" id="gloss-filter" placeholder="Begriff filtern…" aria-label="Glossar filtern" autocomplete="off">
+    </div>
+    <div id="gloss-list" aria-live="polite"></div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="site-foot__inner">
+      <div>
+        <a class="brand" href="index.html"><svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><rect x="7" y="7" width="10" height="10" rx="1" opacity="0.55"/><rect x="10.4" y="10.4" width="3.2" height="3.2" rx="0.5" fill="currentColor" stroke="none"/></svg> CyberPath</a>
+        <p class="site-foot__meta" style="margin-top: var(--sp-3);">Statisch, offline-fähig, keine Cookies, kein Tracking. Lizenz: MIT.</p>
+      </div>
+      <div><h4>Lernen</h4><ul><li><a href="index.html#pfade">Alle Pfade</a></li><li><a href="index.html#roadmap">Roadmap</a></li></ul></div>
+      <div><h4>Sicher üben</h4><ul><li><a href="index.html#recht">Recht &amp; Ethik</a></li><li><a href="index.html#ressourcen">Übungsumgebungen</a></li></ul></div>
+    </div>
+  </footer>
+
+  <script src="assets/data/glossar.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    (function () {
+      var G = window.CYBER_GLOSSARY || {};
+      var list = document.getElementById("gloss-list");
+      var filter = document.getElementById("gloss-filter");
+      function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+      var entries = Object.keys(G).map(function (k) { return { key: k, term: G[k].term || k, def: G[k].def || G[k] }; });
+      entries.sort(function (a, b) { return a.term.localeCompare(b.term, "de"); });
+
+      function render(q) {
+        q = (q || "").trim().toLowerCase();
+        var shown = entries.filter(function (e) { return !q || e.term.toLowerCase().indexOf(q) > -1 || e.def.toLowerCase().indexOf(q) > -1; });
+        if (!shown.length) { list.innerHTML = '<p class="gloss-empty">Kein Begriff gefunden. Andere Schreibweise probieren.</p>'; return; }
+        var groups = {};
+        shown.forEach(function (e) { var L = e.term[0].toUpperCase(); (groups[L] = groups[L] || []).push(e); });
+        var html = "";
+        Object.keys(groups).sort().forEach(function (L) {
+          html += '<section class="gloss-group"><h2 class="gloss-letter">' + esc(L) + "</h2><dl>";
+          groups[L].forEach(function (e) {
+            html += '<div class="gloss-term" id="' + esc(e.key) + '"><dt>' + esc(e.term) + "</dt><dd>" + esc(e.def) + "</dd></div>";
+          });
+          html += "</dl></section>";
+        });
+        list.innerHTML = html;
+      }
+      render("");
+      filter.addEventListener("input", function () { render(filter.value); });
+      // if arrived with a #hash, highlight it
+      if (location.hash) { var el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) el.scrollIntoView(); }
+    })();
+  </script>
+</body>
+</html>
