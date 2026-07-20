@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="de" data-base="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room 0x1D · OWASP Top 10 · CyberPath</title>
+  <meta name="description" content="Die OWASP Top 10 sind die häufigsten Web-Schwachstellen. Zu jeder betrachten wir drei Dinge: wie sie entsteht, wie verwundbarer Code aussieht und wie sicherer Code aussieht.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="../index.html" aria-label="CyberPath Startseite">
+        <svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><rect x="7" y="7" width="10" height="10" rx="1" opacity="0.55"/><rect x="10.4" y="10.4" width="3.2" height="3.2" rx="0.5" fill="currentColor" stroke="none"/></svg>
+        CyberPath
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü öffnen">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14"/></svg>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Hauptnavigation">
+        <a href="../index.html#pfade">Pfade</a>
+        <a href="../index.html#roadmap">Roadmap</a>
+        <a href="../index.html#ressourcen">Ressourcen</a>
+        <button class="nav__search" data-open-search aria-label="Suche öffnen">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+          Suchen <kbd>/</kbd>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" data-room="29">
+    <div class="sheet">
+      <aside class="sheet__margin" aria-label="Schnellreferenz">
+        <div class="margin-note">
+          <span class="m-key">Room</span>
+          0x1D · Pfad 4<br>Offensive Security verstehen
+        </div>
+        <div class="margin-note">
+          <span class="m-key">Muster</span>
+          1 Wie entsteht sie?<br>2 Verwundbarer Code<br>3 Sicherer Code
+        </div>
+        <div class="margin-note">
+          <span class="m-key">Kernidee</span>
+          Eingabe nie<br>als Code oder<br>Markup werten
+        </div>
+      </aside>
+
+      <div class="sheet__main">
+        <header class="room-head">
+          <div class="room-head__offset">Room 0x1D</div>
+          <h1>OWASP Top 10</h1>
+          <p class="room-head__lede">Die OWASP Top 10 sind die häufigsten Web-Schwachstellen. Zu jeder betrachten wir drei Dinge: wie sie entsteht, wie verwundbarer Code aussieht und wie sicherer Code aussieht.</p>
+          <div class="meta-row">
+            <span class="chip chip--fortgeschritten"><b>Fortgeschritten</b></span>
+            <span class="chip">Dauer <b>70 Min</b></span>
+            <span class="chip">Voraussetzung <a href="../rooms/28-recon-scanning.html">Room 0x1C</a></span>
+            <span class="chip">Pfad <b>4 · Offensive</b></span>
+          </div>
+          <ul class="objectives">
+            <li>Du erklärst, was die OWASP Top 10 sind.</li>
+            <li>Du beschreibst, wie Injection entsteht und wie man sie verhindert.</li>
+            <li>Du erklärst Cross-Site Scripting und seine Abwehr.</li>
+            <li>Du nennst das Prinzip hinter sicherer Zugriffskontrolle.</li>
+          </ul>
+        </header>
+
+        <div class="legal-banner" role="note">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2l7 4v5c0 3.5-3 6-7 7-4-1.5-7-3.5-7-7V6z"/></svg>
+          <p><b>Legal üben.</b> Wende alles nur auf eigenen Systemen oder in <a href="../index.html#ressourcen">freigegebenen Laboren</a> an. Zugriff auf fremde Systeme ohne Erlaubnis ist strafbar (§§ 202a–202c, 303a/b StGB).</p>
+        </div>
+
+        <div class="progress" aria-label="Fortschritt in diesem Room">
+          <span class="progress__track"><span class="progress__fill"></span></span>
+          <span class="progress__count">0 / 3</span>
+        </div>
+
+        <article class="task section" id="task-1">
+          <div class="task__head"><span class="task__num">Aufgabe 01</span></div>
+          <h2>Injection: Eingabe wird zu Code</h2>
+          <p>Die <b>OWASP Top 10</b> sind eine regelmäßig aktualisierte Liste der kritischsten Web-Schwachstellen. Die klassischste ist <b>Injection</b>, allen voran SQL-Injection.</p>
+          <p><b>Wie sie entsteht:</b> Ein Programm baut eine Datenbankabfrage aus Nutzereingaben zusammen, indem es Text aneinanderklebt. Die Eingabe kann dann die Abfrage verändern, weil die Datenbank sie als Teil des Befehls liest, nicht als Daten.</p>
+          <div class="code">
+            <div class="code__bar"><span class="code__lang">Verwundbar: Eingabe wird in die Abfrage geklebt</span></div>
+            <pre><code data-lang="python">name = request.get("name")
+# Eingabe landet direkt im SQL-Befehl:
+query = "SELECT * FROM users WHERE name = '" + name + "'"
+db.execute(query)
+# Eingabe  ' OR '1'='1  liefert ploetzlich ALLE Nutzer</code></pre>
+          </div>
+          <div class="code">
+            <div class="code__bar"><span class="code__lang">Sicher: Platzhalter halten Eingabe und Code getrennt</span></div>
+            <pre><code data-lang="python">name = request.get("name")
+# Prepared Statement: ? ist ein Platzhalter,
+# die Eingabe bleibt reine Daten:
+db.execute("SELECT * FROM users WHERE name = ?", (name,))</code></pre>
+          </div>
+          <div class="question" data-answer="fae60eefb2da839840d670d73305614527299eee1270a8500e30eaedf5ad7036" data-qid="q1" data-normalize="loose" data-praise="Genau.">
+            <p class="question__prompt">Wie heißen Datenbankabfragen mit Platzhaltern, die Eingaben nie als Code behandeln? (englisch, zwei Wörter)</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Zwei Wörter…" aria-label="Antwort auf q1">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Hinweis</summary><div class="hint-body"><p>Die sichere Variante im Codebeispiel nutzt genau das.</p></div></details>
+            <details><summary>Lösung</summary><div class="hint-body"><p><b>Prepared Statements</b> (parametrisierte Abfragen).</p></div></details>
+          </div>
+        </article>
+
+        <article class="task section" id="task-2">
+          <div class="task__head"><span class="task__num">Aufgabe 02</span></div>
+          <h2>Cross-Site Scripting: Skript im fremden Browser</h2>
+          <p><b>Wie es entsteht:</b> Eine Seite gibt Nutzertext ungeprüft als HTML aus. Steckt im Text ein <code>&lt;script&gt;</code>, führt der Browser des nächsten Besuchers es aus, als käme es von der Seite selbst. So stiehlt ein Angreifer Sitzungen oder verändert Inhalte. Das ist <b>Cross-Site Scripting</b> (XSS).</p>
+          <div class="code">
+            <div class="code__bar"><span class="code__lang">Verwundbar: Nutzertext landet als HTML im Dokument</span></div>
+            <pre><code data-lang="js">// innerHTML interpretiert den Text als Markup:
+el.innerHTML = "Hallo " + userName;
+// userName = &lt;img src=x onerror=alert(1)&gt;  fuehrt Code aus</code></pre>
+          </div>
+          <div class="code">
+            <div class="code__bar"><span class="code__lang">Sicher: als Text setzen, nicht als HTML</span></div>
+            <pre><code data-lang="js">// textContent schreibt reinen Text, kein Markup:
+el.textContent = "Hallo " + userName;
+// Zusaetzlich hilft eine strenge Content-Security-Policy</code></pre>
+          </div>
+          <div class="question" data-answer="58e0413224af6b6d3505dd1819d02491c34588de7a4dc6a9ad48a8f7e08e2f7b" data-qid="q2" data-normalize="loose" data-praise="Korrekt.">
+            <p class="question__prompt">Bei welcher Schwachstelle schleust ein Angreifer Skripte in eine Seite ein, die im Browser anderer Nutzer laufen? (Abkürzung)</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Drei Zeichen…" aria-label="Antwort auf q2">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p><b>XSS</b> (Cross-Site Scripting). Abwehr: Ausgaben kodieren und eine CSP setzen.</p></div></details>
+          </div>
+        </article>
+
+        <article class="task section" id="task-3">
+          <div class="task__head"><span class="task__num">Aufgabe 03</span></div>
+          <h2>Zugriffskontrolle und der Rest der Liste</h2>
+          <p>Ganz oben steht heute <b>Broken Access Control</b>: Ein Nutzer erreicht Daten oder Aktionen, die ihm nicht zustehen, etwa indem er eine fremde ID in die URL setzt. <b>Wie es entsteht:</b> Die Anwendung prüft die Rechte nicht bei jeder Aktion, sondern verlässt sich darauf, dass die Oberfläche schon nichts Falsches anbietet.</p>
+          <p>Weitere Kategorien der Liste sind unter anderem kryptografische Fehler, unsichere Konfiguration, veraltete Komponenten und mangelnde Protokollierung. Ein roter Faden zieht sich durch alle: Vertraue keiner Eingabe und keinem Client, prüfe serverseitig.</p>
+          <div class="harden">
+            <span class="harden__label">So härtest du</span>
+            <p>Die Abwehr folgt dem Prinzip <b>Least Privilege</b>: Jeder Nutzer und jede Komponente bekommt nur die minimal nötigen Rechte, und jede Aktion prüft serverseitig, ob sie erlaubt ist. Standardmäßig verweigern, ausdrücklich erlauben.</p>
+          </div>
+          <div class="question" data-answer="5b9cc3a4da689a7cc58007c6c32bfe1b35b73e7c1f5547d6df79799d001f4494" data-qid="q3" data-normalize="loose" data-praise="Richtig.">
+            <p class="question__prompt">Nach welchem Prinzip bekommt jeder nur die minimal nötigen Rechte? (englisch, zwei Wörter)</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Zwei Wörter…" aria-label="Antwort auf q3">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p><b>Least Privilege</b>, das Prinzip der geringsten Rechte.</p></div></details>
+          </div>
+        </article>
+
+        <div class="badge-earned" role="status">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 3l3.6 2.6 4.4.1 1.3 4.2 3.6 2.6-1.4 4.2 1.4 4.2-3.6 2.6-1.3 4.2-4.4.1L16 33l-3.6-2.6-4.4-.1-1.3-4.2L3.1 23l1.4-4.2L3.1 14.6 6.7 12l1.3-4.2 4.4-.1z"/><path d="M11 16.5l3.2 3.2L21 12.5"/></svg>
+          <div><b>Room 0x1D abgeschlossen.</b><br>Du erkennst die wichtigsten Web-Schwachstellen und ihre Gegenmittel. Als Nächstes: Passwörter.</div>
+        </div>
+
+        <section class="section" aria-labelledby="zus-h">
+          <div class="eyebrow-row"><span class="eyebrow">In fünf Sätzen</span></div>
+          <h2 id="zus-h">Was hängen bleibt</h2>
+          <ol class="summary-list">
+            <li>Die OWASP Top 10 listen die häufigsten Web-Schwachstellen.</li>
+            <li>Injection entsteht durch zusammengeklebte Befehle; Prepared Statements verhindern sie.</li>
+            <li>XSS entsteht durch ungeprüfte Ausgabe; Kodierung und CSP wehren sie ab.</li>
+            <li>Broken Access Control entsteht durch fehlende serverseitige Rechteprüfung.</li>
+            <li>Least Privilege und serverseitige Prüfung sind der rote Faden der Abwehr.</li>
+          </ol>
+        </section>
+
+        <section class="section" aria-labelledby="weiter-h">
+          <div class="eyebrow-row"><span class="eyebrow">Weiter</span></div>
+          <h2 id="weiter-h">Vertiefen</h2>
+          <div class="next-list">
+            <a href="../rooms/30-passwortsicherheit.html"><span class="nl-tag">Room 0x1E</span><span>Warum Passwörter knackbar sind und wie man sie richtig ablegt.</span></a>
+          </div>
+        </section>
+
+        <nav class="pager" aria-label="Room-Navigation">
+          <a href="../rooms/28-recon-scanning.html" rel="prev"><span class="pager__dir">← Zurück</span><span class="pager__title">Room 0x1C · Recon &amp; Scanning</span></a>
+          <a href="../rooms/30-passwortsicherheit.html" rel="next"><span class="pager__dir">Weiter →</span><span class="pager__title">Room 0x1E · Passwortsicherheit</span></a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/data/rooms.js"></script>
+  <script src="../assets/data/glossar.js"></script>
+  <script src="../assets/js/highlight.js"></script>
+  <script src="../assets/js/terminal.js"></script>
+  <script src="../assets/js/room.js"></script>
+  <script src="../assets/js/main.js"></script>
+
+</body>
+</html>

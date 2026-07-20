@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="de" data-base="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room 0x1C · Aufklärung und Scanning · CyberPath</title>
+  <meta name="description" content="Bevor irgendetwas passiert, verschafft sich ein Angreifer ein Bild: Welche Hosts leben, welche Ports sind offen, welche Dienste laufen? Genau dieses Bild kann ein Verteidiger ihm streitig machen.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="../index.html" aria-label="CyberPath Startseite">
+        <svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><rect x="7" y="7" width="10" height="10" rx="1" opacity="0.55"/><rect x="10.4" y="10.4" width="3.2" height="3.2" rx="0.5" fill="currentColor" stroke="none"/></svg>
+        CyberPath
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü öffnen">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14"/></svg>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Hauptnavigation">
+        <a href="../index.html#pfade">Pfade</a>
+        <a href="../index.html#roadmap">Roadmap</a>
+        <a href="../index.html#ressourcen">Ressourcen</a>
+        <button class="nav__search" data-open-search aria-label="Suche öffnen">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+          Suchen <kbd>/</kbd>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" data-room="28">
+    <div class="sheet">
+      <aside class="sheet__margin" aria-label="Schnellreferenz">
+        <div class="margin-note">
+          <span class="m-key">Room</span>
+          0x1C · Pfad 4<br>Offensive Security verstehen
+        </div>
+        <div class="margin-note">
+          <span class="m-key">Scan zeigt</span>
+          lebende Hosts<br>offene Ports<br>Dienste + Version
+        </div>
+        <div class="margin-note">
+          <span class="m-key">Erkennung</span>
+          IDS/IPS<br>Firewall-Logs<br>viele Verbindungen
+        </div>
+      </aside>
+
+      <div class="sheet__main">
+        <header class="room-head">
+          <div class="room-head__offset">Room 0x1C</div>
+          <h1>Aufklärung und Scanning</h1>
+          <p class="room-head__lede">Bevor irgendetwas passiert, verschafft sich ein Angreifer ein Bild: Welche Hosts leben, welche Ports sind offen, welche Dienste laufen? Genau dieses Bild kann ein Verteidiger ihm streitig machen.</p>
+          <div class="meta-row">
+            <span class="chip chip--fortgeschritten"><b>Fortgeschritten</b></span>
+            <span class="chip">Dauer <b>50 Min</b></span>
+            <span class="chip">Voraussetzung <a href="../rooms/27-labor-aufsetzen.html">Room 0x1B</a></span>
+            <span class="chip">Pfad <b>4 · Offensive</b></span>
+          </div>
+          <ul class="objectives">
+            <li>Du erklärst, welche Informationen ein Netzwerk-Scan liefert.</li>
+            <li>Du benennst das Standardwerkzeug dafür.</li>
+            <li>Du liest offene Ports und Dienste aus einer Scan-Ausgabe.</li>
+            <li>Du beschreibst, wie ein Verteidiger einen Scan bemerkt.</li>
+          </ul>
+        </header>
+
+        <div class="legal-banner" role="note">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2l7 4v5c0 3.5-3 6-7 7-4-1.5-7-3.5-7-7V6z"/></svg>
+          <p><b>Legal üben.</b> Wende alles nur auf eigenen Systemen oder in <a href="../index.html#ressourcen">freigegebenen Laboren</a> an. Zugriff auf fremde Systeme ohne Erlaubnis ist strafbar (§§ 202a–202c, 303a/b StGB).</p>
+        </div>
+
+        <div class="progress" aria-label="Fortschritt in diesem Room">
+          <span class="progress__track"><span class="progress__fill"></span></span>
+          <span class="progress__count">0 / 3</span>
+        </div>
+
+        <article class="task section" id="task-1">
+          <div class="task__head"><span class="task__num">Aufgabe 01</span></div>
+          <h2>Was ein Scan verrät</h2>
+          <p>Ein <b>Port-Scan</b> klopft an die Ports eines Ziels und schaut, welche antworten. Offene Ports verraten laufende Dienste, und viele Dienste geben in ihrer Antwort sogar Name und Version preis. Aus einem Scan entsteht so eine Landkarte der Angriffsfläche: Welche Türen gibt es, und was steht dahinter?</p>
+          <p>Das Standardwerkzeug ist <b>nmap</b>. Es findet lebende Hosts, prüft Ports und kann Dienste samt Version bestimmen. Dieselbe Landkarte, die ein Angreifer zeichnet, zeichnet auch ein Verteidiger, um die eigene Angriffsfläche zu kennen.</p>
+          <div class="question" data-answer="5286b91aa11e48184da2c742f7f08492b8be0e02c01188b55b47d4be0e23fb18" data-qid="q1" data-praise="Genau.">
+            <p class="question__prompt">Welches Werkzeug ist der Standard zum Scannen von Hosts und Ports?</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Ein Wort…" aria-label="Antwort auf q1">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p><b>nmap</b>.</p></div></details>
+          </div>
+        </article>
+
+        <article class="task section" id="task-2">
+          <div class="task__head"><span class="task__num">Aufgabe 02</span></div>
+          <h2>Eine Scan-Ausgabe lesen</h2>
+          <p>Führe im Labor einen Scan gegen das Zielsystem aus und lies ab, welche Dienste laufen. Achte auf die Spalten Port, Zustand und Dienst.</p>
+          <ol class="instructions">
+            <li>Scan starten: <code>nmap 10.0.2.15</code>.</li>
+          </ol>
+          <div id="nmap-terminal" aria-label="Übungs-Terminal"></div>
+          <div class="note">
+            <span class="note__label">Merksatz</span>
+            <p>Jede Zeile <code>open</code> ist eine offene Tür. Die Version dahinter entscheidet, ob ein Dienst bekannte Schwachstellen hat. Deshalb ist ein aktueller Patch-Stand die einfachste Verteidigung gegen den nächsten Schritt.</p>
+          </div>
+          <div class="question" data-answer="785f3ec7eb32f30b90cd0fcf3657d388b5ff4297f2f9716ff66e9b69c05ddd09" data-qid="q2" data-praise="Richtig abgelesen.">
+            <p class="question__prompt">Auf welchem Port läuft laut Scan der SSH-Dienst?</p>
+            <form class="question__form">
+              <input class="question__input" type="text" inputmode="numeric" placeholder="Eine Zahl…" aria-label="Antwort auf q2">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Hinweis</summary><div class="hint-body"><p>Führe <code>nmap 10.0.2.15</code> aus und suche die Zeile mit ssh.</p></div></details>
+            <details><summary>Lösung</summary><div class="hint-body"><p>Port <b>22</b>.</p></div></details>
+          </div>
+        </article>
+
+        <article class="task section" id="task-3">
+          <div class="task__head"><span class="task__num">Aufgabe 03</span></div>
+          <h2>Wie ein Verteidiger den Scan bemerkt</h2>
+          <p>Aktives Scannen ist laut. Ein einzelner Rechner, der in Sekunden Hunderte Ports vieler Hosts anspricht, fällt auf. Genau darauf achten Verteidiger: ungewöhnlich viele Verbindungsversuche, abgewiesene Pakete in den Firewall-Logs, ein Muster, das kein normaler Nutzer erzeugt.</p>
+          <div class="harden">
+            <span class="harden__label">So härtest du</span>
+            <p>Ein <b>IDS</b> (Intrusion Detection System) meldet solche Muster, ein <b>IPS</b> blockt sie sogar aktiv. Dazu kommen minimale Angriffsfläche (nur nötige Ports offen), aktuelle Software und Netzsegmentierung. Ein Scan, der nur wenige offene Ports und gepatchte Dienste findet, läuft weitgehend ins Leere.</p>
+          </div>
+          <div class="question" data-answer="23466067f626bf8a3ae1a39cdf81f31303220b331b5064c6e00662dcc34deaaf" data-qid="q3" data-normalize="loose" data-praise="Korrekt.">
+            <p class="question__prompt">Welches System erkennt und meldet verdächtige Scans und Angriffe im Netz? (Abkürzung)</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Drei Buchstaben…" aria-label="Antwort auf q3">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p>Ein <b>IDS</b> (Intrusion Detection System). Ein IPS blockt zusätzlich.</p></div></details>
+          </div>
+        </article>
+
+        <div class="badge-earned" role="status">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 3l3.6 2.6 4.4.1 1.3 4.2 3.6 2.6-1.4 4.2 1.4 4.2-3.6 2.6-1.3 4.2-4.4.1L16 33l-3.6-2.6-4.4-.1-1.3-4.2L3.1 23l1.4-4.2L3.1 14.6 6.7 12l1.3-4.2 4.4-.1z"/><path d="M11 16.5l3.2 3.2L21 12.5"/></svg>
+          <div><b>Room 0x1C abgeschlossen.</b><br>Du verstehst, was ein Scan verrät und wie er auffällt. Als Nächstes: die OWASP Top 10.</div>
+        </div>
+
+        <section class="section" aria-labelledby="zus-h">
+          <div class="eyebrow-row"><span class="eyebrow">In fünf Sätzen</span></div>
+          <h2 id="zus-h">Was hängen bleibt</h2>
+          <ol class="summary-list">
+            <li>Ein Port-Scan zeigt lebende Hosts, offene Ports und laufende Dienste.</li>
+            <li>nmap ist das Standardwerkzeug dafür.</li>
+            <li>Offene Ports mit Version verraten mögliche Schwachstellen.</li>
+            <li>Aktives Scannen ist laut und an vielen Verbindungsversuchen erkennbar.</li>
+            <li>Ein IDS meldet Scans, minimale Angriffsfläche und Patches entwerten sie.</li>
+          </ol>
+        </section>
+
+        <section class="section" aria-labelledby="weiter-h">
+          <div class="eyebrow-row"><span class="eyebrow">Weiter</span></div>
+          <h2 id="weiter-h">Vertiefen</h2>
+          <div class="next-list">
+            <a href="../rooms/29-owasp-top-10.html"><span class="nl-tag">Room 0x1D</span><span>Die häufigsten Web-Schwachstellen im Detail.</span></a>
+          </div>
+        </section>
+
+        <nav class="pager" aria-label="Room-Navigation">
+          <a href="../rooms/27-labor-aufsetzen.html" rel="prev"><span class="pager__dir">← Zurück</span><span class="pager__title">Room 0x1B · Labor aufsetzen</span></a>
+          <a href="../rooms/29-owasp-top-10.html" rel="next"><span class="pager__dir">Weiter →</span><span class="pager__title">Room 0x1D · OWASP Top 10</span></a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/data/rooms.js"></script>
+  <script src="../assets/data/glossar.js"></script>
+  <script src="../assets/js/highlight.js"></script>
+  <script src="../assets/js/terminal.js"></script>
+  <script src="../assets/js/room.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    (function(){
+      CyberTerminal.mount("#nmap-terminal", {
+        user: "kali", host: "attacker", start: "/home/kali",
+        motd: "Übungs-Shell (simuliert, isoliertes Labor). Tippe 'nmap 10.0.2.15'.",
+        fs: { home: { kali: {} } },
+        commands: {
+          nmap: function(args){ var t=args.filter(function(a){return a[0]!=="-";})[0]||"10.0.2.15";
+            return [ "Starting Nmap against "+t,
+              "Nmap scan report for "+t,
+              "Host is up (0.00042s latency).",
+              "PORT     STATE  SERVICE     VERSION",
+              "22/tcp   open   ssh         OpenSSH 7.2",
+              "80/tcp   open   http        Apache 2.4.7",
+              "445/tcp  open   microsoft-ds Samba 3.0.20",
+              "3306/tcp open   mysql       MySQL 5.5",
+              "Nmap done: 1 host up, scanned in 1.83s" ]; }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

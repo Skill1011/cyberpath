@@ -55,12 +55,12 @@ kein CDN, per Doppelklick auf `index.html` lauffähig.
   - [x] 0x19 Social Engineering und Phishing
   - [x] 0x1A Malware-Typen und Verhalten
 - Pfad 4 — Offensive Security verstehen
-  - [ ] 0x1B Legales Labor aufsetzen
-  - [ ] 0x1C Aufklärung und Scanning
-  - [ ] 0x1D OWASP Top 10
-  - [ ] 0x1E Passwortsicherheit und Hashing
-  - [ ] 0x1F Rechteausweitung und Härtung
-  - [ ] 0x20 Post-Exploitation aus Blue-Sicht
+  - [x] 0x1B Legales Labor aufsetzen
+  - [x] 0x1C Aufklärung und Scanning
+  - [x] 0x1D OWASP Top 10
+  - [x] 0x1E Passwortsicherheit und Hashing
+  - [x] 0x1F Rechteausweitung und Härtung
+  - [x] 0x20 Post-Exploitation aus Blue-Sicht
 - Pfad 5 — Defensive Security
   - [ ] 0x21 SOC, SIEM, Log-Analyse
   - [ ] 0x22 Incident Response nach NIST
