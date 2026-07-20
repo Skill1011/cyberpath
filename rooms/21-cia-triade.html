@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="de" data-base="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room 0x15 · CIA-Triade und Bedrohungsmodellierung · CyberPath</title>
+  <meta name="description" content="Sicherheit lässt sich messen, wenn man weiß, was man schützt. Drei Schutzziele und ein klares Vokabular für Bedrohungen sind das Fundament, auf dem alles Weitere steht.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="../index.html" aria-label="CyberPath Startseite">
+        <svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><rect x="7" y="7" width="10" height="10" rx="1" opacity="0.55"/><rect x="10.4" y="10.4" width="3.2" height="3.2" rx="0.5" fill="currentColor" stroke="none"/></svg>
+        CyberPath
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü öffnen">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14"/></svg>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Hauptnavigation">
+        <a href="../index.html#pfade">Pfade</a>
+        <a href="../index.html#roadmap">Roadmap</a>
+        <a href="../index.html#ressourcen">Ressourcen</a>
+        <button class="nav__search" data-open-search aria-label="Suche öffnen">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+          Suchen <kbd>/</kbd>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" data-room="21">
+    <div class="sheet">
+      <aside class="sheet__margin" aria-label="Schnellreferenz">
+        <div class="margin-note">
+          <span class="m-key">Room</span>
+          0x15 · Pfad 3<br>Security-Fundamente
+        </div>
+        <div class="margin-note">
+          <span class="m-key">CIA</span>
+          C Vertraulichkeit<br>I Integrität<br>A Verfügbarkeit
+        </div>
+        <div class="margin-note">
+          <span class="m-key">Begriffe</span>
+          Bedrohung: Gefahr<br>Schwachstelle: Lücke<br>Risiko: beides mal Folge
+        </div>
+      </aside>
+
+      <div class="sheet__main">
+        <header class="room-head">
+          <div class="room-head__offset">Room 0x15</div>
+          <h1>CIA-Triade und Bedrohungsmodellierung</h1>
+          <p class="room-head__lede">Sicherheit lässt sich messen, wenn man weiß, was man schützt. Drei Schutzziele und ein klares Vokabular für Bedrohungen sind das Fundament, auf dem alles Weitere steht.</p>
+          <div class="meta-row">
+            <span class="chip chip--einsteiger"><b>Einsteiger</b></span>
+            <span class="chip">Dauer <b>35 Min</b></span>
+            <span class="chip">Voraussetzung <a href="../rooms/20-powershell.html">Room 0x14</a></span>
+            <span class="chip">Pfad <b>3 · Fundamente</b></span>
+          </div>
+          <ul class="objectives">
+            <li>Du benennst die drei Ziele der CIA-Triade.</li>
+            <li>Du unterscheidest Bedrohung, Schwachstelle und Risiko.</li>
+            <li>Du ordnest einen Angriff dem verletzten Schutzziel zu.</li>
+            <li>Du verstehst, wozu Bedrohungsmodellierung dient.</li>
+          </ul>
+        </header>
+
+        <div class="legal-banner" role="note">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2l7 4v5c0 3.5-3 6-7 7-4-1.5-7-3.5-7-7V6z"/></svg>
+          <p><b>Legal üben.</b> Wende alles nur auf eigenen Systemen oder in <a href="../index.html#ressourcen">freigegebenen Laboren</a> an. Zugriff auf fremde Systeme ohne Erlaubnis ist strafbar (§§ 202a–202c, 303a/b StGB).</p>
+        </div>
+
+        <div class="progress" aria-label="Fortschritt in diesem Room">
+          <span class="progress__track"><span class="progress__fill"></span></span>
+          <span class="progress__count">0 / 3</span>
+        </div>
+
+        <article class="task section" id="task-1">
+          <div class="task__head"><span class="task__num">Aufgabe 01</span></div>
+          <h2>Drei Schutzziele</h2>
+          <p>Fast jede Sicherheitsmaßnahme dient einem von drei Zielen, zusammen die <b>CIA-Triade</b>. <b>Vertraulichkeit</b> (Confidentiality): Nur Befugte sehen die Daten. <b>Integrität</b> (Integrity): Die Daten sind unverändert und echt. <b>Verfügbarkeit</b> (Availability): Die Daten sind da, wenn man sie braucht.</p>
+          <p>Diese drei stehen oft im Spannungsverhältnis. Maximale Vertraulichkeit (alles weggesperrt) schadet der Verfügbarkeit. Gute Sicherheit findet die richtige Balance für den jeweiligen Zweck.</p>
+          <div class="question" data-answer="ac26d4694e709cdd7a75ebf8a90dd22fc325a3acec715b74fb23e75ff2dc07e2" data-qid="q1" data-praise="Genau.">
+            <p class="question__prompt">Wofür steht das C in der CIA-Triade? (deutscher Begriff)</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Ein Wort…" aria-label="Antwort auf q1">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p><b>Vertraulichkeit</b> (Confidentiality).</p></div></details>
+          </div>
+        </article>
+
+        <article class="task section" id="task-2">
+          <div class="task__head"><span class="task__num">Aufgabe 02</span></div>
+          <h2>Bedrohung, Schwachstelle, Risiko</h2>
+          <p>Diese drei Wörter werden oft vermischt, meinen aber Verschiedenes. Eine <b>Bedrohung</b> ist eine mögliche Gefahr (ein Angreifer, ein Feuer). Eine <b>Schwachstelle</b> ist eine ausnutzbare Lücke (ein Softwarefehler, ein schwaches Passwort). Das <b>Risiko</b> entsteht erst, wenn eine Bedrohung auf eine Schwachstelle trifft, gewichtet mit dem möglichen Schaden.</p>
+          <div class="note">
+            <span class="note__label">Merksatz</span>
+            <p>Merke: Ohne Schwachstelle läuft eine Bedrohung ins Leere, und eine Schwachstelle ohne Bedrohung bleibt harmlos. Erst das Zusammentreffen erzeugt Risiko. Deshalb kann man Risiko senken, indem man eine der beiden Seiten reduziert.</p>
+          </div>
+          <div class="question" data-answer="0c6e036576f0c16f94e0393f1441ebfaccd31d6def25fc85535c031689ba89c6" data-qid="q2" data-praise="Richtig.">
+            <p class="question__prompt">Ein ausnutzbarer Fehler in Software ist eine …?</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Ein Wort…" aria-label="Antwort auf q2">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Lösung</summary><div class="hint-body"><p>Eine <b>Schwachstelle</b>. Trifft eine Bedrohung darauf, entsteht Risiko.</p></div></details>
+          </div>
+        </article>
+
+        <article class="task section" id="task-3">
+          <div class="task__head"><span class="task__num">Aufgabe 03</span></div>
+          <h2>Bedrohungsmodellierung</h2>
+          <p>Statt blind alles abzusichern, fragt <b>Bedrohungsmodellierung</b> gezielt: Was schützen wir, wer könnte es angreifen, wie, und was tun wir dagegen? So fließen begrenzte Mittel dorthin, wo sie am meisten bringen. Ein bekanntes Raster dafür ist STRIDE, das sechs Bedrohungsarten unterscheidet.</p>
+          <div class="harden">
+            <span class="harden__label">So härtest du</span>
+            <p>Ordne jeden Angriff einem Schutzziel zu, dann wird die Abwehr klar. Abgehörte Daten verletzen die Vertraulichkeit, also hilft Verschlüsselung. Verfälschte Daten verletzen die Integrität, also helfen Signaturen. Ein lahmgelegter Dienst verletzt die Verfügbarkeit, also helfen Redundanz und Backups.</p>
+          </div>
+          <div class="question" data-answer="67832613109666a3423ae29ab236bcc05c727a8b1fdbd5850d828eacd05c759c" data-qid="q3" data-normalize="loose" data-praise="Korrekt.">
+            <p class="question__prompt">Welches CIA-Ziel verletzt ein Ransomware-Angriff, der Daten verschlüsselt und unerreichbar macht? (deutscher Begriff)</p>
+            <form class="question__form">
+              <input class="question__input" type="text" placeholder="Ein Wort…" aria-label="Antwort auf q3">
+              <button class="btn btn--signal" type="submit">Antwort prüfen</button>
+            </form>
+            <div class="question__status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hints">
+            <details><summary>Hinweis</summary><div class="hint-body"><p>Die Daten sind nicht mehr da, wenn man sie braucht.</p></div></details>
+            <details><summary>Lösung</summary><div class="hint-body"><p>Die <b>Verfügbarkeit</b>. Gegenmittel: getrennte, aktuelle Backups.</p></div></details>
+          </div>
+        </article>
+
+        <div class="badge-earned" role="status">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 3l3.6 2.6 4.4.1 1.3 4.2 3.6 2.6-1.4 4.2 1.4 4.2-3.6 2.6-1.3 4.2-4.4.1L16 33l-3.6-2.6-4.4-.1-1.3-4.2L3.1 23l1.4-4.2L3.1 14.6 6.7 12l1.3-4.2 4.4-.1z"/><path d="M11 16.5l3.2 3.2L21 12.5"/></svg>
+          <div><b>Room 0x15 abgeschlossen.</b><br>Du denkst in Schutzzielen und Risiken. Als Nächstes: die Kryptographie dahinter.</div>
+        </div>
+
+        <section class="section" aria-labelledby="zus-h">
+          <div class="eyebrow-row"><span class="eyebrow">In fünf Sätzen</span></div>
+          <h2 id="zus-h">Was hängen bleibt</h2>
+          <ol class="summary-list">
+            <li>Die CIA-Triade nennt drei Schutzziele: Vertraulichkeit, Integrität, Verfügbarkeit.</li>
+            <li>Die Ziele stehen im Spannungsverhältnis und brauchen Balance.</li>
+            <li>Eine Bedrohung ist die Gefahr, eine Schwachstelle die Lücke.</li>
+            <li>Risiko entsteht, wenn Bedrohung auf Schwachstelle trifft.</li>
+            <li>Bedrohungsmodellierung lenkt Mittel gezielt auf die größten Risiken.</li>
+          </ol>
+        </section>
+
+        <section class="section" aria-labelledby="weiter-h">
+          <div class="eyebrow-row"><span class="eyebrow">Weiter</span></div>
+          <h2 id="weiter-h">Vertiefen</h2>
+          <div class="next-list">
+            <a href="../rooms/22-kryptographie.html"><span class="nl-tag">Room 0x16</span><span>Wie Kryptographie Vertraulichkeit und Integrität technisch herstellt.</span></a>
+          </div>
+        </section>
+
+        <nav class="pager" aria-label="Room-Navigation">
+          <a href="../rooms/20-powershell.html" rel="prev"><span class="pager__dir">← Zurück</span><span class="pager__title">Room 0x14 · PowerShell</span></a>
+          <a href="../rooms/22-kryptographie.html" rel="next"><span class="pager__dir">Weiter →</span><span class="pager__title">Room 0x16 · Kryptographie</span></a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/data/rooms.js"></script>
+  <script src="../assets/data/glossar.js"></script>
+  <script src="../assets/js/highlight.js"></script>
+  <script src="../assets/js/terminal.js"></script>
+  <script src="../assets/js/room.js"></script>
+  <script src="../assets/js/main.js"></script>
+
+</body>
+</html>

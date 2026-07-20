@@ -48,12 +48,12 @@ kein CDN, per Doppelklick auf `index.html` lauffähig.
   - [x] 0x13 Active Directory
   - [x] 0x14 PowerShell für Verteidigung
 - Pfad 3 — Security-Fundamente
-  - [ ] 0x15 CIA-Triade und Bedrohungsmodell
-  - [ ] 0x16 Kryptographie und PKI
-  - [ ] 0x17 Authentifizierung
-  - [ ] 0x18 Angreiferdenken
-  - [ ] 0x19 Social Engineering und Phishing
-  - [ ] 0x1A Malware-Typen und Verhalten
+  - [x] 0x15 CIA-Triade und Bedrohungsmodell
+  - [x] 0x16 Kryptographie und PKI
+  - [x] 0x17 Authentifizierung
+  - [x] 0x18 Angreiferdenken
+  - [x] 0x19 Social Engineering und Phishing
+  - [x] 0x1A Malware-Typen und Verhalten
 - Pfad 4 — Offensive Security verstehen
   - [ ] 0x1B Legales Labor aufsetzen
   - [ ] 0x1C Aufklärung und Scanning
